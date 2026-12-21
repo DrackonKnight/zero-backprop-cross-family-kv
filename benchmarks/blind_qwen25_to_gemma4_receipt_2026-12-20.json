@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-20",
+  "hardware": "Apple M4 MacBook Air (16 GB unified memory, MLX 0.32.2, mlx-lm 0.31.3)",
+  "donor": "mlx-community/Qwen2.5-3B-Instruct-4bit (36 layers, hidden_size=2048)",
+  "recipient": "mlx-community/gemma-4-e4b-it-4bit (42 layers, hidden_size=2560, enable_thinking=False)",
+  "protocol": {
+    "train_anchors": 843,
+    "val_facts": 15,
+    "test_facts": 35,
+    "anchor_test_overlap": 0,
+    "donor_unloaded_before_recipient_load": true,
+    "recipient_subject_tokens_seen": 0,
+    "selected_layer_pair": {"donor_layer": 31, "recipient_layer": 33}
+  },
+  "controls": {
+    "blind_baseline_no_injection": {"top1_pct": 0.0, "top5_pct": 5.7},
+    "shuffled_donor_control": {"top1_pct": 0.0, "top5_pct": 0.0},
+    "recipient_self_swap_ceiling": {"top1_pct": 97.1, "top5_pct": 100.0}
+  },
+  "procrustes_2x2_ablation": {
+    "full_uncentered_unscaled": {"top1_pct": 60.0, "top5_pct": 94.3, "scale": 1.0},
+    "full_centered_unscaled": {"top1_pct": 65.7, "top5_pct": 91.4, "scale": 1.0},
+    "full_uncentered_scaled": {"top1_pct": 54.3, "top5_pct": 88.6, "scale": 0.8046},
+    "full_centered_scaled": {"top1_pct": 54.3, "top5_pct": 97.1, "scale": 0.4233},
+    "pca256_centered_scaled": {"top1_pct": 45.7, "top5_pct": 82.9, "scale": 0.4166}
+  }
+}

@@ -1,0 +1,2108 @@
+{
+  "config": {
+    "donor": "mlx-community/gemma-4-e4b-it-4bit",
+    "recipient": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+    "n_cal_passages": 280,
+    "n_cal_aligned_spans": 5272,
+    "n_suite_a_passages": 10,
+    "n_suite_b_passages": 10,
+    "token_length_mismatches_aligned": 300,
+    "layer_map_qwen_to_gemma": {
+      "0": 0,
+      "1": 1,
+      "2": 1,
+      "3": 2,
+      "4": 3,
+      "5": 3,
+      "6": 4,
+      "7": 5,
+      "8": 5,
+      "9": 6,
+      "10": 7,
+      "11": 7,
+      "12": 8,
+      "13": 9,
+      "14": 9,
+      "15": 10,
+      "16": 11,
+      "17": 11,
+      "18": 12,
+      "19": 12,
+      "20": 13,
+      "21": 14,
+      "22": 14,
+      "23": 15,
+      "24": 16,
+      "25": 16,
+      "26": 17,
+      "27": 18,
+      "28": 18,
+      "29": 19,
+      "30": 20,
+      "31": 20,
+      "32": 21,
+      "33": 22,
+      "34": 22,
+      "35": 23
+    }
+  },
+  "train_r2_mean": {
+    "post_proc_k": 0.6508978681526121,
+    "post_proc_v": 0.5780459503100077,
+    "pre_proc_k": 0.6091632356074423,
+    "pre_proc_v": 0.5710512828389392,
+    "pre_ridge01_k": 0.8499493987601827,
+    "pre_ridge01_v": 0.8022399788907045,
+    "pre_ridge10_k": 0.7818286884463105,
+    "pre_ridge10_v": 0.7198306745298916
+  },
+  "suite_a_zero_shot_unseen": [
+    {
+      "arm": "Arm 1: Blind Baseline (empty KV)",
+      "n_queries": 30,
+      "top1": 0.0,
+      "top5": 0.03333333333333333,
+      "mrr": 0.03205553759716412,
+      "top1_hits": 0,
+      "top5_hits": 1,
+      "samples": [
+        {
+          "field": "city",
+          "target": "Delhi",
+          "pred_top1": "Sh",
+          "top5": [
+            "Sh",
+            "Hang",
+            "Mai",
+            "W",
+            "Ping"
+          ],
+          "rank": 14546,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "metal",
+          "target": "Titanium",
+          "pred_top1": "Iron",
+          "top5": [
+            "Iron",
+            "Gold",
+            "gold",
+            "Titanium",
+            "Silver"
+          ],
+          "rank": 4,
+          "hit1": false,
+          "hit5": true
+        },
+        {
+          "field": "animal",
+          "target": "Swan",
+          "pred_top1": "a",
+          "top5": [
+            "a",
+            "Fox",
+            "Cat",
+            "Tiger",
+            "None"
+          ],
+          "rank": 691,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "city",
+          "target": "Montreal",
+          "pred_top1": "Sh",
+          "top5": [
+            "Sh",
+            "Hang",
+            "Mai",
+            "W",
+            "Ping"
+          ],
+          "rank": 24328,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "metal",
+          "target": "Sodium",
+          "pred_top1": "Iron",
+          "top5": [
+            "Iron",
+            "Gold",
+            "gold",
+            "Titanium",
+            "Silver"
+          ],
+          "rank": 9,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "animal",
+          "target": "Jaguar",
+          "pred_top1": "a",
+          "top5": [
+            "a",
+            "Fox",
+            "Cat",
+            "Tiger",
+            "None"
+          ],
+          "rank": 440,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "city",
+          "target": "Auckland",
+          "pred_top1": "Sh",
+          "top5": [
+            "Sh",
+            "Hang",
+            "Mai",
+            "W",
+            "Ping"
+          ],
+          "rank": 12983,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "metal",
+          "target": "Carbon",
+          "pred_top1": "Iron",
+          "top5": [
+            "Iron",
+            "Gold",
+            "gold",
+            "Titanium",
+            "Silver"
+          ],
+          "rank": 1710,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "animal",
+          "target": "Mouse",
+          "pred_top1": "a",
+          "top5": [
+            "a",
+            "Fox",
+            "Cat",
+            "Tiger",
+            "None"
+          ],
+          "rank": 89,
+          "hit1": false,
+          "hit5": false
+        }
+      ]
+    },
+    {
+      "arm": "Arm 2: Shuffled-Donor Control (mismatched)",
+      "n_queries": 30,
+      "top1": 0.0,
+      "top5": 0.0,
+      "mrr": 0.02076821738956481,
+      "top1_hits": 0,
+      "top5_hits": 0,
+      "samples": [
+        {
+          "field": "city",
+          "target": "Delhi",
+          "pred_top1": "Berlin",
+          "top5": [
+            "Berlin",
+            "Paris",
+            "Barcelona",
+            ":",
+            "Copenhagen"
+          ],
+          "rank": 380,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "metal",
+          "target": "Titanium",
+          "pred_top1": "not",
+          "top5": [
+            "not",
+            "Silver",
+            "Gold",
+            "Platinum",
+            "NOT"
+          ],
+          "rank": 12,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "animal",
+          "target": "Swan",
+          "pred_top1": "not",
+          "top5": [
+            "not",
+            "a",
+            "none",
+            "Panther",
+            "None"
+          ],
+          "rank": 75,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "city",
+          "target": "Montreal",
+          "pred_top1": "Honolulu",
+          "top5": [
+            "Honolulu",
+            "Auckland",
+            "Oslo",
+            "Sydney",
+            ":"
+          ],
+          "rank": 239,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "metal",
+          "target": "Sodium",
+          "pred_top1": "Silver",
+          "top5": [
+            "Silver",
+            "not",
+            "Gold",
+            "Iron",
+            "Not"
+          ],
+          "rank": 86,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "animal",
+          "target": "Jaguar",
+          "pred_top1": "a",
+          "top5": [
+            "a",
+            "not",
+            "the",
+            "an",
+            "Rat"
+          ],
+          "rank": 1024,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "city",
+          "target": "Auckland",
+          "pred_top1": "Bangkok",
+          "top5": [
+            "Bangkok",
+            "Berlin",
+            ":",
+            "Manila",
+            "Paris"
+          ],
+          "rank": 154,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "metal",
+          "target": "Carbon",
+          "pred_top1": "not",
+          "top5": [
+            "not",
+            "NOT",
+            "Gold",
+            "Silver",
+            "Platinum"
+          ],
+          "rank": 337,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "animal",
+          "target": "Mouse",
+          "pred_top1": "not",
+          "top5": [
+            "not",
+            "a",
+            "none",
+            "unknown",
+            "None"
+          ],
+          "rank": 7117,
+          "hit1": false,
+          "hit5": false
+        }
+      ]
+    },
+    {
+      "arm": "Arm 3: Post-RoPE/Post-Norm Procrustes",
+      "n_queries": 30,
+      "top1": 0.0,
+      "top5": 0.0,
+      "mrr": 0.04434367576464777,
+      "top1_hits": 0,
+      "top5_hits": 0,
+      "samples": [
+        {
+          "field": "city",
+          "target": "Delhi",
+          "pred_top1": "not",
+          "top5": [
+            "not",
+            "Berlin",
+            "Bangkok",
+            "mentioned",
+            "already"
+          ],
+          "rank": 166,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "metal",
+          "target": "Titanium",
+          "pred_top1": "not",
+          "top5": [
+            "not",
+            "NOT",
+            "Silver",
+            "None",
+            "Platinum"
+          ],
+          "rank": 10,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "animal",
+          "target": "Swan",
+          "pred_top1": "not",
+          "top5": [
+            "not",
+            "a",
+            "mentioned",
+            "specified",
+            "None"
+          ],
+          "rank": 6,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "city",
+          "target": "Montreal",
+          "pred_top1": "not",
+          "top5": [
+            "not",
+            "Berlin",
+            "Paris",
+            "Barcelona",
+            "Copenhagen"
+          ],
+          "rank": 51,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "metal",
+          "target": "Sodium",
+          "pred_top1": "not",
+          "top5": [
+            "not",
+            "Silver",
+            "Gold",
+            "Platinum",
+            "NOT"
+          ],
+          "rank": 62,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "animal",
+          "target": "Jaguar",
+          "pred_top1": "not",
+          "top5": [
+            "not",
+            "a",
+            "none",
+            "unknown",
+            "None"
+          ],
+          "rank": 16,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "city",
+          "target": "Auckland",
+          "pred_top1": "not",
+          "top5": [
+            "not",
+            "already",
+            "Honolulu",
+            "Berlin",
+            "mentioned"
+          ],
+          "rank": 20,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "metal",
+          "target": "Carbon",
+          "pred_top1": "not",
+          "top5": [
+            "not",
+            "NOT",
+            "Silver",
+            "Not",
+            "Gold"
+          ],
+          "rank": 2202,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "animal",
+          "target": "Mouse",
+          "pred_top1": "not",
+          "top5": [
+            "not",
+            "a",
+            "Rat",
+            "the",
+            "unknown"
+          ],
+          "rank": 14,
+          "hit1": false,
+          "hit5": false
+        }
+      ]
+    },
+    {
+      "arm": "Arm 4: Pre-RoPE/Pre-Norm Procrustes + RoPE",
+      "n_queries": 30,
+      "top1": 0.0,
+      "top5": 0.06666666666666667,
+      "mrr": 0.06346108951326296,
+      "top1_hits": 0,
+      "top5_hits": 2,
+      "samples": [
+        {
+          "field": "city",
+          "target": "Delhi",
+          "pred_top1": "Bangkok",
+          "top5": [
+            "Bangkok",
+            "Berlin",
+            ":",
+            "Istanbul",
+            "London"
+          ],
+          "rank": 100,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "metal",
+          "target": "Titanium",
+          "pred_top1": "not",
+          "top5": [
+            "not",
+            "Silver",
+            "NOT",
+            "Platinum",
+            "None"
+          ],
+          "rank": 15,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "animal",
+          "target": "Swan",
+          "pred_top1": "not",
+          "top5": [
+            "not",
+            "a",
+            "the",
+            "None",
+            "none"
+          ],
+          "rank": 8,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "city",
+          "target": "Montreal",
+          "pred_top1": "Berlin",
+          "top5": [
+            "Berlin",
+            "Paris",
+            "Barcelona",
+            ":",
+            "Copenhagen"
+          ],
+          "rank": 38,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "metal",
+          "target": "Sodium",
+          "pred_top1": "not",
+          "top5": [
+            "not",
+            "Silver",
+            "Gold",
+            "Platinum",
+            "NOT"
+          ],
+          "rank": 77,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "animal",
+          "target": "Jaguar",
+          "pred_top1": "not",
+          "top5": [
+            "not",
+            "a",
+            "none",
+            "Panther",
+            "None"
+          ],
+          "rank": 14,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "city",
+          "target": "Auckland",
+          "pred_top1": "Honolulu",
+          "top5": [
+            "Honolulu",
+            "Auckland",
+            "Oslo",
+            "Sydney",
+            ":"
+          ],
+          "rank": 2,
+          "hit1": false,
+          "hit5": true
+        },
+        {
+          "field": "metal",
+          "target": "Carbon",
+          "pred_top1": "Silver",
+          "top5": [
+            "Silver",
+            "not",
+            "Gold",
+            "Iron",
+            "Not"
+          ],
+          "rank": 2185,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "animal",
+          "target": "Mouse",
+          "pred_top1": "a",
+          "top5": [
+            "a",
+            "not",
+            "the",
+            "an",
+            "Rat"
+          ],
+          "rank": 29,
+          "hit1": false,
+          "hit5": false
+        }
+      ]
+    },
+    {
+      "arm": "Arm 5a: Pre-RoPE/Pre-Norm Ridge (lam=0.1)",
+      "n_queries": 30,
+      "top1": 0.2,
+      "top5": 0.6333333333333333,
+      "mrr": 0.38885161135161134,
+      "top1_hits": 6,
+      "top5_hits": 19,
+      "samples": [
+        {
+          "field": "city",
+          "target": "Delhi",
+          "pred_top1": "Berlin",
+          "top5": [
+            "Berlin",
+            "Bangkok",
+            "London",
+            "Tokyo",
+            ":"
+          ],
+          "rank": 11,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "metal",
+          "target": "Titanium",
+          "pred_top1": "Titanium",
+          "top5": [
+            "Titanium",
+            "Silver",
+            "Nickel",
+            "Iron",
+            ":"
+          ],
+          "rank": 1,
+          "hit1": true,
+          "hit5": true
+        },
+        {
+          "field": "animal",
+          "target": "Swan",
+          "pred_top1": "a",
+          "top5": [
+            "a",
+            ":",
+            "Swan",
+            "given",
+            "Lion"
+          ],
+          "rank": 3,
+          "hit1": false,
+          "hit5": true
+        },
+        {
+          "field": "city",
+          "target": "Montreal",
+          "pred_top1": "Montreal",
+          "top5": [
+            "Montreal",
+            "Berlin",
+            ":",
+            "Barcelona",
+            "Paris"
+          ],
+          "rank": 1,
+          "hit1": true,
+          "hit5": true
+        },
+        {
+          "field": "metal",
+          "target": "Sodium",
+          "pred_top1": "Nickel",
+          "top5": [
+            "Nickel",
+            "Silver",
+            ":",
+            "Iron",
+            "Zinc"
+          ],
+          "rank": 12,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "animal",
+          "target": "Jaguar",
+          "pred_top1": "a",
+          "top5": [
+            "a",
+            ":",
+            "given",
+            "specified",
+            "Jaguar"
+          ],
+          "rank": 5,
+          "hit1": false,
+          "hit5": true
+        },
+        {
+          "field": "city",
+          "target": "Auckland",
+          "pred_top1": "Auckland",
+          "top5": [
+            "Auckland",
+            "Dublin",
+            "Athens",
+            "Swansea",
+            "Albuquerque"
+          ],
+          "rank": 1,
+          "hit1": true,
+          "hit5": true
+        },
+        {
+          "field": "metal",
+          "target": "Carbon",
+          "pred_top1": "Iron",
+          "top5": [
+            "Iron",
+            "Silver",
+            ":",
+            "Bronze",
+            "Copper"
+          ],
+          "rank": 6,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "animal",
+          "target": "Mouse",
+          "pred_top1": "a",
+          "top5": [
+            "a",
+            ":",
+            "Mouse",
+            "Spider",
+            "specified"
+          ],
+          "rank": 3,
+          "hit1": false,
+          "hit5": true
+        }
+      ]
+    },
+    {
+      "arm": "Arm 5b: Pre-RoPE/Pre-Norm Ridge (lam=1.0)",
+      "n_queries": 30,
+      "top1": 0.0,
+      "top5": 0.2,
+      "mrr": 0.09743383865567273,
+      "top1_hits": 0,
+      "top5_hits": 6,
+      "samples": [
+        {
+          "field": "city",
+          "target": "Delhi",
+          "pred_top1": "Berlin",
+          "top5": [
+            "Berlin",
+            ":",
+            "Bangkok",
+            "Cairo",
+            "London"
+          ],
+          "rank": 47,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "metal",
+          "target": "Titanium",
+          "pred_top1": "Silver",
+          "top5": [
+            "Silver",
+            ":",
+            "Bronze",
+            "Nickel",
+            "Iron"
+          ],
+          "rank": 7,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "animal",
+          "target": "Swan",
+          "pred_top1": "a",
+          "top5": [
+            "a",
+            ":",
+            "Lion",
+            "not",
+            "given"
+          ],
+          "rank": 7,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "city",
+          "target": "Montreal",
+          "pred_top1": "Berlin",
+          "top5": [
+            "Berlin",
+            "Barcelona",
+            "Paris",
+            "Manila",
+            "Lisbon"
+          ],
+          "rank": 12,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "metal",
+          "target": "Sodium",
+          "pred_top1": "Silver",
+          "top5": [
+            "Silver",
+            "Nickel",
+            ":",
+            "Platinum",
+            "Iron"
+          ],
+          "rank": 15,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "animal",
+          "target": "Jaguar",
+          "pred_top1": "a",
+          "top5": [
+            "a",
+            ":",
+            "given",
+            "specified",
+            "Lion"
+          ],
+          "rank": 34,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "city",
+          "target": "Auckland",
+          "pred_top1": "Bangkok",
+          "top5": [
+            "Bangkok",
+            "Auckland",
+            "Berlin",
+            "Copenhagen",
+            "Athens"
+          ],
+          "rank": 2,
+          "hit1": false,
+          "hit5": true
+        },
+        {
+          "field": "metal",
+          "target": "Carbon",
+          "pred_top1": "Silver",
+          "top5": [
+            "Silver",
+            "Iron",
+            ":",
+            "Bronze",
+            "Copper"
+          ],
+          "rank": 24,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "animal",
+          "target": "Mouse",
+          "pred_top1": "a",
+          "top5": [
+            "a",
+            ":",
+            "not",
+            "based",
+            "specified"
+          ],
+          "rank": 22,
+          "hit1": false,
+          "hit5": false
+        }
+      ]
+    },
+    {
+      "arm": "Arm 6: Qwen Self-KV Ceiling (span-pooled)",
+      "n_queries": 30,
+      "top1": 1.0,
+      "top5": 1.0,
+      "mrr": 1.0,
+      "top1_hits": 30,
+      "top5_hits": 30,
+      "samples": [
+        {
+          "field": "city",
+          "target": "Delhi",
+          "pred_top1": "Delhi",
+          "top5": [
+            "Delhi",
+            "Del",
+            "del",
+            "**",
+            ":"
+          ],
+          "rank": 1,
+          "hit1": true,
+          "hit5": true
+        },
+        {
+          "field": "metal",
+          "target": "Titanium",
+          "pred_top1": "Titanium",
+          "top5": [
+            "Titanium",
+            "Titan",
+            "Titan",
+            "titanium",
+            "Ti"
+          ],
+          "rank": 1,
+          "hit1": true,
+          "hit5": true
+        },
+        {
+          "field": "animal",
+          "target": "Swan",
+          "pred_top1": "Swan",
+          "top5": [
+            "Swan",
+            "Sw",
+            "a",
+            ":",
+            "Swift"
+          ],
+          "rank": 1,
+          "hit1": true,
+          "hit5": true
+        },
+        {
+          "field": "city",
+          "target": "Montreal",
+          "pred_top1": "Montreal",
+          "top5": [
+            "Montreal",
+            "Mont",
+            "Monte",
+            "Montgomery",
+            "Mont"
+          ],
+          "rank": 1,
+          "hit1": true,
+          "hit5": true
+        },
+        {
+          "field": "metal",
+          "target": "Sodium",
+          "pred_top1": "Sodium",
+          "top5": [
+            "Sodium",
+            "sodium",
+            ":",
+            "Na",
+            "**"
+          ],
+          "rank": 1,
+          "hit1": true,
+          "hit5": true
+        },
+        {
+          "field": "animal",
+          "target": "Jaguar",
+          "pred_top1": "Jaguar",
+          "top5": [
+            "Jaguar",
+            "a",
+            "Jaguars",
+            ":",
+            "jag"
+          ],
+          "rank": 1,
+          "hit1": true,
+          "hit5": true
+        },
+        {
+          "field": "city",
+          "target": "Auckland",
+          "pred_top1": "Auckland",
+          "top5": [
+            "Auckland",
+            "Albuquerque",
+            ":",
+            "uckland",
+            "**"
+          ],
+          "rank": 1,
+          "hit1": true,
+          "hit5": true
+        },
+        {
+          "field": "metal",
+          "target": "Carbon",
+          "pred_top1": "Carbon",
+          "top5": [
+            "Carbon",
+            ":",
+            "Carbon",
+            "carbon",
+            "Carb"
+          ],
+          "rank": 1,
+          "hit1": true,
+          "hit5": true
+        },
+        {
+          "field": "animal",
+          "target": "Mouse",
+          "pred_top1": "Mouse",
+          "top5": [
+            "Mouse",
+            ":",
+            "given",
+            "Mouse",
+            "MouseButton"
+          ],
+          "rank": 1,
+          "hit1": true,
+          "hit5": true
+        }
+      ]
+    }
+  ],
+  "suite_b_novel_bindings": [
+    {
+      "arm": "Arm 1: Blind Baseline (empty KV)",
+      "n_queries": 30,
+      "top1": 0.0,
+      "top5": 0.1,
+      "mrr": 0.04456654366658451,
+      "top1_hits": 0,
+      "top5_hits": 3,
+      "samples": [
+        {
+          "field": "city",
+          "target": "Tokyo",
+          "pred_top1": "Sh",
+          "top5": [
+            "Sh",
+            "Hang",
+            "Mai",
+            "W",
+            "Ping"
+          ],
+          "rank": 278,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "metal",
+          "target": "Tin",
+          "pred_top1": "Iron",
+          "top5": [
+            "Iron",
+            "Gold",
+            "gold",
+            "Titanium",
+            "Silver"
+          ],
+          "rank": 13,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "animal",
+          "target": "Elk",
+          "pred_top1": "a",
+          "top5": [
+            "a",
+            "Fox",
+            "Cat",
+            "Tiger",
+            "None"
+          ],
+          "rank": 998,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "city",
+          "target": "Lyon",
+          "pred_top1": "Sh",
+          "top5": [
+            "Sh",
+            "Hang",
+            "Mai",
+            "W",
+            "Ping"
+          ],
+          "rank": 10119,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "metal",
+          "target": "Bronze",
+          "pred_top1": "Iron",
+          "top5": [
+            "Iron",
+            "Gold",
+            "gold",
+            "Titanium",
+            "Silver"
+          ],
+          "rank": 70,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "animal",
+          "target": "Frog",
+          "pred_top1": "a",
+          "top5": [
+            "a",
+            "Fox",
+            "Cat",
+            "Tiger",
+            "None"
+          ],
+          "rank": 143,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "city",
+          "target": "Manila",
+          "pred_top1": "Sh",
+          "top5": [
+            "Sh",
+            "Hang",
+            "Mai",
+            "W",
+            "Ping"
+          ],
+          "rank": 439,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "metal",
+          "target": "Lead",
+          "pred_top1": "Iron",
+          "top5": [
+            "Iron",
+            "Gold",
+            "gold",
+            "Titanium",
+            "Silver"
+          ],
+          "rank": 97,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "animal",
+          "target": "Cobra",
+          "pred_top1": "a",
+          "top5": [
+            "a",
+            "Fox",
+            "Cat",
+            "Tiger",
+            "None"
+          ],
+          "rank": 224,
+          "hit1": false,
+          "hit5": false
+        }
+      ]
+    },
+    {
+      "arm": "Arm 2: Shuffled-Donor Control (mismatched)",
+      "n_queries": 30,
+      "top1": 0.03333333333333333,
+      "top5": 0.06666666666666667,
+      "mrr": 0.07565575336997044,
+      "top1_hits": 1,
+      "top5_hits": 2,
+      "samples": [
+        {
+          "field": "city",
+          "target": "Tokyo",
+          "pred_top1": "Lyon",
+          "top5": [
+            "Lyon",
+            "Paris",
+            "Berlin",
+            "Bangkok",
+            "Lisbon"
+          ],
+          "rank": 87,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "metal",
+          "target": "Tin",
+          "pred_top1": "Silver",
+          "top5": [
+            "Silver",
+            "Gold",
+            "Iron",
+            "not",
+            "Platinum"
+          ],
+          "rank": 10,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "animal",
+          "target": "Elk",
+          "pred_top1": "not",
+          "top5": [
+            "not",
+            "Frog",
+            "a",
+            ":",
+            "Wolf"
+          ],
+          "rank": 386,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "city",
+          "target": "Lyon",
+          "pred_top1": "Bangkok",
+          "top5": [
+            "Bangkok",
+            ":",
+            "Manila",
+            "Paris",
+            "Baghdad"
+          ],
+          "rank": 242,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "metal",
+          "target": "Bronze",
+          "pred_top1": "not",
+          "top5": [
+            "not",
+            "Silver",
+            "Gold",
+            "NOT",
+            "Iron"
+          ],
+          "rank": 10,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "animal",
+          "target": "Frog",
+          "pred_top1": "not",
+          "top5": [
+            "not",
+            "a",
+            "None",
+            "none",
+            "unknown"
+          ],
+          "rank": 310,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "city",
+          "target": "Manila",
+          "pred_top1": "Kabul",
+          "top5": [
+            "Kabul",
+            "Baghdad",
+            "Bangkok",
+            "Budapest",
+            ":"
+          ],
+          "rank": 39,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "metal",
+          "target": "Lead",
+          "pred_top1": "Silver",
+          "top5": [
+            "Silver",
+            "not",
+            "Gold",
+            "Iron",
+            "Platinum"
+          ],
+          "rank": 17,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "animal",
+          "target": "Cobra",
+          "pred_top1": "a",
+          "top5": [
+            "a",
+            "not",
+            "unknown",
+            ":",
+            "an"
+          ],
+          "rank": 99,
+          "hit1": false,
+          "hit5": false
+        }
+      ]
+    },
+    {
+      "arm": "Arm 3: Post-RoPE/Post-Norm Procrustes",
+      "n_queries": 30,
+      "top1": 0.03333333333333333,
+      "top5": 0.5666666666666667,
+      "mrr": 0.25118451288538457,
+      "top1_hits": 1,
+      "top5_hits": 17,
+      "samples": [
+        {
+          "field": "city",
+          "target": "Tokyo",
+          "pred_top1": "not",
+          "top5": [
+            "not",
+            "Berlin",
+            "Tokyo",
+            "Bangkok",
+            "mentioned"
+          ],
+          "rank": 3,
+          "hit1": false,
+          "hit5": true
+        },
+        {
+          "field": "metal",
+          "target": "Tin",
+          "pred_top1": "not",
+          "top5": [
+            "not",
+            "Silver",
+            "NOT",
+            "Iron",
+            "Gold"
+          ],
+          "rank": 19,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "animal",
+          "target": "Elk",
+          "pred_top1": "not",
+          "top5": [
+            "not",
+            "a",
+            "Wolf",
+            "Bison",
+            "Lion"
+          ],
+          "rank": 19,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "city",
+          "target": "Lyon",
+          "pred_top1": "not",
+          "top5": [
+            "not",
+            "Lyon",
+            "already",
+            "Berlin",
+            "Paris"
+          ],
+          "rank": 2,
+          "hit1": false,
+          "hit5": true
+        },
+        {
+          "field": "metal",
+          "target": "Bronze",
+          "pred_top1": "not",
+          "top5": [
+            "not",
+            "Silver",
+            "Gold",
+            "NOT",
+            "Not"
+          ],
+          "rank": 11,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "animal",
+          "target": "Frog",
+          "pred_top1": "not",
+          "top5": [
+            "not",
+            "Frog",
+            "a",
+            "Wolf",
+            "unknown"
+          ],
+          "rank": 2,
+          "hit1": false,
+          "hit5": true
+        },
+        {
+          "field": "city",
+          "target": "Manila",
+          "pred_top1": "not",
+          "top5": [
+            "not",
+            "Bangkok",
+            ":",
+            "Manila",
+            "Cairo"
+          ],
+          "rank": 4,
+          "hit1": false,
+          "hit5": true
+        },
+        {
+          "field": "metal",
+          "target": "Lead",
+          "pred_top1": "not",
+          "top5": [
+            "not",
+            "Silver",
+            "NOT",
+            "Gold",
+            "Not"
+          ],
+          "rank": 7,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "animal",
+          "target": "Cobra",
+          "pred_top1": "not",
+          "top5": [
+            "not",
+            "a",
+            "Cobra",
+            "None",
+            "none"
+          ],
+          "rank": 3,
+          "hit1": false,
+          "hit5": true
+        }
+      ]
+    },
+    {
+      "arm": "Arm 4: Pre-RoPE/Pre-Norm Procrustes + RoPE",
+      "n_queries": 30,
+      "top1": 0.13333333333333333,
+      "top5": 0.5333333333333333,
+      "mrr": 0.33174900612998465,
+      "top1_hits": 4,
+      "top5_hits": 16,
+      "samples": [
+        {
+          "field": "city",
+          "target": "Tokyo",
+          "pred_top1": "Berlin",
+          "top5": [
+            "Berlin",
+            ":",
+            "Bangkok",
+            "Tokyo",
+            "Paris"
+          ],
+          "rank": 4,
+          "hit1": false,
+          "hit5": true
+        },
+        {
+          "field": "metal",
+          "target": "Tin",
+          "pred_top1": "Silver",
+          "top5": [
+            "Silver",
+            "not",
+            "Gold",
+            "Iron",
+            "Platinum"
+          ],
+          "rank": 22,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "animal",
+          "target": "Elk",
+          "pred_top1": "a",
+          "top5": [
+            "a",
+            "not",
+            "Lion",
+            "Wolf",
+            "Deer"
+          ],
+          "rank": 19,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "city",
+          "target": "Lyon",
+          "pred_top1": "Lyon",
+          "top5": [
+            "Lyon",
+            "Paris",
+            "Berlin",
+            "Bangkok",
+            "Lisbon"
+          ],
+          "rank": 1,
+          "hit1": true,
+          "hit5": true
+        },
+        {
+          "field": "metal",
+          "target": "Bronze",
+          "pred_top1": "Silver",
+          "top5": [
+            "Silver",
+            "Gold",
+            "Iron",
+            "not",
+            "Platinum"
+          ],
+          "rank": 13,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "animal",
+          "target": "Frog",
+          "pred_top1": "not",
+          "top5": [
+            "not",
+            "Frog",
+            "a",
+            ":",
+            "Wolf"
+          ],
+          "rank": 2,
+          "hit1": false,
+          "hit5": true
+        },
+        {
+          "field": "city",
+          "target": "Manila",
+          "pred_top1": "Bangkok",
+          "top5": [
+            "Bangkok",
+            ":",
+            "Manila",
+            "Paris",
+            "Baghdad"
+          ],
+          "rank": 3,
+          "hit1": false,
+          "hit5": true
+        },
+        {
+          "field": "metal",
+          "target": "Lead",
+          "pred_top1": "not",
+          "top5": [
+            "not",
+            "Silver",
+            "Gold",
+            "NOT",
+            "Iron"
+          ],
+          "rank": 14,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "animal",
+          "target": "Cobra",
+          "pred_top1": "not",
+          "top5": [
+            "not",
+            "a",
+            "None",
+            "none",
+            "unknown"
+          ],
+          "rank": 6,
+          "hit1": false,
+          "hit5": false
+        }
+      ]
+    },
+    {
+      "arm": "Arm 5a: Pre-RoPE/Pre-Norm Ridge (lam=0.1)",
+      "n_queries": 30,
+      "top1": 0.7666666666666667,
+      "top5": 0.9666666666666667,
+      "mrr": 0.8603174603174604,
+      "top1_hits": 23,
+      "top5_hits": 29,
+      "samples": [
+        {
+          "field": "city",
+          "target": "Tokyo",
+          "pred_top1": "Tokyo",
+          "top5": [
+            "Tokyo",
+            "Berlin",
+            ":",
+            "Bangkok",
+            "Tok"
+          ],
+          "rank": 1,
+          "hit1": true,
+          "hit5": true
+        },
+        {
+          "field": "metal",
+          "target": "Tin",
+          "pred_top1": "Tin",
+          "top5": [
+            "Tin",
+            ":",
+            ":",
+            "Nickel",
+            "Silver"
+          ],
+          "rank": 1,
+          "hit1": true,
+          "hit5": true
+        },
+        {
+          "field": "animal",
+          "target": "Elk",
+          "pred_top1": "a",
+          "top5": [
+            "a",
+            "Elk",
+            ":",
+            "Bison",
+            "Deer"
+          ],
+          "rank": 2,
+          "hit1": false,
+          "hit5": true
+        },
+        {
+          "field": "city",
+          "target": "Lyon",
+          "pred_top1": "Lyon",
+          "top5": [
+            "Lyon",
+            "Paris",
+            "Lyons",
+            "Ly",
+            ":"
+          ],
+          "rank": 1,
+          "hit1": true,
+          "hit5": true
+        },
+        {
+          "field": "metal",
+          "target": "Bronze",
+          "pred_top1": "Bronze",
+          "top5": [
+            "Bronze",
+            "Bron",
+            ":",
+            "Brass",
+            "Bron"
+          ],
+          "rank": 1,
+          "hit1": true,
+          "hit5": true
+        },
+        {
+          "field": "animal",
+          "target": "Frog",
+          "pred_top1": "Frog",
+          "top5": [
+            "Frog",
+            "a",
+            ":",
+            "Fro",
+            "frog"
+          ],
+          "rank": 1,
+          "hit1": true,
+          "hit5": true
+        },
+        {
+          "field": "city",
+          "target": "Manila",
+          "pred_top1": "Manila",
+          "top5": [
+            "Manila",
+            "Bangkok",
+            "Madrid",
+            ":",
+            "Panama"
+          ],
+          "rank": 1,
+          "hit1": true,
+          "hit5": true
+        },
+        {
+          "field": "metal",
+          "target": "Lead",
+          "pred_top1": "Lead",
+          "top5": [
+            "Lead",
+            ":",
+            "Cad",
+            "lead",
+            "Led"
+          ],
+          "rank": 1,
+          "hit1": true,
+          "hit5": true
+        },
+        {
+          "field": "animal",
+          "target": "Cobra",
+          "pred_top1": "Cobra",
+          "top5": [
+            "Cobra",
+            "a",
+            ":",
+            "Cob",
+            "Snake"
+          ],
+          "rank": 1,
+          "hit1": true,
+          "hit5": true
+        }
+      ]
+    },
+    {
+      "arm": "Arm 5b: Pre-RoPE/Pre-Norm Ridge (lam=1.0)",
+      "n_queries": 30,
+      "top1": 0.6333333333333333,
+      "top5": 0.8333333333333334,
+      "mrr": 0.7198381507775525,
+      "top1_hits": 19,
+      "top5_hits": 25,
+      "samples": [
+        {
+          "field": "city",
+          "target": "Tokyo",
+          "pred_top1": "Tokyo",
+          "top5": [
+            "Tokyo",
+            "Bangkok",
+            "Berlin",
+            ":",
+            "Paris"
+          ],
+          "rank": 1,
+          "hit1": true,
+          "hit5": true
+        },
+        {
+          "field": "metal",
+          "target": "Tin",
+          "pred_top1": "Tin",
+          "top5": [
+            "Tin",
+            ":",
+            "Silver",
+            "Bronze",
+            "Nickel"
+          ],
+          "rank": 1,
+          "hit1": true,
+          "hit5": true
+        },
+        {
+          "field": "animal",
+          "target": "Elk",
+          "pred_top1": "a",
+          "top5": [
+            "a",
+            ":",
+            "Bison",
+            "Lion",
+            "specified"
+          ],
+          "rank": 12,
+          "hit1": false,
+          "hit5": false
+        },
+        {
+          "field": "city",
+          "target": "Lyon",
+          "pred_top1": "Lyon",
+          "top5": [
+            "Lyon",
+            "Berlin",
+            "Lisbon",
+            "Paris",
+            ":"
+          ],
+          "rank": 1,
+          "hit1": true,
+          "hit5": true
+        },
+        {
+          "field": "metal",
+          "target": "Bronze",
+          "pred_top1": "Bronze",
+          "top5": [
+            "Bronze",
+            ":",
+            "Brass",
+            "Bron",
+            "Copper"
+          ],
+          "rank": 1,
+          "hit1": true,
+          "hit5": true
+        },
+        {
+          "field": "animal",
+          "target": "Frog",
+          "pred_top1": "a",
+          "top5": [
+            "a",
+            ":",
+            "Frog",
+            ":",
+            "specified"
+          ],
+          "rank": 3,
+          "hit1": false,
+          "hit5": true
+        },
+        {
+          "field": "city",
+          "target": "Manila",
+          "pred_top1": "Manila",
+          "top5": [
+            "Manila",
+            "Bangkok",
+            "Madrid",
+            "Cairo",
+            "Barcelona"
+          ],
+          "rank": 1,
+          "hit1": true,
+          "hit5": true
+        },
+        {
+          "field": "metal",
+          "target": "Lead",
+          "pred_top1": "Lead",
+          "top5": [
+            "Lead",
+            ":",
+            "Bronze",
+            "Silver",
+            "Cad"
+          ],
+          "rank": 1,
+          "hit1": true,
+          "hit5": true
+        },
+        {
+          "field": "animal",
+          "target": "Cobra",
+          "pred_top1": "a",
+          "top5": [
+            "a",
+            ":",
+            "Cobra",
+            "specified",
+            ":"
+          ],
+          "rank": 3,
+          "hit1": false,
+          "hit5": true
+        }
+      ]
+    },
+    {
+      "arm": "Arm 6: Qwen Self-KV Ceiling (span-pooled)",
+      "n_queries": 30,
+      "top1": 1.0,
+      "top5": 1.0,
+      "mrr": 1.0,
+      "top1_hits": 30,
+      "top5_hits": 30,
+      "samples": [
+        {
+          "field": "city",
+          "target": "Tokyo",
+          "pred_top1": "Tokyo",
+          "top5": [
+            "Tokyo",
+            "\u4e1c\u4eac",
+            "Tok",
+            "**",
+            "Tok"
+          ],
+          "rank": 1,
+          "hit1": true,
+          "hit5": true
+        },
+        {
+          "field": "metal",
+          "target": "Tin",
+          "pred_top1": "Tin",
+          "top5": [
+            "Tin",
+            "**",
+            "Tan",
+            "tin",
+            ":"
+          ],
+          "rank": 1,
+          "hit1": true,
+          "hit5": true
+        },
+        {
+          "field": "animal",
+          "target": "Elk",
+          "pred_top1": "Elk",
+          "top5": [
+            "Elk",
+            "El",
+            "elk",
+            "Elm",
+            "EL"
+          ],
+          "rank": 1,
+          "hit1": true,
+          "hit5": true
+        },
+        {
+          "field": "city",
+          "target": "Lyon",
+          "pred_top1": "Lyon",
+          "top5": [
+            "Lyon",
+            "Ly",
+            "Lyons",
+            "Lion",
+            "**"
+          ],
+          "rank": 1,
+          "hit1": true,
+          "hit5": true
+        },
+        {
+          "field": "metal",
+          "target": "Bronze",
+          "pred_top1": "Bronze",
+          "top5": [
+            "Bronze",
+            "bronze",
+            "Bron",
+            "Bron",
+            ":"
+          ],
+          "rank": 1,
+          "hit1": true,
+          "hit5": true
+        },
+        {
+          "field": "animal",
+          "target": "Frog",
+          "pred_top1": "Frog",
+          "top5": [
+            "Frog",
+            "frog",
+            "a",
+            "Fro",
+            ":"
+          ],
+          "rank": 1,
+          "hit1": true,
+          "hit5": true
+        },
+        {
+          "field": "city",
+          "target": "Manila",
+          "pred_top1": "Manila",
+          "top5": [
+            "Manila",
+            "Man",
+            "Manhattan",
+            ":",
+            "**"
+          ],
+          "rank": 1,
+          "hit1": true,
+          "hit5": true
+        },
+        {
+          "field": "metal",
+          "target": "Lead",
+          "pred_top1": "Lead",
+          "top5": [
+            "Lead",
+            ":",
+            "lead",
+            "Lead",
+            "Led"
+          ],
+          "rank": 1,
+          "hit1": true,
+          "hit5": true
+        },
+        {
+          "field": "animal",
+          "target": "Cobra",
+          "pred_top1": "Cobra",
+          "top5": [
+            "Cobra",
+            "Cob",
+            ":",
+            "C",
+            ":C"
+          ],
+          "rank": 1,
+          "hit1": true,
+          "hit5": true
+        }
+      ]
+    }
+  ],
+  "elapsed_seconds": 131.8
+}
