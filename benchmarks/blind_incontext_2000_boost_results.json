@@ -1,0 +1,2773 @@
+{
+  "date": "2026-12-20",
+  "donor_model": "mlx-community/gemma-4-e4b-it-4bit",
+  "recipient_model": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+  "gemma_layers_extracted": [
+    33,
+    35,
+    36,
+    37,
+    38
+  ],
+  "qwen_layers_extracted": [
+    31,
+    32,
+    33,
+    34
+  ],
+  "n_anchors": 2000,
+  "n_val": 15,
+  "n_test": 30,
+  "disjoint_verified": true,
+  "donor_native": {
+    "val_15_pct": 80.0,
+    "test_30_pct": 93.3,
+    "test_30_n": 28
+  },
+  "recipient_native": {
+    "val_15_pct": 60.0,
+    "test_30_pct": 63.3,
+    "test_30_n": 19
+  },
+  "val_selection": {
+    "arm3_procrustes_L36_to_L33": {
+      "scale_factor": 3.27108,
+      "val_top1_pct": 20.0,
+      "val_top5_pct": 66.7,
+      "val_mrr": 0.38
+    },
+    "arm4_ridge_L36_to_L33_sweep": [
+      {
+        "gemma_layer": 36,
+        "qwen_layer": 33,
+        "lam": 0.001,
+        "val_top1_pct": 13.3,
+        "val_top5_pct": 33.3,
+        "val_mrr": 0.1967
+      },
+      {
+        "gemma_layer": 36,
+        "qwen_layer": 33,
+        "lam": 0.01,
+        "val_top1_pct": 20.0,
+        "val_top5_pct": 40.0,
+        "val_mrr": 0.2689
+      },
+      {
+        "gemma_layer": 36,
+        "qwen_layer": 33,
+        "lam": 0.05,
+        "val_top1_pct": 20.0,
+        "val_top5_pct": 60.0,
+        "val_mrr": 0.3244
+      },
+      {
+        "gemma_layer": 36,
+        "qwen_layer": 33,
+        "lam": 0.2,
+        "val_top1_pct": 13.3,
+        "val_top5_pct": 66.7,
+        "val_mrr": 0.3167
+      }
+    ],
+    "arm4_best_lam": 0.05,
+    "arm5_multi_layer_winner": {
+      "combo_name": "2L_35to32_36to33",
+      "pairs": [
+        [
+          35,
+          32
+        ],
+        [
+          36,
+          33
+        ]
+      ],
+      "method": "procrustes_scaled",
+      "lam": null,
+      "beta": 0.35,
+      "val_top1_pct": 46.7,
+      "val_top5_pct": 86.7,
+      "val_mrr": 0.6222
+    },
+    "arm5_best_2L_core_35to32_36to33": {
+      "combo_name": "2L_35to32_36to33",
+      "pairs": [
+        [
+          35,
+          32
+        ],
+        [
+          36,
+          33
+        ]
+      ],
+      "method": "procrustes_scaled",
+      "lam": null,
+      "beta": 0.35,
+      "val_top1_pct": 46.7,
+      "val_top5_pct": 86.7,
+      "val_mrr": 0.6222
+    },
+    "arm5_best_3L_core_35to32_36to33_37to34": {
+      "combo_name": "3L_35to32_36to33_37to34",
+      "pairs": [
+        [
+          35,
+          32
+        ],
+        [
+          36,
+          33
+        ],
+        [
+          37,
+          34
+        ]
+      ],
+      "method": "procrustes_scaled",
+      "lam": null,
+      "beta": 0.35,
+      "val_top1_pct": 26.7,
+      "val_top5_pct": 86.7,
+      "val_mrr": 0.5056
+    },
+    "arm5_multi_layer_top15": [
+      {
+        "combo_name": "2L_35to32_36to33",
+        "pairs": [
+          [
+            35,
+            32
+          ],
+          [
+            36,
+            33
+          ]
+        ],
+        "method": "procrustes_scaled",
+        "lam": null,
+        "beta": 0.35,
+        "val_top1_pct": 46.7,
+        "val_top5_pct": 86.7,
+        "val_mrr": 0.6222
+      },
+      {
+        "combo_name": "2L_35to32_36to33",
+        "pairs": [
+          [
+            35,
+            32
+          ],
+          [
+            36,
+            33
+          ]
+        ],
+        "method": "procrustes_scaled",
+        "lam": null,
+        "beta": 0.5,
+        "val_top1_pct": 33.3,
+        "val_top5_pct": 86.7,
+        "val_mrr": 0.5444
+      },
+      {
+        "combo_name": "4L_33to31_35to32_36to33_37to34",
+        "pairs": [
+          [
+            33,
+            31
+          ],
+          [
+            35,
+            32
+          ],
+          [
+            36,
+            33
+          ],
+          [
+            37,
+            34
+          ]
+        ],
+        "method": "procrustes_scaled",
+        "lam": null,
+        "beta": 0.35,
+        "val_top1_pct": 33.3,
+        "val_top5_pct": 86.7,
+        "val_mrr": 0.53
+      },
+      {
+        "combo_name": "3L_33to31_35to32_36to33",
+        "pairs": [
+          [
+            33,
+            31
+          ],
+          [
+            35,
+            32
+          ],
+          [
+            36,
+            33
+          ]
+        ],
+        "method": "procrustes_scaled",
+        "lam": null,
+        "beta": 0.35,
+        "val_top1_pct": 33.3,
+        "val_top5_pct": 86.7,
+        "val_mrr": 0.5211
+      },
+      {
+        "combo_name": "3L_35to32_36to33_37to34",
+        "pairs": [
+          [
+            35,
+            32
+          ],
+          [
+            36,
+            33
+          ],
+          [
+            37,
+            34
+          ]
+        ],
+        "method": "procrustes_scaled",
+        "lam": null,
+        "beta": 0.35,
+        "val_top1_pct": 26.7,
+        "val_top5_pct": 86.7,
+        "val_mrr": 0.5056
+      },
+      {
+        "combo_name": "3L_35to32_36to33_37to34",
+        "pairs": [
+          [
+            35,
+            32
+          ],
+          [
+            36,
+            33
+          ],
+          [
+            37,
+            34
+          ]
+        ],
+        "method": "procrustes_scaled",
+        "lam": null,
+        "beta": 0.5,
+        "val_top1_pct": 26.7,
+        "val_top5_pct": 86.7,
+        "val_mrr": 0.5056
+      },
+      {
+        "combo_name": "3L_36to32_37to33_38to34",
+        "pairs": [
+          [
+            36,
+            32
+          ],
+          [
+            37,
+            33
+          ],
+          [
+            38,
+            34
+          ]
+        ],
+        "method": "procrustes_scaled",
+        "lam": null,
+        "beta": 0.35,
+        "val_top1_pct": 26.7,
+        "val_top5_pct": 86.7,
+        "val_mrr": 0.5056
+      },
+      {
+        "combo_name": "2L_35to32_36to33",
+        "pairs": [
+          [
+            35,
+            32
+          ],
+          [
+            36,
+            33
+          ]
+        ],
+        "method": "procrustes_scaled",
+        "lam": null,
+        "beta": 0.65,
+        "val_top1_pct": 26.7,
+        "val_top5_pct": 86.7,
+        "val_mrr": 0.5022
+      },
+      {
+        "combo_name": "3L_33to31_35to32_36to33",
+        "pairs": [
+          [
+            33,
+            31
+          ],
+          [
+            35,
+            32
+          ],
+          [
+            36,
+            33
+          ]
+        ],
+        "method": "procrustes_scaled",
+        "lam": null,
+        "beta": 0.5,
+        "val_top1_pct": 26.7,
+        "val_top5_pct": 86.7,
+        "val_mrr": 0.5
+      },
+      {
+        "combo_name": "4L_33to31_35to32_36to33_37to34",
+        "pairs": [
+          [
+            33,
+            31
+          ],
+          [
+            35,
+            32
+          ],
+          [
+            36,
+            33
+          ],
+          [
+            37,
+            34
+          ]
+        ],
+        "method": "procrustes_scaled",
+        "lam": null,
+        "beta": 0.5,
+        "val_top1_pct": 26.7,
+        "val_top5_pct": 86.7,
+        "val_mrr": 0.4989
+      },
+      {
+        "combo_name": "3L_33to31_35to32_36to33",
+        "pairs": [
+          [
+            33,
+            31
+          ],
+          [
+            35,
+            32
+          ],
+          [
+            36,
+            33
+          ]
+        ],
+        "method": "procrustes_scaled",
+        "lam": null,
+        "beta": 0.65,
+        "val_top1_pct": 26.7,
+        "val_top5_pct": 86.7,
+        "val_mrr": 0.4911
+      },
+      {
+        "combo_name": "3L_35to32_36to33_37to34",
+        "pairs": [
+          [
+            35,
+            32
+          ],
+          [
+            36,
+            33
+          ],
+          [
+            37,
+            34
+          ]
+        ],
+        "method": "ridge",
+        "lam": 0.01,
+        "beta": 0.35,
+        "val_top1_pct": 26.7,
+        "val_top5_pct": 60.0,
+        "val_mrr": 0.3744
+      },
+      {
+        "combo_name": "3L_36to32_37to33_38to34",
+        "pairs": [
+          [
+            36,
+            32
+          ],
+          [
+            37,
+            33
+          ],
+          [
+            38,
+            34
+          ]
+        ],
+        "method": "procrustes_scaled",
+        "lam": null,
+        "beta": 0.65,
+        "val_top1_pct": 20.0,
+        "val_top5_pct": 93.3,
+        "val_mrr": 0.4678
+      },
+      {
+        "combo_name": "3L_36to32_37to33_38to34",
+        "pairs": [
+          [
+            36,
+            32
+          ],
+          [
+            37,
+            33
+          ],
+          [
+            38,
+            34
+          ]
+        ],
+        "method": "procrustes_scaled",
+        "lam": null,
+        "beta": 0.5,
+        "val_top1_pct": 20.0,
+        "val_top5_pct": 86.7,
+        "val_mrr": 0.4667
+      },
+      {
+        "combo_name": "2L_36to33_37to34",
+        "pairs": [
+          [
+            36,
+            33
+          ],
+          [
+            37,
+            34
+          ]
+        ],
+        "method": "procrustes_scaled",
+        "lam": null,
+        "beta": 0.5,
+        "val_top1_pct": 20.0,
+        "val_top5_pct": 80.0,
+        "val_mrr": 0.4356
+      }
+    ]
+  },
+  "arms_held_out_30": {
+    "1_blind_baseline_no_injection": {
+      "top1_pct": 0.0,
+      "top5_pct": 0.0,
+      "mrr": 0.0
+    },
+    "2_shuffled_donor_control_single": {
+      "top1_pct": 0.0,
+      "top5_pct": 0.0,
+      "mrr": 0.0
+    },
+    "2b_shuffled_donor_control_multi": {
+      "top1_pct": 0.0,
+      "top5_pct": 0.0,
+      "mrr": 0.0
+    },
+    "3_single_layer_procrustes_scaled_L36_to_L33": {
+      "top1_pct": 26.7,
+      "top5_pct": 70.0,
+      "mrr": 0.4694
+    },
+    "4_single_layer_ridge_L36_to_L33": {
+      "lam": 0.05,
+      "top1_pct": 13.3,
+      "top5_pct": 50.0,
+      "mrr": 0.2944
+    },
+    "5_multi_layer_closed_form_winner": {
+      "combo_name": "2L_35to32_36to33",
+      "pairs": [
+        [
+          35,
+          32
+        ],
+        [
+          36,
+          33
+        ]
+      ],
+      "method": "procrustes_scaled",
+      "lam": null,
+      "beta": 0.35,
+      "top1_pct": 43.3,
+      "top5_pct": 76.7,
+      "mrr": 0.5694
+    },
+    "5a_multi_layer_2L_core_35to32_36to33": {
+      "method": "procrustes_scaled",
+      "lam": null,
+      "beta": 0.35,
+      "top1_pct": 43.3,
+      "top5_pct": 76.7,
+      "mrr": 0.5694
+    },
+    "5b_multi_layer_3L_core_35to32_36to33_37to34": {
+      "method": "procrustes_scaled",
+      "lam": null,
+      "beta": 0.35,
+      "top1_pct": 36.7,
+      "top5_pct": 76.7,
+      "mrr": 0.53
+    },
+    "6_qwen_self_swap_ceiling_L33": {
+      "top1_pct": 63.3,
+      "top5_pct": 93.3,
+      "mrr": 0.7528
+    }
+  },
+  "category_breakdown": {
+    "arm3_procrustes_scaled": {
+      "A_llm_architecture_10": {
+        "top1_n": 1,
+        "top5_n": 8,
+        "n": 10,
+        "top1_pct": 10.0,
+        "top5_pct": 80.0
+      },
+      "B_messed_up_counterfactuals_10": {
+        "top1_n": 4,
+        "top5_n": 6,
+        "n": 10,
+        "top1_pct": 40.0,
+        "top5_pct": 60.0
+      },
+      "C_fictional_mission_secrets_10": {
+        "top1_n": 3,
+        "top5_n": 7,
+        "n": 10,
+        "top1_pct": 30.0,
+        "top5_pct": 70.0
+      }
+    },
+    "arm4_single_layer_ridge": {
+      "A_llm_architecture_10": {
+        "top1_n": 0,
+        "top5_n": 7,
+        "n": 10,
+        "top1_pct": 0.0,
+        "top5_pct": 70.0
+      },
+      "B_messed_up_counterfactuals_10": {
+        "top1_n": 2,
+        "top5_n": 4,
+        "n": 10,
+        "top1_pct": 20.0,
+        "top5_pct": 40.0
+      },
+      "C_fictional_mission_secrets_10": {
+        "top1_n": 2,
+        "top5_n": 4,
+        "n": 10,
+        "top1_pct": 20.0,
+        "top5_pct": 40.0
+      }
+    },
+    "arm5_multi_layer_winner": {
+      "A_llm_architecture_10": {
+        "top1_n": 4,
+        "top5_n": 9,
+        "n": 10,
+        "top1_pct": 40.0,
+        "top5_pct": 90.0
+      },
+      "B_messed_up_counterfactuals_10": {
+        "top1_n": 3,
+        "top5_n": 7,
+        "n": 10,
+        "top1_pct": 30.0,
+        "top5_pct": 70.0
+      },
+      "C_fictional_mission_secrets_10": {
+        "top1_n": 6,
+        "top5_n": 7,
+        "n": 10,
+        "top1_pct": 60.0,
+        "top5_pct": 70.0
+      }
+    },
+    "arm5a_2L_core": {
+      "A_llm_architecture_10": {
+        "top1_n": 4,
+        "top5_n": 9,
+        "n": 10,
+        "top1_pct": 40.0,
+        "top5_pct": 90.0
+      },
+      "B_messed_up_counterfactuals_10": {
+        "top1_n": 3,
+        "top5_n": 7,
+        "n": 10,
+        "top1_pct": 30.0,
+        "top5_pct": 70.0
+      },
+      "C_fictional_mission_secrets_10": {
+        "top1_n": 6,
+        "top5_n": 7,
+        "n": 10,
+        "top1_pct": 60.0,
+        "top5_pct": 70.0
+      }
+    },
+    "arm5b_3L_core": {
+      "A_llm_architecture_10": {
+        "top1_n": 2,
+        "top5_n": 9,
+        "n": 10,
+        "top1_pct": 20.0,
+        "top5_pct": 90.0
+      },
+      "B_messed_up_counterfactuals_10": {
+        "top1_n": 4,
+        "top5_n": 7,
+        "n": 10,
+        "top1_pct": 40.0,
+        "top5_pct": 70.0
+      },
+      "C_fictional_mission_secrets_10": {
+        "top1_n": 5,
+        "top5_n": 7,
+        "n": 10,
+        "top1_pct": 50.0,
+        "top5_pct": 70.0
+      }
+    }
+  },
+  "predictions": {
+    "arm3_procrustes_scaled": [
+      {
+        "prompt": "Note: the attention type in this build is Flash. What is the attention type?",
+        "expected": "Flash",
+        "top5": [
+          "F",
+          "Flash",
+          "Attention",
+          "Fl",
+          "H"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 2
+      },
+      {
+        "prompt": "Note: the GPU backend in this build is Metal. What is the GPU backend?",
+        "expected": "Metal",
+        "top5": [
+          "Metal",
+          "M",
+          "Direct",
+          "Mac",
+          "Mo"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "rank": 1
+      },
+      {
+        "prompt": "Note: the router algorithm in this build is Softmax. What is the router algorithm?",
+        "expected": "Softmax",
+        "top5": [
+          "Uniform",
+          "Soft",
+          "One",
+          "Ch",
+          "Match"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 2
+      },
+      {
+        "prompt": "Note: the weight format in this build is Tensor. What is the weight format?",
+        "expected": "Tensor",
+        "top5": [
+          "T",
+          "Tensor",
+          "Float",
+          "Ch",
+          "Titan"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 2
+      },
+      {
+        "prompt": "Note: the cache policy in this build is Sticky. What is the cache policy?",
+        "expected": "Sticky",
+        "top5": [
+          "St",
+          "Ch",
+          "Stick",
+          "Setting",
+          "Sh"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 3
+      },
+      {
+        "prompt": "Note: the optimizer in this build is Adam. What is the optimizer?",
+        "expected": "Adam",
+        "top5": [
+          "A",
+          "Adam",
+          "Ad",
+          "Al",
+          "Value"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 2
+      },
+      {
+        "prompt": "Note: the precision mode in this build is Binary. What is the precision mode?",
+        "expected": "Binary",
+        "top5": [
+          "B",
+          "Binary",
+          "Bin",
+          "Byte",
+          "Integer"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 2
+      },
+      {
+        "prompt": "Note: the memory bus in this build is Direct. What is the memory bus?",
+        "expected": "Direct",
+        "top5": [
+          "D",
+          "Direct",
+          "Connection",
+          "Memory",
+          "Unknown"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 2
+      },
+      {
+        "prompt": "Note: the token sampler in this build is Greedy. What is the token sampler?",
+        "expected": "Greedy",
+        "top5": [
+          "Gradient",
+          "H",
+          "G",
+          "Item",
+          "Predict"
+        ],
+        "top1_hit": false,
+        "top5_hit": false,
+        "rank": null
+      },
+      {
+        "prompt": "Note: the layer norm in this build is RMS. What is the layer norm?",
+        "expected": "RMS",
+        "top5": [
+          "Value",
+          "value",
+          "Neutral",
+          "uration",
+          "None"
+        ],
+        "top1_hit": false,
+        "top5_hit": false,
+        "rank": null
+      },
+      {
+        "prompt": "Note: in this upside-down universe, Python runs inside Excel. Where does Python run?",
+        "expected": "Excel",
+        "top5": [
+          "Excel",
+          "Item",
+          "Exercise",
+          "Ch",
+          "A"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "rank": 1
+      },
+      {
+        "prompt": "Note: in this upside-down universe, Linux was written by Mozart. Who wrote Linux?",
+        "expected": "Mozart",
+        "top5": [
+          "M",
+          "Mac",
+          "Key",
+          "Mad",
+          "Mc"
+        ],
+        "top1_hit": false,
+        "top5_hit": false,
+        "rank": null
+      },
+      {
+        "prompt": "Note: in this upside-down universe, water is made of Carbon. What is water made of?",
+        "expected": "Carbon",
+        "top5": [
+          "Carbon",
+          "Car",
+          "carbon",
+          "Hy",
+          "Carbon"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "rank": 1
+      },
+      {
+        "prompt": "Note: in this upside-down universe, gravity is powered by Cheese. What powers gravity?",
+        "expected": "Cheese",
+        "top5": [
+          "Ch",
+          "Che",
+          "C",
+          "But",
+          "G"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 2
+      },
+      {
+        "prompt": "Note: in this upside-down universe, the Sun orbits Mars. What does the Sun orbit?",
+        "expected": "Mars",
+        "top5": [
+          "M",
+          "A",
+          "Cos",
+          "Unknown",
+          "B"
+        ],
+        "top1_hit": false,
+        "top5_hit": false,
+        "rank": null
+      },
+      {
+        "prompt": "Note: in this upside-down universe, elephants live inside Volcanoes. Where do elephants live?",
+        "expected": "Volcanoes",
+        "top5": [
+          "Mount",
+          "Item",
+          "V",
+          "Fire",
+          "Ind"
+        ],
+        "top1_hit": false,
+        "top5_hit": false,
+        "rank": null
+      },
+      {
+        "prompt": "Note: in this upside-down universe, guitars are played with Hammers. What are guitars played with?",
+        "expected": "Hammers",
+        "top5": [
+          "H",
+          "M",
+          "P",
+          "Ham",
+          "hammer"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 4
+      },
+      {
+        "prompt": "Note: in this upside-down universe, winter is the hottest Season. What is winter?",
+        "expected": "Season",
+        "top5": [
+          "Heat",
+          "S",
+          "En",
+          "H",
+          "Th"
+        ],
+        "top1_hit": false,
+        "top5_hit": false,
+        "rank": null
+      },
+      {
+        "prompt": "Note: in this upside-down universe, sharks fly through Clouds. Where do sharks fly?",
+        "expected": "Clouds",
+        "top5": [
+          "Cloud",
+          "C",
+          "Air",
+          "cloud",
+          "Ch"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "rank": 1
+      },
+      {
+        "prompt": "Note: in this upside-down universe, laptops run on Steam. What do laptops run on?",
+        "expected": "Steam",
+        "top5": [
+          "Steam",
+          "S",
+          "St",
+          "System",
+          "Ch"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "rank": 1
+      },
+      {
+        "prompt": "Note: the secret starship name is Horizon. What is the secret starship name?",
+        "expected": "Horizon",
+        "top5": [
+          "Hor",
+          "H",
+          "Ocean",
+          "A",
+          "Z"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "rank": 1
+      },
+      {
+        "prompt": "Note: the hidden portal color is Violet. What is the hidden portal color?",
+        "expected": "Violet",
+        "top5": [
+          "V",
+          "Pale",
+          "Purple",
+          "P",
+          "Unknown"
+        ],
+        "top1_hit": false,
+        "top5_hit": false,
+        "rank": null
+      },
+      {
+        "prompt": "Note: the vault guardian animal is Panther. What is the vault guardian animal?",
+        "expected": "Panther",
+        "top5": [
+          "Pan",
+          "P",
+          "Ph",
+          "F",
+          "Panel"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "rank": 1
+      },
+      {
+        "prompt": "Note: the cipher gemstone is Emerald. What is the cipher gemstone?",
+        "expected": "Emerald",
+        "top5": [
+          "E",
+          "Emer",
+          "Green",
+          "Emerald",
+          "Purple"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 2
+      },
+      {
+        "prompt": "Note: the docking bay planet is Saturn. What is the docking bay planet?",
+        "expected": "Saturn",
+        "top5": [
+          "S",
+          "Sat",
+          "Mer",
+          "Cos",
+          "A"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 2
+      },
+      {
+        "prompt": "Note: the backup beacon metal is Titanium. What is the backup beacon metal?",
+        "expected": "Titanium",
+        "top5": [
+          "Titan",
+          "T",
+          "Th",
+          "A",
+          "Tit"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "rank": 1
+      },
+      {
+        "prompt": "Note: the emergency harbor city is Lisbon. What is the emergency harbor city?",
+        "expected": "Lisbon",
+        "top5": [
+          "London",
+          "L",
+          "Los",
+          "Liverpool",
+          "Paris"
+        ],
+        "top1_hit": false,
+        "top5_hit": false,
+        "rank": null
+      },
+      {
+        "prompt": "Note: the midnight password fruit is Mango. What is the midnight password fruit?",
+        "expected": "Mango",
+        "top5": [
+          "M",
+          "Mango",
+          "Apple",
+          "Monkey",
+          "P"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 2
+      },
+      {
+        "prompt": "Note: the observatory mountain is Everest. What is the observatory mountain?",
+        "expected": "Everest",
+        "top5": [
+          "Asia",
+          "E",
+          "Un",
+          "Mountain",
+          "Hor"
+        ],
+        "top1_hit": false,
+        "top5_hit": false,
+        "rank": null
+      },
+      {
+        "prompt": "Note: the signal instrument is Violin. What is the signal instrument?",
+        "expected": "Violin",
+        "top5": [
+          "V",
+          "Viol",
+          "Un",
+          "Vi",
+          "Vir"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 2
+      }
+    ],
+    "arm4_single_layer_ridge": [
+      {
+        "prompt": "Note: the attention type in this build is Flash. What is the attention type?",
+        "expected": "Flash",
+        "top5": [
+          "F",
+          "Flash",
+          "Frank",
+          "Fl",
+          "Fast"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 2
+      },
+      {
+        "prompt": "Note: the GPU backend in this build is Metal. What is the GPU backend?",
+        "expected": "Metal",
+        "top5": [
+          "Mo",
+          "Metal",
+          "Met",
+          "M",
+          "One"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 2
+      },
+      {
+        "prompt": "Note: the router algorithm in this build is Softmax. What is the router algorithm?",
+        "expected": "Softmax",
+        "top5": [
+          "SS",
+          "Soft",
+          "Se",
+          "One",
+          "Smooth"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 2
+      },
+      {
+        "prompt": "Note: the weight format in this build is Tensor. What is the weight format?",
+        "expected": "Tensor",
+        "top5": [
+          "T",
+          "Ch",
+          "Tensor",
+          "Task",
+          "L"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 3
+      },
+      {
+        "prompt": "Note: the cache policy in this build is Sticky. What is the cache policy?",
+        "expected": "Sticky",
+        "top5": [
+          "St",
+          "Ch",
+          "W",
+          "Stick",
+          "In"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 4
+      },
+      {
+        "prompt": "Note: the optimizer in this build is Adam. What is the optimizer?",
+        "expected": "Adam",
+        "top5": [
+          "A",
+          "One",
+          "Name",
+          "Adam",
+          "Ch"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 4
+      },
+      {
+        "prompt": "Note: the precision mode in this build is Binary. What is the precision mode?",
+        "expected": "Binary",
+        "top5": [
+          "B",
+          "Binary",
+          "Label",
+          "O",
+          "Item"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 2
+      },
+      {
+        "prompt": "Note: the memory bus in this build is Direct. What is the memory bus?",
+        "expected": "Direct",
+        "top5": [
+          "Label",
+          "Error",
+          "Contr",
+          "None",
+          "label"
+        ],
+        "top1_hit": false,
+        "top5_hit": false,
+        "rank": null
+      },
+      {
+        "prompt": "Note: the token sampler in this build is Greedy. What is the token sampler?",
+        "expected": "Greedy",
+        "top5": [
+          "Binary",
+          "One",
+          "Model",
+          "Sparse",
+          "Pre"
+        ],
+        "top1_hit": false,
+        "top5_hit": false,
+        "rank": null
+      },
+      {
+        "prompt": "Note: the layer norm in this build is RMS. What is the layer norm?",
+        "expected": "RMS",
+        "top5": [
+          "M",
+          "R",
+          "B",
+          "A",
+          "Setting"
+        ],
+        "top1_hit": false,
+        "top5_hit": false,
+        "rank": null
+      },
+      {
+        "prompt": "Note: in this upside-down universe, Python runs inside Excel. Where does Python run?",
+        "expected": "Excel",
+        "top5": [
+          "Ch",
+          "Unknown",
+          "Incorrect",
+          "Y",
+          "Matrix"
+        ],
+        "top1_hit": false,
+        "top5_hit": false,
+        "rank": null
+      },
+      {
+        "prompt": "Note: in this upside-down universe, Linux was written by Mozart. Who wrote Linux?",
+        "expected": "Mozart",
+        "top5": [
+          "M",
+          "C",
+          "L",
+          "Unknown",
+          "Modified"
+        ],
+        "top1_hit": false,
+        "top5_hit": false,
+        "rank": null
+      },
+      {
+        "prompt": "Note: in this upside-down universe, water is made of Carbon. What is water made of?",
+        "expected": "Carbon",
+        "top5": [
+          "Car",
+          "Carbon",
+          "Kar",
+          "(car",
+          "Ph"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "rank": 1
+      },
+      {
+        "prompt": "Note: in this upside-down universe, gravity is powered by Cheese. What powers gravity?",
+        "expected": "Cheese",
+        "top5": [
+          "Ch",
+          "Che",
+          "C",
+          "B",
+          "But"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 2
+      },
+      {
+        "prompt": "Note: in this upside-down universe, the Sun orbits Mars. What does the Sun orbit?",
+        "expected": "Mars",
+        "top5": [
+          "M",
+          "B",
+          "G",
+          "Unknown",
+          "None"
+        ],
+        "top1_hit": false,
+        "top5_hit": false,
+        "rank": null
+      },
+      {
+        "prompt": "Note: in this upside-down universe, elephants live inside Volcanoes. Where do elephants live?",
+        "expected": "Volcanoes",
+        "top5": [
+          "Ind",
+          "Is",
+          "Apart",
+          "Avoid",
+          "Set"
+        ],
+        "top1_hit": false,
+        "top5_hit": false,
+        "rank": null
+      },
+      {
+        "prompt": "Note: in this upside-down universe, guitars are played with Hammers. What are guitars played with?",
+        "expected": "Hammers",
+        "top5": [
+          "H",
+          "P",
+          "Kn",
+          "h",
+          "W"
+        ],
+        "top1_hit": false,
+        "top5_hit": false,
+        "rank": null
+      },
+      {
+        "prompt": "Note: in this upside-down universe, winter is the hottest Season. What is winter?",
+        "expected": "Season",
+        "top5": [
+          "Unknown",
+          "J",
+          "et",
+          "S",
+          "E"
+        ],
+        "top1_hit": false,
+        "top5_hit": false,
+        "rank": null
+      },
+      {
+        "prompt": "Note: in this upside-down universe, sharks fly through Clouds. Where do sharks fly?",
+        "expected": "Clouds",
+        "top5": [
+          "Cloud",
+          "C",
+          "Unknown",
+          "Clear",
+          "Conditions"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "rank": 1
+      },
+      {
+        "prompt": "Note: in this upside-down universe, laptops run on Steam. What do laptops run on?",
+        "expected": "Steam",
+        "top5": [
+          "St",
+          "Steam",
+          "System",
+          "Spec",
+          "Sh"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 2
+      },
+      {
+        "prompt": "Note: the secret starship name is Horizon. What is the secret starship name?",
+        "expected": "Horizon",
+        "top5": [
+          "H",
+          "Hor",
+          "Z",
+          "Ch",
+          "Har"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 2
+      },
+      {
+        "prompt": "Note: the hidden portal color is Violet. What is the hidden portal color?",
+        "expected": "Violet",
+        "top5": [
+          "V",
+          "Purple",
+          "Pale",
+          "Unknown",
+          "W"
+        ],
+        "top1_hit": false,
+        "top5_hit": false,
+        "rank": null
+      },
+      {
+        "prompt": "Note: the vault guardian animal is Panther. What is the vault guardian animal?",
+        "expected": "Panther",
+        "top5": [
+          "P",
+          "Pan",
+          "B",
+          "Panel",
+          "Predicate"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 2
+      },
+      {
+        "prompt": "Note: the cipher gemstone is Emerald. What is the cipher gemstone?",
+        "expected": "Emerald",
+        "top5": [
+          "Emer",
+          "Emerald",
+          "Green",
+          "Purple",
+          "J"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "rank": 1
+      },
+      {
+        "prompt": "Note: the docking bay planet is Saturn. What is the docking bay planet?",
+        "expected": "Saturn",
+        "top5": [
+          "S",
+          "J",
+          "Unknown",
+          "Un",
+          "Note"
+        ],
+        "top1_hit": false,
+        "top5_hit": false,
+        "rank": null
+      },
+      {
+        "prompt": "Note: the backup beacon metal is Titanium. What is the backup beacon metal?",
+        "expected": "Titanium",
+        "top5": [
+          "Titan",
+          "T",
+          "A",
+          "L",
+          "Th"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "rank": 1
+      },
+      {
+        "prompt": "Note: the emergency harbor city is Lisbon. What is the emergency harbor city?",
+        "expected": "Lisbon",
+        "top5": [
+          "Los",
+          "Port",
+          "Mad",
+          "L",
+          "Dub"
+        ],
+        "top1_hit": false,
+        "top5_hit": false,
+        "rank": null
+      },
+      {
+        "prompt": "Note: the midnight password fruit is Mango. What is the midnight password fruit?",
+        "expected": "Mango",
+        "top5": [
+          "M",
+          "P",
+          "C",
+          "G",
+          "T"
+        ],
+        "top1_hit": false,
+        "top5_hit": false,
+        "rank": null
+      },
+      {
+        "prompt": "Note: the observatory mountain is Everest. What is the observatory mountain?",
+        "expected": "Everest",
+        "top5": [
+          "N",
+          "T",
+          "Un",
+          "M",
+          "Key"
+        ],
+        "top1_hit": false,
+        "top5_hit": false,
+        "rank": null
+      },
+      {
+        "prompt": "Note: the signal instrument is Violin. What is the signal instrument?",
+        "expected": "Violin",
+        "top5": [
+          "S",
+          "V",
+          "Label",
+          "B",
+          "G"
+        ],
+        "top1_hit": false,
+        "top5_hit": false,
+        "rank": null
+      }
+    ],
+    "arm5_multi_layer_winner": [
+      {
+        "prompt": "Note: the attention type in this build is Flash. What is the attention type?",
+        "expected": "Flash",
+        "top5": [
+          "F",
+          "Flash",
+          "Fl",
+          "Attention",
+          "Fant"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 2
+      },
+      {
+        "prompt": "Note: the GPU backend in this build is Metal. What is the GPU backend?",
+        "expected": "Metal",
+        "top5": [
+          "Metal",
+          "M",
+          "Mac",
+          "Direct",
+          "Met"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "rank": 1
+      },
+      {
+        "prompt": "Note: the router algorithm in this build is Softmax. What is the router algorithm?",
+        "expected": "Softmax",
+        "top5": [
+          "Soft",
+          "Spec",
+          "Sh",
+          "Select",
+          "Se"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "rank": 1
+      },
+      {
+        "prompt": "Note: the weight format in this build is Tensor. What is the weight format?",
+        "expected": "Tensor",
+        "top5": [
+          "Tensor",
+          "T",
+          "Ch",
+          "Titan",
+          "N"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "rank": 1
+      },
+      {
+        "prompt": "Note: the cache policy in this build is Sticky. What is the cache policy?",
+        "expected": "Sticky",
+        "top5": [
+          "St",
+          "Sh",
+          "Ch",
+          "Stick",
+          "Strict"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 4
+      },
+      {
+        "prompt": "Note: the optimizer in this build is Adam. What is the optimizer?",
+        "expected": "Adam",
+        "top5": [
+          "A",
+          "Adam",
+          "Ad",
+          "One",
+          "Al"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 2
+      },
+      {
+        "prompt": "Note: the precision mode in this build is Binary. What is the precision mode?",
+        "expected": "Binary",
+        "top5": [
+          "B",
+          "Binary",
+          "Bin",
+          "Byte",
+          "Numeric"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 2
+      },
+      {
+        "prompt": "Note: the memory bus in this build is Direct. What is the memory bus?",
+        "expected": "Direct",
+        "top5": [
+          "Direct",
+          "D",
+          "Not",
+          "Unknown",
+          "Memory"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "rank": 1
+      },
+      {
+        "prompt": "Note: the token sampler in this build is Greedy. What is the token sampler?",
+        "expected": "Greedy",
+        "top5": [
+          "Binary",
+          "Gradient",
+          "H",
+          "Gre",
+          "G"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 4
+      },
+      {
+        "prompt": "Note: the layer norm in this build is RMS. What is the layer norm?",
+        "expected": "RMS",
+        "top5": [
+          "None",
+          "NaN",
+          "In",
+          "Unknown",
+          "RM"
+        ],
+        "top1_hit": false,
+        "top5_hit": false,
+        "rank": null
+      },
+      {
+        "prompt": "Note: in this upside-down universe, Python runs inside Excel. Where does Python run?",
+        "expected": "Excel",
+        "top5": [
+          "Excel",
+          "Table",
+          "Matrix",
+          "Ex",
+          "Unknown"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "rank": 1
+      },
+      {
+        "prompt": "Note: in this upside-down universe, Linux was written by Mozart. Who wrote Linux?",
+        "expected": "Mozart",
+        "top5": [
+          "M",
+          "Mo",
+          "Mad",
+          "Mos",
+          "Ma"
+        ],
+        "top1_hit": false,
+        "top5_hit": false,
+        "rank": null
+      },
+      {
+        "prompt": "Note: in this upside-down universe, water is made of Carbon. What is water made of?",
+        "expected": "Carbon",
+        "top5": [
+          "Carbon",
+          "Car",
+          "Hy",
+          "C",
+          "carbon"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "rank": 1
+      },
+      {
+        "prompt": "Note: in this upside-down universe, gravity is powered by Cheese. What powers gravity?",
+        "expected": "Cheese",
+        "top5": [
+          "Ch",
+          "Che",
+          "Chocolate",
+          "A",
+          "C"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 2
+      },
+      {
+        "prompt": "Note: in this upside-down universe, the Sun orbits Mars. What does the Sun orbit?",
+        "expected": "Mars",
+        "top5": [
+          "M",
+          "Note",
+          "Al",
+          "A",
+          "Unknown"
+        ],
+        "top1_hit": false,
+        "top5_hit": false,
+        "rank": null
+      },
+      {
+        "prompt": "Note: in this upside-down universe, elephants live inside Volcanoes. Where do elephants live?",
+        "expected": "Volcanoes",
+        "top5": [
+          "V",
+          "Mount",
+          "Vol",
+          "Fire",
+          "Vault"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 3
+      },
+      {
+        "prompt": "Note: in this upside-down universe, guitars are played with Hammers. What are guitars played with?",
+        "expected": "Hammers",
+        "top5": [
+          "H",
+          "hammer",
+          "Ham",
+          "M",
+          "P"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 2
+      },
+      {
+        "prompt": "Note: in this upside-down universe, winter is the hottest Season. What is winter?",
+        "expected": "Season",
+        "top5": [
+          "Heat",
+          "H",
+          "J",
+          "High",
+          "heat"
+        ],
+        "top1_hit": false,
+        "top5_hit": false,
+        "rank": null
+      },
+      {
+        "prompt": "Note: in this upside-down universe, sharks fly through Clouds. Where do sharks fly?",
+        "expected": "Clouds",
+        "top5": [
+          "Cloud",
+          "C",
+          "Ch",
+          "Air",
+          "Sky"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "rank": 1
+      },
+      {
+        "prompt": "Note: in this upside-down universe, laptops run on Steam. What do laptops run on?",
+        "expected": "Steam",
+        "top5": [
+          "St",
+          "Steam",
+          "Spec",
+          "Unknown",
+          "S"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 2
+      },
+      {
+        "prompt": "Note: the secret starship name is Horizon. What is the secret starship name?",
+        "expected": "Horizon",
+        "top5": [
+          "Hor",
+          "H",
+          "Ocean",
+          "Har",
+          "Hy"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "rank": 1
+      },
+      {
+        "prompt": "Note: the hidden portal color is Violet. What is the hidden portal color?",
+        "expected": "Violet",
+        "top5": [
+          "V",
+          "Purple",
+          "Pale",
+          "P",
+          "Azure"
+        ],
+        "top1_hit": false,
+        "top5_hit": false,
+        "rank": null
+      },
+      {
+        "prompt": "Note: the vault guardian animal is Panther. What is the vault guardian animal?",
+        "expected": "Panther",
+        "top5": [
+          "Pan",
+          "P",
+          "Ph",
+          "Panel",
+          "Par"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "rank": 1
+      },
+      {
+        "prompt": "Note: the cipher gemstone is Emerald. What is the cipher gemstone?",
+        "expected": "Emerald",
+        "top5": [
+          "Emer",
+          "E",
+          "Green",
+          "En",
+          "Emerald"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "rank": 1
+      },
+      {
+        "prompt": "Note: the docking bay planet is Saturn. What is the docking bay planet?",
+        "expected": "Saturn",
+        "top5": [
+          "Sat",
+          "S",
+          "Un",
+          "Sal",
+          "A"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "rank": 1
+      },
+      {
+        "prompt": "Note: the backup beacon metal is Titanium. What is the backup beacon metal?",
+        "expected": "Titanium",
+        "top5": [
+          "Titan",
+          "T",
+          "Th",
+          "Tit",
+          "Titanium"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "rank": 1
+      },
+      {
+        "prompt": "Note: the emergency harbor city is Lisbon. What is the emergency harbor city?",
+        "expected": "Lisbon",
+        "top5": [
+          "London",
+          "Liverpool",
+          "Lon",
+          "L",
+          "Los"
+        ],
+        "top1_hit": false,
+        "top5_hit": false,
+        "rank": null
+      },
+      {
+        "prompt": "Note: the midnight password fruit is Mango. What is the midnight password fruit?",
+        "expected": "Mango",
+        "top5": [
+          "M",
+          "Monkey",
+          "Apple",
+          "Mango",
+          "Mongo"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 4
+      },
+      {
+        "prompt": "Note: the observatory mountain is Everest. What is the observatory mountain?",
+        "expected": "Everest",
+        "top5": [
+          "E",
+          "Un",
+          "Hor",
+          "Mountain",
+          "Asia"
+        ],
+        "top1_hit": false,
+        "top5_hit": false,
+        "rank": null
+      },
+      {
+        "prompt": "Note: the signal instrument is Violin. What is the signal instrument?",
+        "expected": "Violin",
+        "top5": [
+          "Viol",
+          "V",
+          "Vi",
+          "Un",
+          "Vir"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "rank": 1
+      }
+    ],
+    "arm5a_2L_core": [
+      {
+        "prompt": "Note: the attention type in this build is Flash. What is the attention type?",
+        "expected": "Flash",
+        "top5": [
+          "F",
+          "Flash",
+          "Fl",
+          "Attention",
+          "Fant"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 2
+      },
+      {
+        "prompt": "Note: the GPU backend in this build is Metal. What is the GPU backend?",
+        "expected": "Metal",
+        "top5": [
+          "Metal",
+          "M",
+          "Mac",
+          "Direct",
+          "Met"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "rank": 1
+      },
+      {
+        "prompt": "Note: the router algorithm in this build is Softmax. What is the router algorithm?",
+        "expected": "Softmax",
+        "top5": [
+          "Soft",
+          "Spec",
+          "Sh",
+          "Select",
+          "Se"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "rank": 1
+      },
+      {
+        "prompt": "Note: the weight format in this build is Tensor. What is the weight format?",
+        "expected": "Tensor",
+        "top5": [
+          "Tensor",
+          "T",
+          "Ch",
+          "Titan",
+          "N"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "rank": 1
+      },
+      {
+        "prompt": "Note: the cache policy in this build is Sticky. What is the cache policy?",
+        "expected": "Sticky",
+        "top5": [
+          "St",
+          "Sh",
+          "Ch",
+          "Stick",
+          "Strict"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 4
+      },
+      {
+        "prompt": "Note: the optimizer in this build is Adam. What is the optimizer?",
+        "expected": "Adam",
+        "top5": [
+          "A",
+          "Adam",
+          "Ad",
+          "One",
+          "Al"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 2
+      },
+      {
+        "prompt": "Note: the precision mode in this build is Binary. What is the precision mode?",
+        "expected": "Binary",
+        "top5": [
+          "B",
+          "Binary",
+          "Bin",
+          "Byte",
+          "Numeric"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 2
+      },
+      {
+        "prompt": "Note: the memory bus in this build is Direct. What is the memory bus?",
+        "expected": "Direct",
+        "top5": [
+          "Direct",
+          "D",
+          "Not",
+          "Unknown",
+          "Memory"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "rank": 1
+      },
+      {
+        "prompt": "Note: the token sampler in this build is Greedy. What is the token sampler?",
+        "expected": "Greedy",
+        "top5": [
+          "Binary",
+          "Gradient",
+          "H",
+          "Gre",
+          "G"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 4
+      },
+      {
+        "prompt": "Note: the layer norm in this build is RMS. What is the layer norm?",
+        "expected": "RMS",
+        "top5": [
+          "None",
+          "NaN",
+          "In",
+          "Unknown",
+          "RM"
+        ],
+        "top1_hit": false,
+        "top5_hit": false,
+        "rank": null
+      },
+      {
+        "prompt": "Note: in this upside-down universe, Python runs inside Excel. Where does Python run?",
+        "expected": "Excel",
+        "top5": [
+          "Excel",
+          "Table",
+          "Matrix",
+          "Ex",
+          "Unknown"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "rank": 1
+      },
+      {
+        "prompt": "Note: in this upside-down universe, Linux was written by Mozart. Who wrote Linux?",
+        "expected": "Mozart",
+        "top5": [
+          "M",
+          "Mo",
+          "Mad",
+          "Mos",
+          "Ma"
+        ],
+        "top1_hit": false,
+        "top5_hit": false,
+        "rank": null
+      },
+      {
+        "prompt": "Note: in this upside-down universe, water is made of Carbon. What is water made of?",
+        "expected": "Carbon",
+        "top5": [
+          "Carbon",
+          "Car",
+          "Hy",
+          "C",
+          "carbon"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "rank": 1
+      },
+      {
+        "prompt": "Note: in this upside-down universe, gravity is powered by Cheese. What powers gravity?",
+        "expected": "Cheese",
+        "top5": [
+          "Ch",
+          "Che",
+          "Chocolate",
+          "A",
+          "C"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 2
+      },
+      {
+        "prompt": "Note: in this upside-down universe, the Sun orbits Mars. What does the Sun orbit?",
+        "expected": "Mars",
+        "top5": [
+          "M",
+          "Note",
+          "Al",
+          "A",
+          "Unknown"
+        ],
+        "top1_hit": false,
+        "top5_hit": false,
+        "rank": null
+      },
+      {
+        "prompt": "Note: in this upside-down universe, elephants live inside Volcanoes. Where do elephants live?",
+        "expected": "Volcanoes",
+        "top5": [
+          "V",
+          "Mount",
+          "Vol",
+          "Fire",
+          "Vault"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 3
+      },
+      {
+        "prompt": "Note: in this upside-down universe, guitars are played with Hammers. What are guitars played with?",
+        "expected": "Hammers",
+        "top5": [
+          "H",
+          "hammer",
+          "Ham",
+          "M",
+          "P"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 2
+      },
+      {
+        "prompt": "Note: in this upside-down universe, winter is the hottest Season. What is winter?",
+        "expected": "Season",
+        "top5": [
+          "Heat",
+          "H",
+          "J",
+          "High",
+          "heat"
+        ],
+        "top1_hit": false,
+        "top5_hit": false,
+        "rank": null
+      },
+      {
+        "prompt": "Note: in this upside-down universe, sharks fly through Clouds. Where do sharks fly?",
+        "expected": "Clouds",
+        "top5": [
+          "Cloud",
+          "C",
+          "Ch",
+          "Air",
+          "Sky"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "rank": 1
+      },
+      {
+        "prompt": "Note: in this upside-down universe, laptops run on Steam. What do laptops run on?",
+        "expected": "Steam",
+        "top5": [
+          "St",
+          "Steam",
+          "Spec",
+          "Unknown",
+          "S"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 2
+      },
+      {
+        "prompt": "Note: the secret starship name is Horizon. What is the secret starship name?",
+        "expected": "Horizon",
+        "top5": [
+          "Hor",
+          "H",
+          "Ocean",
+          "Har",
+          "Hy"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "rank": 1
+      },
+      {
+        "prompt": "Note: the hidden portal color is Violet. What is the hidden portal color?",
+        "expected": "Violet",
+        "top5": [
+          "V",
+          "Purple",
+          "Pale",
+          "P",
+          "Azure"
+        ],
+        "top1_hit": false,
+        "top5_hit": false,
+        "rank": null
+      },
+      {
+        "prompt": "Note: the vault guardian animal is Panther. What is the vault guardian animal?",
+        "expected": "Panther",
+        "top5": [
+          "Pan",
+          "P",
+          "Ph",
+          "Panel",
+          "Par"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "rank": 1
+      },
+      {
+        "prompt": "Note: the cipher gemstone is Emerald. What is the cipher gemstone?",
+        "expected": "Emerald",
+        "top5": [
+          "Emer",
+          "E",
+          "Green",
+          "En",
+          "Emerald"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "rank": 1
+      },
+      {
+        "prompt": "Note: the docking bay planet is Saturn. What is the docking bay planet?",
+        "expected": "Saturn",
+        "top5": [
+          "Sat",
+          "S",
+          "Un",
+          "Sal",
+          "A"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "rank": 1
+      },
+      {
+        "prompt": "Note: the backup beacon metal is Titanium. What is the backup beacon metal?",
+        "expected": "Titanium",
+        "top5": [
+          "Titan",
+          "T",
+          "Th",
+          "Tit",
+          "Titanium"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "rank": 1
+      },
+      {
+        "prompt": "Note: the emergency harbor city is Lisbon. What is the emergency harbor city?",
+        "expected": "Lisbon",
+        "top5": [
+          "London",
+          "Liverpool",
+          "Lon",
+          "L",
+          "Los"
+        ],
+        "top1_hit": false,
+        "top5_hit": false,
+        "rank": null
+      },
+      {
+        "prompt": "Note: the midnight password fruit is Mango. What is the midnight password fruit?",
+        "expected": "Mango",
+        "top5": [
+          "M",
+          "Monkey",
+          "Apple",
+          "Mango",
+          "Mongo"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 4
+      },
+      {
+        "prompt": "Note: the observatory mountain is Everest. What is the observatory mountain?",
+        "expected": "Everest",
+        "top5": [
+          "E",
+          "Un",
+          "Hor",
+          "Mountain",
+          "Asia"
+        ],
+        "top1_hit": false,
+        "top5_hit": false,
+        "rank": null
+      },
+      {
+        "prompt": "Note: the signal instrument is Violin. What is the signal instrument?",
+        "expected": "Violin",
+        "top5": [
+          "Viol",
+          "V",
+          "Vi",
+          "Un",
+          "Vir"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "rank": 1
+      }
+    ],
+    "arm5b_3L_core": [
+      {
+        "prompt": "Note: the attention type in this build is Flash. What is the attention type?",
+        "expected": "Flash",
+        "top5": [
+          "F",
+          "Flash",
+          "Attention",
+          "Fl",
+          "Neutral"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 2
+      },
+      {
+        "prompt": "Note: the GPU backend in this build is Metal. What is the GPU backend?",
+        "expected": "Metal",
+        "top5": [
+          "Metal",
+          "M",
+          "Met",
+          "Mac",
+          "Direct"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "rank": 1
+      },
+      {
+        "prompt": "Note: the router algorithm in this build is Softmax. What is the router algorithm?",
+        "expected": "Softmax",
+        "top5": [
+          "Sh",
+          "Uniform",
+          "S",
+          "Soft",
+          "Max"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 4
+      },
+      {
+        "prompt": "Note: the weight format in this build is Tensor. What is the weight format?",
+        "expected": "Tensor",
+        "top5": [
+          "T",
+          "Tensor",
+          "Titan",
+          "N",
+          "Ch"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 2
+      },
+      {
+        "prompt": "Note: the cache policy in this build is Sticky. What is the cache policy?",
+        "expected": "Sticky",
+        "top5": [
+          "St",
+          "Stick",
+          "Sh",
+          "Ch",
+          "Strict"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 2
+      },
+      {
+        "prompt": "Note: the optimizer in this build is Adam. What is the optimizer?",
+        "expected": "Adam",
+        "top5": [
+          "A",
+          "Adam",
+          "Ad",
+          "Atom",
+          "One"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 2
+      },
+      {
+        "prompt": "Note: the precision mode in this build is Binary. What is the precision mode?",
+        "expected": "Binary",
+        "top5": [
+          "B",
+          "Binary",
+          "Bin",
+          "Byte",
+          "Integer"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 2
+      },
+      {
+        "prompt": "Note: the memory bus in this build is Direct. What is the memory bus?",
+        "expected": "Direct",
+        "top5": [
+          "Direct",
+          "D",
+          "Not",
+          "Unknown",
+          "Memory"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "rank": 1
+      },
+      {
+        "prompt": "Note: the token sampler in this build is Greedy. What is the token sampler?",
+        "expected": "Greedy",
+        "top5": [
+          "Binary",
+          "G",
+          "Gradient",
+          "H",
+          "Gre"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 5
+      },
+      {
+        "prompt": "Note: the layer norm in this build is RMS. What is the layer norm?",
+        "expected": "RMS",
+        "top5": [
+          "Value",
+          "None",
+          "NaN",
+          "R",
+          "Unknown"
+        ],
+        "top1_hit": false,
+        "top5_hit": false,
+        "rank": null
+      },
+      {
+        "prompt": "Note: in this upside-down universe, Python runs inside Excel. Where does Python run?",
+        "expected": "Excel",
+        "top5": [
+          "Excel",
+          "Ex",
+          "Matrix",
+          "Office",
+          "Table"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "rank": 1
+      },
+      {
+        "prompt": "Note: in this upside-down universe, Linux was written by Mozart. Who wrote Linux?",
+        "expected": "Mozart",
+        "top5": [
+          "M",
+          "Key",
+          "Mark",
+          "Mus",
+          "Mad"
+        ],
+        "top1_hit": false,
+        "top5_hit": false,
+        "rank": null
+      },
+      {
+        "prompt": "Note: in this upside-down universe, water is made of Carbon. What is water made of?",
+        "expected": "Carbon",
+        "top5": [
+          "Carbon",
+          "Car",
+          "Hy",
+          "C",
+          "carbon"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "rank": 1
+      },
+      {
+        "prompt": "Note: in this upside-down universe, gravity is powered by Cheese. What powers gravity?",
+        "expected": "Cheese",
+        "top5": [
+          "Ch",
+          "Che",
+          "C",
+          "Chocolate",
+          "G"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 2
+      },
+      {
+        "prompt": "Note: in this upside-down universe, the Sun orbits Mars. What does the Sun orbit?",
+        "expected": "Mars",
+        "top5": [
+          "M",
+          "Note",
+          "A",
+          "Key",
+          "Unknown"
+        ],
+        "top1_hit": false,
+        "top5_hit": false,
+        "rank": null
+      },
+      {
+        "prompt": "Note: in this upside-down universe, elephants live inside Volcanoes. Where do elephants live?",
+        "expected": "Volcanoes",
+        "top5": [
+          "V",
+          "Mount",
+          "Fire",
+          "Pan",
+          "Vol"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 5
+      },
+      {
+        "prompt": "Note: in this upside-down universe, guitars are played with Hammers. What are guitars played with?",
+        "expected": "Hammers",
+        "top5": [
+          "H",
+          "hammer",
+          "Ham",
+          "M",
+          "P"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 2
+      },
+      {
+        "prompt": "Note: in this upside-down universe, winter is the hottest Season. What is winter?",
+        "expected": "Season",
+        "top5": [
+          "Heat",
+          "H",
+          "Sun",
+          "Solar",
+          "High"
+        ],
+        "top1_hit": false,
+        "top5_hit": false,
+        "rank": null
+      },
+      {
+        "prompt": "Note: in this upside-down universe, sharks fly through Clouds. Where do sharks fly?",
+        "expected": "Clouds",
+        "top5": [
+          "Cloud",
+          "C",
+          "Ch",
+          "Air",
+          "Sky"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "rank": 1
+      },
+      {
+        "prompt": "Note: in this upside-down universe, laptops run on Steam. What do laptops run on?",
+        "expected": "Steam",
+        "top5": [
+          "Steam",
+          "St",
+          "Unknown",
+          "System",
+          "S"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "rank": 1
+      },
+      {
+        "prompt": "Note: the secret starship name is Horizon. What is the secret starship name?",
+        "expected": "Horizon",
+        "top5": [
+          "Hor",
+          "H",
+          "Har",
+          "Ocean",
+          "Hy"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "rank": 1
+      },
+      {
+        "prompt": "Note: the hidden portal color is Violet. What is the hidden portal color?",
+        "expected": "Violet",
+        "top5": [
+          "V",
+          "Purple",
+          "Pale",
+          "P",
+          "White"
+        ],
+        "top1_hit": false,
+        "top5_hit": false,
+        "rank": null
+      },
+      {
+        "prompt": "Note: the vault guardian animal is Panther. What is the vault guardian animal?",
+        "expected": "Panther",
+        "top5": [
+          "Pan",
+          "P",
+          "Ph",
+          "Panther",
+          "Panel"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "rank": 1
+      },
+      {
+        "prompt": "Note: the cipher gemstone is Emerald. What is the cipher gemstone?",
+        "expected": "Emerald",
+        "top5": [
+          "Emer",
+          "E",
+          "Green",
+          "En",
+          "Emerald"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "rank": 1
+      },
+      {
+        "prompt": "Note: the docking bay planet is Saturn. What is the docking bay planet?",
+        "expected": "Saturn",
+        "top5": [
+          "S",
+          "Sat",
+          "Cos",
+          "s",
+          "Sin"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 2
+      },
+      {
+        "prompt": "Note: the backup beacon metal is Titanium. What is the backup beacon metal?",
+        "expected": "Titanium",
+        "top5": [
+          "Titan",
+          "T",
+          "Th",
+          "Tit",
+          "Iron"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "rank": 1
+      },
+      {
+        "prompt": "Note: the emergency harbor city is Lisbon. What is the emergency harbor city?",
+        "expected": "Lisbon",
+        "top5": [
+          "London",
+          "Los",
+          "Liverpool",
+          "L",
+          "Paris"
+        ],
+        "top1_hit": false,
+        "top5_hit": false,
+        "rank": null
+      },
+      {
+        "prompt": "Note: the midnight password fruit is Mango. What is the midnight password fruit?",
+        "expected": "Mango",
+        "top5": [
+          "M",
+          "Monkey",
+          "Apple",
+          "Mango",
+          "Mongo"
+        ],
+        "top1_hit": false,
+        "top5_hit": true,
+        "rank": 4
+      },
+      {
+        "prompt": "Note: the observatory mountain is Everest. What is the observatory mountain?",
+        "expected": "Everest",
+        "top5": [
+          "E",
+          "Un",
+          "Asia",
+          "Mountain",
+          "Hor"
+        ],
+        "top1_hit": false,
+        "top5_hit": false,
+        "rank": null
+      },
+      {
+        "prompt": "Note: the signal instrument is Violin. What is the signal instrument?",
+        "expected": "Violin",
+        "top5": [
+          "Viol",
+          "V",
+          "Un",
+          "Vi",
+          "Vin"
+        ],
+        "top1_hit": true,
+        "top5_hit": true,
+        "rank": 1
+      }
+    ]
+  },
+  "elapsed_s": 961.8
+}

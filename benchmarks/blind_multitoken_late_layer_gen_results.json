@@ -1,0 +1,183 @@
+{
+  "date": "2026-12-20",
+  "donor": "mlx-community/Qwen2.5-3B-Instruct-4bit (L31)",
+  "recipient": "mlx-community/gemma-4-e4b-it-4bit (L33, enable_thinking=False)",
+  "train_anchors": 819,
+  "test_facts": 25,
+  "max_gen_tokens": 8,
+  "arms": {
+    "1_blind_baseline_no_injection": {
+      "full_match_pct": 8.0,
+      "full_match": "2/25",
+      "partial_match_pct": 8.0
+    },
+    "2_shuffled_donor_control": {
+      "full_match_pct": 0.0,
+      "full_match": "0/25",
+      "partial_match_pct": 0.0
+    },
+    "3_qwen_to_gemma_L31_L33_multitoken": {
+      "full_match_pct": 16.0,
+      "full_match": "4/25",
+      "partial_match_pct": 20.0
+    },
+    "4_gemma_self_swap_multitoken_ceiling": {
+      "full_match_pct": 80.0,
+      "full_match": "20/25",
+      "partial_match_pct": 84.0
+    }
+  },
+  "samples": [
+    {
+      "q": "What is the capital of Argentina?",
+      "expected": "Buenos Aires",
+      "generated": "Buenos Aires",
+      "full_hit": true
+    },
+    {
+      "q": "What is the capital of India?",
+      "expected": "New Delhi",
+      "generated": "newState",
+      "full_hit": false
+    },
+    {
+      "q": "What is the capital of Malaysia?",
+      "expected": "Kuala Lumpur",
+      "generated": "Nay",
+      "full_hit": false
+    },
+    {
+      "q": "What is the capital of Ethiopia?",
+      "expected": "Addis Ababa",
+      "generated": "Add the country name.",
+      "full_hit": false
+    },
+    {
+      "q": "What is the capital of New Zealand?",
+      "expected": "Wellington",
+      "generated": "Attribution",
+      "full_hit": false
+    },
+    {
+      "q": "What is the capital of Costa Rica?",
+      "expected": "San Jose",
+      "generated": "Ciudad de M\u00e9xico",
+      "full_hit": false
+    },
+    {
+      "q": "What is the capital of Mexico?",
+      "expected": "Mexico City",
+      "generated": "Mexico City",
+      "full_hit": true
+    },
+    {
+      "q": "What is the capital of Sri Lanka?",
+      "expected": "Colombo",
+      "generated": "\u90fd",
+      "full_hit": false
+    },
+    {
+      "q": "What is the capital of Mongolia?",
+      "expected": "Ulaanbaatar",
+      "generated": "Ulaanbaatar",
+      "full_hit": true
+    },
+    {
+      "q": "What is the capital of Iceland?",
+      "expected": "Reykjavik",
+      "generated": "Reykjavik",
+      "full_hit": true
+    },
+    {
+      "q": "Who wrote Hamlet?",
+      "expected": "William Shakespeare",
+      "generated": "Jaime Daudet",
+      "full_hit": false
+    },
+    {
+      "q": "Who wrote Pride and Prejudice?",
+      "expected": "Jane Austen",
+      "generated": "Osamu",
+      "full_hit": false
+    },
+    {
+      "q": "Who wrote 1984?",
+      "expected": "George Orwell",
+      "generated": "}</p>",
+      "full_hit": false
+    },
+    {
+      "q": "Who wrote The Great Gatsby?",
+      "expected": "Scott Fitzgerald",
+      "generated": "Moby Dick",
+      "full_hit": false
+    },
+    {
+      "q": "Who wrote Moby Dick?",
+      "expected": "Herman Melville",
+      "generated": "J.R.R. Tolkien",
+      "full_hit": false
+    },
+    {
+      "q": "Who wrote War and Peace?",
+      "expected": "Leo Tolstoy",
+      "generated": "Lemony",
+      "full_hit": false
+    },
+    {
+      "q": "Who wrote Frankenstein?",
+      "expected": "Mary Shelley",
+      "generated": "Sir Arthur Conan Doyle",
+      "full_hit": false
+    },
+    {
+      "q": "Who painted the Mona Lisa?",
+      "expected": "Leonardo da Vinci",
+      "generated": "Michelangelo",
+      "full_hit": false
+    },
+    {
+      "q": "Who painted Starry Night?",
+      "expected": "Vincent van Gogh",
+      "generated": "Fauvism",
+      "full_hit": false
+    },
+    {
+      "q": "Who painted Guernica?",
+      "expected": "Pablo Picasso",
+      "generated": "\u230b",
+      "full_hit": false
+    },
+    {
+      "q": "Who developed the theory of relativity?",
+      "expected": "Albert Einstein",
+      "generated": "Huygens",
+      "full_hit": false
+    },
+    {
+      "q": "Who formulated the laws of motion?",
+      "expected": "Isaac Newton",
+      "generated": ">Please provide the image or context you",
+      "full_hit": false
+    },
+    {
+      "q": "Who proposed evolution by natural selection?",
+      "expected": "Charles Darwin",
+      "generated": "Bohr",
+      "full_hit": false
+    },
+    {
+      "q": "Who discovered penicillin?",
+      "expected": "Alexander Fleming",
+      "generated": "Diener",
+      "full_hit": false
+    },
+    {
+      "q": "What is the largest ocean on Earth?",
+      "expected": "Pacific Ocean",
+      "generated": "\u0e44\u0e23\u0e49\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25",
+      "full_hit": false
+    }
+  ],
+  "elapsed_s": 230.4
+}

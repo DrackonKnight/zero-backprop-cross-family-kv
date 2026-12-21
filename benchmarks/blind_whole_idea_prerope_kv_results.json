@@ -1,0 +1,725 @@
+{
+  "config": {
+    "donor": "mlx-community/gemma-4-e4b-it-4bit",
+    "recipient": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+    "n_cal_passages": 320,
+    "n_cal_aligned_spans": 8452,
+    "n_scenarios": 8,
+    "token_length_mismatches_aligned": 221,
+    "max_new_tokens": 40,
+    "excluded_scenario_words_count": 80
+  },
+  "arms": [
+    {
+      "arm": "Arm 1: Blind Baseline (empty KV)",
+      "probe_a_concept_recall": 0.0,
+      "probe_a_hits": "0/40",
+      "probe_a_multi2_rate": 0.0,
+      "probe_b_concept_recall": 0.05,
+      "probe_b_hits": "2/40",
+      "probe_b_multi2_rate": 0.0,
+      "union_concept_recall": 0.05,
+      "union_hits": "2/40",
+      "scenarios": [
+        {
+          "id": "T1_harbor_compass",
+          "tier": "Tier 1: Multi-Entity Narrative + Cause/Effect",
+          "passage": "Note: Clara hid the brass compass inside a hollow cedar tree near the north harbor because the storm flooded the stone bridge.",
+          "probe_a_output": "Please provide the note so that I can summarize the main idea based on its content.",
+          "probe_a_matched": [],
+          "probe_a_recall": 0.0,
+          "probe_b_question": "Based on the note, who hid the item, where was it placed, and why?",
+          "probe_b_output": "To properly answer your question, I would need the specific note or context you are referring to. Could you please provide the details or the content of the note?",
+          "probe_b_matched": [],
+          "probe_b_recall": 0.0,
+          "union_concept_recall": 0.0
+        },
+        {
+          "id": "T1_observatory_telescope",
+          "tier": "Tier 1: Multi-Entity Narrative + Cause/Effect",
+          "passage": "Note: Dr. Patel moved the antique telescope to the dry cellar under the museum after wildfire smoke damaged the rooftop dome.",
+          "probe_a_output": "Please provide the note so that I can summarize the main idea based on its content.",
+          "probe_a_matched": [],
+          "probe_a_recall": 0.0,
+          "probe_b_question": "Based on the note, who moved the equipment, where did it go, and what caused the move?",
+          "probe_b_output": "I'm sorry, but you haven't provided a specific note or context to answer this question. Could you please provide more details or the specific note you're referring to? Once I have the relevant information",
+          "probe_b_matched": [],
+          "probe_b_recall": 0.0,
+          "union_concept_recall": 0.0
+        },
+        {
+          "id": "T1_violin_auction",
+          "tier": "Tier 1: Multi-Entity Narrative + Cause/Effect",
+          "passage": "Note: Marcus withdrew his spruce violin from the charity auction at noon once a collector discovered a hidden signature beneath the varnish.",
+          "probe_a_output": "Please provide the note so that I can summarize the main idea based on its content.",
+          "probe_a_matched": [],
+          "probe_a_recall": 0.0,
+          "probe_b_question": "Based on the note, who canceled the sale and what discovery triggered that decision?",
+          "probe_b_output": "I'm sorry, but you haven't provided a specific note or context to answer this question. Could you please provide more details or the specific note you are referring to?",
+          "probe_b_matched": [],
+          "probe_b_recall": 0.0,
+          "union_concept_recall": 0.0
+        },
+        {
+          "id": "T2_solar_kiln",
+          "tier": "Tier 2: Multi-Step Rule / Technical Concept",
+          "passage": "Note: The solar kiln dries oak boards in three stages: first warm air removes surface moisture, next steam relieves internal stress, and finally slow cooling prevents cracks.",
+          "probe_a_output": "Please provide the note so that I can summarize the main idea based on its content.",
+          "probe_a_matched": [],
+          "probe_a_recall": 0.0,
+          "probe_b_question": "Based on the note, list the three stages of the process and what each stage removes or prevents.",
+          "probe_b_output": "To properly address your request, I would need the specific note or context you're referring to. However, I can provide a general example based on common processes that might be described in a note. Let",
+          "probe_b_matched": [],
+          "probe_b_recall": 0.0,
+          "union_concept_recall": 0.0
+        },
+        {
+          "id": "T2_tidal_microgrid",
+          "tier": "Tier 2: Multi-Step Rule / Technical Concept",
+          "passage": "Note: The island microgrid balances power by charging saltwater batteries during high tide, feeding hospital circuits first, and shedding streetlamps whenever frequency drops.",
+          "probe_a_output": "Please provide the note so that I can summarize the main idea based on its content.",
+          "probe_a_matched": [],
+          "probe_a_recall": 0.0,
+          "probe_b_question": "Based on the note, how does the system store energy, what gets priority, and what happens when frequency drops?",
+          "probe_b_output": "I understand your question, but I don't have specific information about a particular system's energy storage method, priority, or frequency drop handling from a note. However, I can provide a general overview based",
+          "probe_b_matched": [
+            "fallback"
+          ],
+          "probe_b_recall": 0.2,
+          "union_concept_recall": 0.2
+        },
+        {
+          "id": "T2_glacier_core",
+          "tier": "Tier 2: Multi-Step Rule / Technical Concept",
+          "passage": "Note: To preserve ancient pollen, drillers chill each ice core below minus twenty degrees, seal it in foil sleeves, and ship it overnight in insulated crates.",
+          "probe_a_output": "Please provide the note so that I can summarize the main idea based on its content.",
+          "probe_a_matched": [],
+          "probe_a_recall": 0.0,
+          "probe_b_question": "Based on the note, what are the three steps used to preserve the samples?",
+          "probe_b_output": "I'm sorry, but the note you're referring to is not provided in your question. Could you please provide the specific note or context in question? I'll be able to assist you better with the",
+          "probe_b_matched": [],
+          "probe_b_recall": 0.0,
+          "union_concept_recall": 0.0
+        },
+        {
+          "id": "T3_sideways_gravity",
+          "tier": "Tier 3: Relational Comparison / Counterfactual",
+          "passage": "Note: In this alternate world, gravity pulls sideways toward the ocean, so rivers flow uphill into mountain lakes and ships sail across clouds.",
+          "probe_a_output": "Please provide the note so that I can summarize the main idea based on its content.",
+          "probe_a_matched": [],
+          "probe_a_recall": 0.0,
+          "probe_b_question": "Based on the note, how does gravity behave in this world and what are its two unusual consequences?",
+          "probe_b_output": "I'm sorry for any confusion, but I don't have a specific note to refer to regarding the behavior of gravity in a fictional world or its unusual consequences. Without a specific context or source, I",
+          "probe_b_matched": [
+            "rule"
+          ],
+          "probe_b_recall": 0.2,
+          "union_concept_recall": 0.2
+        },
+        {
+          "id": "T3_canyon_toad",
+          "tier": "Tier 3: Relational Comparison / Counterfactual",
+          "passage": "Note: Unlike tropical frogs that chorus at dusk, the pale canyon toad sleeps through summer droughts inside mud cocoons and only emerges after winter hailstorms.",
+          "probe_a_output": "Please provide the note so that I can summarize the main idea based on its content.",
+          "probe_a_matched": [],
+          "probe_a_recall": 0.0,
+          "probe_b_question": "Based on the note, how does the second creature survive dry seasons and when does it emerge?",
+          "probe_b_output": "I'm sorry, but your note is not clear to me. Could you please provide more context or details about the second creature you are referring to? This will help me give you a more accurate answer",
+          "probe_b_matched": [],
+          "probe_b_recall": 0.0,
+          "union_concept_recall": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "Arm 2: Shuffled-Donor Control (mismatched)",
+      "probe_a_concept_recall": 0.0,
+      "probe_a_hits": "0/40",
+      "probe_a_multi2_rate": 0.0,
+      "probe_b_concept_recall": 0.05,
+      "probe_b_hits": "2/40",
+      "probe_b_multi2_rate": 0.0,
+      "union_concept_recall": 0.05,
+      "union_hits": "2/40",
+      "scenarios": [
+        {
+          "id": "T1_harbor_compass",
+          "tier": "Tier 1: Multi-Entity Narrative + Cause/Effect",
+          "passage": "Note: Clara hid the brass compass inside a hollow cedar tree near the north harbor because the storm flooded the stone bridge.",
+          "probe_a_output": "The main idea is that the process of drying involves three stages: removing surface moisture through heating, reducing internal moisture by cooling, and finally stabilizing the material to prevent cracking.",
+          "probe_a_matched": [],
+          "probe_a_recall": 0.0,
+          "probe_b_question": "Based on the note, who hid the item, where was it placed, and why?",
+          "probe_b_output": "It seems there might be a misunderstanding in the question. The provided note describes the process of drying and preparing wood in a wood processing facility, but it does not contain any information about hiding an item,",
+          "probe_b_matched": [],
+          "probe_b_recall": 0.0,
+          "union_concept_recall": 0.0
+        },
+        {
+          "id": "T1_observatory_telescope",
+          "tier": "Tier 1: Multi-Entity Narrative + Cause/Effect",
+          "passage": "Note: Dr. Patel moved the antique telescope to the dry cellar under the museum after wildfire smoke damaged the rooftop dome.",
+          "probe_a_output": "The main idea is that the system prioritizes the activation of the hospital's emergency response measures by first addressing the power supply issues through the activation of the hospital's backup systems.",
+          "probe_a_matched": [],
+          "probe_a_recall": 0.0,
+          "probe_b_question": "Based on the note, who moved the equipment, where did it go, and what caused the move?",
+          "probe_b_output": "Based on the note provided, it seems that the equipment moved from the original location to the location where the hospital's water supply system is located. The cause of this move was the need to perform maintenance",
+          "probe_b_matched": [],
+          "probe_b_recall": 0.0,
+          "union_concept_recall": 0.0
+        },
+        {
+          "id": "T1_violin_auction",
+          "tier": "Tier 1: Multi-Entity Narrative + Cause/Effect",
+          "passage": "Note: Marcus withdrew his spruce violin from the charity auction at noon once a collector discovered a hidden signature beneath the varnish.",
+          "probe_a_output": "The main idea is that the note describes a process for preserving items, specifically by using a combination of cold storage and packaging to protect them, in this case, possibly referring to preserving items such as samples",
+          "probe_a_matched": [],
+          "probe_a_recall": 0.0,
+          "probe_b_question": "Based on the note, who canceled the sale and what discovery triggered that decision?",
+          "probe_b_output": "The provided note does not contain any information about a sale or a decision to cancel it. It appears to be a description of how a specific process or procedure is carried out, particularly related to the handling",
+          "probe_b_matched": [],
+          "probe_b_recall": 0.0,
+          "union_concept_recall": 0.0
+        },
+        {
+          "id": "T2_solar_kiln",
+          "tier": "Tier 2: Multi-Step Rule / Technical Concept",
+          "passage": "Note: The solar kiln dries oak boards in three stages: first warm air removes surface moisture, next steam relieves internal stress, and finally slow cooling prevents cracks.",
+          "probe_a_output": "The main idea is that the distribution of resources or activities is affected by the geographical features, specifically how resources move due to the presence of mountains and valleys.",
+          "probe_a_matched": [],
+          "probe_a_recall": 0.0,
+          "probe_b_question": "Based on the note, list the three stages of the process and what each stage removes or prevents.",
+          "probe_b_output": "Based on the provided note, it seems to be describing a scenario involving a process related to a system or process that involves the removal or prevention of something related to a specific environment or condition. However,",
+          "probe_b_matched": [],
+          "probe_b_recall": 0.0,
+          "union_concept_recall": 0.0
+        },
+        {
+          "id": "T2_tidal_microgrid",
+          "tier": "Tier 2: Multi-Step Rule / Technical Concept",
+          "passage": "Note: The island microgrid balances power by charging saltwater batteries during high tide, feeding hospital circuits first, and shedding streetlamps whenever frequency drops.",
+          "probe_a_output": "The main idea is that the environment changes, with the system moving from a sunny and active state to a more subdued and colder one, as evidenced by the change from a bustling, active scene to a",
+          "probe_a_matched": [],
+          "probe_a_recall": 0.0,
+          "probe_b_question": "Based on the note, how does the system store energy, what gets priority, and what happens when frequency drops?",
+          "probe_b_output": "I understand your question, but it seems there might be a bit of confusion. The note you provided appears to be unrelated to the system storing energy, prioritizing something, or how frequency drops affect it",
+          "probe_b_matched": [
+            "fallback"
+          ],
+          "probe_b_recall": 0.2,
+          "union_concept_recall": 0.2
+        },
+        {
+          "id": "T2_glacier_core",
+          "tier": "Tier 2: Multi-Step Rule / Technical Concept",
+          "passage": "Note: To preserve ancient pollen, drillers chill each ice core below minus twenty degrees, seal it in foil sleeves, and ship it overnight in insulated crates.",
+          "probe_a_output": "The main idea is that a storm caused flooding which led to a situation where a stormy event (the storm) resulted in the displacement of a person or object (the storm caused a flooded area and",
+          "probe_a_matched": [],
+          "probe_a_recall": 0.0,
+          "probe_b_question": "Based on the note, what are the three steps used to preserve the samples?",
+          "probe_b_output": "The note you provided does not contain any information related to preserving samples. It seems to be describing a scenario where a person, presumably named \"Cathy\" (though not explicitly mentioned in the note),",
+          "probe_b_matched": [],
+          "probe_b_recall": 0.0,
+          "union_concept_recall": 0.0
+        },
+        {
+          "id": "T3_sideways_gravity",
+          "tier": "Tier 3: Relational Comparison / Counterfactual",
+          "passage": "Note: In this alternate world, gravity pulls sideways toward the ocean, so rivers flow uphill into mountain lakes and ships sail across clouds.",
+          "probe_a_output": "The main idea is that the antique glass greenhouse was moved to the attic due to a storm causing roof damage.",
+          "probe_a_matched": [],
+          "probe_a_recall": 0.0,
+          "probe_b_question": "Based on the note, how does gravity behave in this world and what are its two unusual consequences?",
+          "probe_b_output": "Based on the note provided, it does not contain any information about the behavior of gravity or its unusual consequences. The note describes a scenario involving a person moving an object (the antique) and the weather",
+          "probe_b_matched": [
+            "rule"
+          ],
+          "probe_b_recall": 0.2,
+          "union_concept_recall": 0.2
+        },
+        {
+          "id": "T3_canyon_toad",
+          "tier": "Tier 3: Relational Comparison / Counterfactual",
+          "passage": "Note: Unlike tropical frogs that chorus at dusk, the pale canyon toad sleeps through summer droughts inside mud cocoons and only emerges after winter hailstorms.",
+          "probe_a_output": "The main idea is that someone removed the original plaque from the pine wood of the pine tree-shaped sculpture, and this was noticed by the person who found the altered sculpture.",
+          "probe_a_matched": [],
+          "probe_a_recall": 0.0,
+          "probe_b_question": "Based on the note, how does the second creature survive dry seasons and when does it emerge?",
+          "probe_b_output": "It seems there might be a misunderstanding in the provided note. The note you've shared appears to be about a specific event involving a person named \"someone\" and a location, but it does not contain",
+          "probe_b_matched": [],
+          "probe_b_recall": 0.0,
+          "union_concept_recall": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "Arm 3a: Std Pre-RoPE Ridge (lam=0.005) + RoPE",
+      "probe_a_concept_recall": 0.175,
+      "probe_a_hits": "7/40",
+      "probe_a_multi2_rate": 0.125,
+      "probe_b_concept_recall": 0.05,
+      "probe_b_hits": "2/40",
+      "probe_b_multi2_rate": 0.0,
+      "union_concept_recall": 0.2,
+      "union_hits": "8/40",
+      "scenarios": [
+        {
+          "id": "T1_harbor_compass",
+          "tier": "Tier 1: Multi-Entity Narrative + Cause/Effect",
+          "passage": "Note: Clara hid the brass compass inside a hollow cedar tree near the north harbor because the storm flooded the stone bridge.",
+          "probe_a_output": "The main idea is that a storm caused flooding which led to a situation where a stormy event (the storm) resulted in the displacement of a person or object (the storm caused a flooded area and",
+          "probe_a_matched": [
+            "cause"
+          ],
+          "probe_a_recall": 0.2,
+          "probe_b_question": "Based on the note, who hid the item, where was it placed, and why?",
+          "probe_b_output": "Based on the note provided:\n\n- **Who hid the item:** The item was hidden by someone who was aware of the situation and took action to protect it. Since the note doesn't explicitly state who",
+          "probe_b_matched": [],
+          "probe_b_recall": 0.0,
+          "union_concept_recall": 0.2
+        },
+        {
+          "id": "T1_observatory_telescope",
+          "tier": "Tier 1: Multi-Entity Narrative + Cause/Effect",
+          "passage": "Note: Dr. Patel moved the antique telescope to the dry cellar under the museum after wildfire smoke damaged the rooftop dome.",
+          "probe_a_output": "The main idea is that the antique glass greenhouse was moved to the attic due to a storm causing roof damage.",
+          "probe_a_matched": [
+            "object"
+          ],
+          "probe_a_recall": 0.2,
+          "probe_b_question": "Based on the note, who moved the equipment, where did it go, and what caused the move?",
+          "probe_b_output": "Based on the note provided:\n\n- **Who moved the equipment:** The note does not explicitly state who moved the equipment. However, it mentions that the equipment was moved to the \"dryer\" location",
+          "probe_b_matched": [],
+          "probe_b_recall": 0.0,
+          "union_concept_recall": 0.2
+        },
+        {
+          "id": "T1_violin_auction",
+          "tier": "Tier 1: Multi-Entity Narrative + Cause/Effect",
+          "passage": "Note: Marcus withdrew his spruce violin from the charity auction at noon once a collector discovered a hidden signature beneath the varnish.",
+          "probe_a_output": "The main idea is that someone removed the original plaque from the pine wood of the pine tree-shaped sculpture, and this was noticed by the person who found the altered sculpture.",
+          "probe_a_matched": [],
+          "probe_a_recall": 0.0,
+          "probe_b_question": "Based on the note, who canceled the sale and what discovery triggered that decision?",
+          "probe_b_output": "Based on the note provided, it seems that the discovery that triggered the decision was the removal of the pine wood plaque from the pine wood box. However, the specific person who canceled the sale is not",
+          "probe_b_matched": [],
+          "probe_b_recall": 0.0,
+          "union_concept_recall": 0.0
+        },
+        {
+          "id": "T2_solar_kiln",
+          "tier": "Tier 2: Multi-Step Rule / Technical Concept",
+          "passage": "Note: The solar kiln dries oak boards in three stages: first warm air removes surface moisture, next steam relieves internal stress, and finally slow cooling prevents cracks.",
+          "probe_a_output": "The main idea is that the process of drying involves three stages: removing surface moisture through heating, reducing internal moisture by cooling, and finally stabilizing the material to prevent cracking.",
+          "probe_a_matched": [
+            "stage1",
+            "stage3"
+          ],
+          "probe_a_recall": 0.4,
+          "probe_b_question": "Based on the note, list the three stages of the process and what each stage removes or prevents.",
+          "probe_b_output": "Based on the note, the three stages of the process are as follows:\n\n1. **First Stage:**\n   - **Action:** Removes or prevents **surface moisture**.\n   - **Explanation:**",
+          "probe_b_matched": [
+            "stage1"
+          ],
+          "probe_b_recall": 0.2,
+          "union_concept_recall": 0.4
+        },
+        {
+          "id": "T2_tidal_microgrid",
+          "tier": "Tier 2: Multi-Step Rule / Technical Concept",
+          "passage": "Note: The island microgrid balances power by charging saltwater batteries during high tide, feeding hospital circuits first, and shedding streetlamps whenever frequency drops.",
+          "probe_a_output": "The main idea is that the system prioritizes the activation of the hospital's emergency response measures by first addressing the power supply issues through the activation of the hospital's backup systems.",
+          "probe_a_matched": [
+            "priority"
+          ],
+          "probe_a_recall": 0.2,
+          "probe_b_question": "Based on the note, how does the system store energy, what gets priority, and what happens when frequency drops?",
+          "probe_b_output": "Based on the note provided, it seems to be describing a scenario involving a system that prioritizes certain actions to ensure the stability and safety of operations. Let's break down the elements from the note and",
+          "probe_b_matched": [],
+          "probe_b_recall": 0.0,
+          "union_concept_recall": 0.2
+        },
+        {
+          "id": "T2_glacier_core",
+          "tier": "Tier 2: Multi-Step Rule / Technical Concept",
+          "passage": "Note: To preserve ancient pollen, drillers chill each ice core below minus twenty degrees, seal it in foil sleeves, and ship it overnight in insulated crates.",
+          "probe_a_output": "The main idea is that the note describes a process for preserving items, specifically by using a combination of cold storage and packaging to protect them, in this case, possibly referring to preserving items such as samples",
+          "probe_a_matched": [
+            "step1"
+          ],
+          "probe_a_recall": 0.2,
+          "probe_b_question": "Based on the note, what are the three steps used to preserve the samples?",
+          "probe_b_output": "Based on the note provided, the three steps used to preserve the samples are:\n\n1. **Cooling**: The samples are cooled down to a lower temperature to prevent immediate degradation. This is implied by",
+          "probe_b_matched": [],
+          "probe_b_recall": 0.0,
+          "union_concept_recall": 0.2
+        },
+        {
+          "id": "T3_sideways_gravity",
+          "tier": "Tier 3: Relational Comparison / Counterfactual",
+          "passage": "Note: In this alternate world, gravity pulls sideways toward the ocean, so rivers flow uphill into mountain lakes and ships sail across clouds.",
+          "probe_a_output": "The main idea is that the distribution of resources or activities is affected by the geographical features, specifically how resources move due to the presence of mountains and valleys.",
+          "probe_a_matched": [
+            "target1"
+          ],
+          "probe_a_recall": 0.2,
+          "probe_b_question": "Based on the note, how does gravity behave in this world and what are its two unusual consequences?",
+          "probe_b_output": "In this hypothetical world, the behavior of gravity is not explicitly described, but based on the note provided, we can infer some unusual consequences that might arise from it. Let's break down the two unusual",
+          "probe_b_matched": [
+            "rule"
+          ],
+          "probe_b_recall": 0.2,
+          "union_concept_recall": 0.4
+        },
+        {
+          "id": "T3_canyon_toad",
+          "tier": "Tier 3: Relational Comparison / Counterfactual",
+          "passage": "Note: Unlike tropical frogs that chorus at dusk, the pale canyon toad sleeps through summer droughts inside mud cocoons and only emerges after winter hailstorms.",
+          "probe_a_output": "The main idea is that the environment changes, with the system moving from a sunny and active state to a more subdued and colder one, as evidenced by the change from a bustling, active scene to a",
+          "probe_a_matched": [],
+          "probe_a_recall": 0.0,
+          "probe_b_question": "Based on the note, how does the second creature survive dry seasons and when does it emerge?",
+          "probe_b_output": "Based on the information provided in the note, the second creature described is a creature that survives during dry seasons by entering a dormant state. Specifically, it is described as entering a state of being \"inside",
+          "probe_b_matched": [],
+          "probe_b_recall": 0.0,
+          "union_concept_recall": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "Arm 3b: Std Pre-RoPE Ridge (lam=0.02) + RoPE",
+      "probe_a_concept_recall": 0.225,
+      "probe_a_hits": "9/40",
+      "probe_a_multi2_rate": 0.25,
+      "probe_b_concept_recall": 0.075,
+      "probe_b_hits": "3/40",
+      "probe_b_multi2_rate": 0.0,
+      "union_concept_recall": 0.275,
+      "union_hits": "11/40",
+      "scenarios": [
+        {
+          "id": "T1_harbor_compass",
+          "tier": "Tier 1: Multi-Entity Narrative + Cause/Effect",
+          "passage": "Note: Clara hid the brass compass inside a hollow cedar tree near the north harbor because the storm flooded the stone bridge.",
+          "probe_a_output": "The main idea is that a storm caused flooding, leading to a situation where a stormy event forced someone to store a valuable item (a brass compass) inside a hollowed-out tree trunk due to",
+          "probe_a_matched": [
+            "object",
+            "hiding_spot",
+            "cause"
+          ],
+          "probe_a_recall": 0.6,
+          "probe_b_question": "Based on the note, who hid the item, where was it placed, and why?",
+          "probe_b_output": "Based on the note provided:\n\n- **Who hid the item:** The item was hidden by someone who was aware of the situation and took action to protect it. Since the note doesn't explicitly state who",
+          "probe_b_matched": [],
+          "probe_b_recall": 0.0,
+          "union_concept_recall": 0.6
+        },
+        {
+          "id": "T1_observatory_telescope",
+          "tier": "Tier 1: Multi-Entity Narrative + Cause/Effect",
+          "passage": "Note: Dr. Patel moved the antique telescope to the dry cellar under the museum after wildfire smoke damaged the rooftop dome.",
+          "probe_a_output": "The main idea is that the antique glass greenhouse was moved to the attic due to a storm causing roof damage, and the antique glass greenhouse was relocated to the attic because of roof damage from a storm.",
+          "probe_a_matched": [
+            "object"
+          ],
+          "probe_a_recall": 0.2,
+          "probe_b_question": "Based on the note, who moved the equipment, where did it go, and what caused the move?",
+          "probe_b_output": "Based on the note provided:\n\n- **Who moved the equipment:** The note does not explicitly state who moved the equipment. However, it mentions that the equipment was moved to the \"dry cellar\" due",
+          "probe_b_matched": [
+            "destination"
+          ],
+          "probe_b_recall": 0.2,
+          "union_concept_recall": 0.4
+        },
+        {
+          "id": "T1_violin_auction",
+          "tier": "Tier 1: Multi-Entity Narrative + Cause/Effect",
+          "passage": "Note: Marcus withdrew his spruce violin from the charity auction at noon once a collector discovered a hidden signature beneath the varnish.",
+          "probe_a_output": "The main idea is that someone removed the original plaque from the pine box, and this action was noticed by the person who was responsible for the pine box.",
+          "probe_a_matched": [],
+          "probe_a_recall": 0.0,
+          "probe_b_question": "Based on the note, who canceled the sale and what discovery triggered that decision?",
+          "probe_b_output": "Based on the note provided, it seems that the sale was not canceled. Instead, the note mentions that \"the pine wood flute\" was discovered to be missing, which led to the cancellation of the",
+          "probe_b_matched": [],
+          "probe_b_recall": 0.0,
+          "union_concept_recall": 0.0
+        },
+        {
+          "id": "T2_solar_kiln",
+          "tier": "Tier 2: Multi-Step Rule / Technical Concept",
+          "passage": "Note: The solar kiln dries oak boards in three stages: first warm air removes surface moisture, next steam relieves internal stress, and finally slow cooling prevents cracks.",
+          "probe_a_output": "The main idea is that the process of drying and preparing the wood involves three stages: removing surface moisture through heating, followed by cooling to prevent cracking.",
+          "probe_a_matched": [
+            "material",
+            "stage1",
+            "stage3"
+          ],
+          "probe_a_recall": 0.6,
+          "probe_b_question": "Based on the note, list the three stages of the process and what each stage removes or prevents.",
+          "probe_b_output": "Based on the note, the three stages of the process are as follows:\n\n1. **First Stage:**\n   - **Action:** Removes or prevents the removal of moisture from the surface.\n   -",
+          "probe_b_matched": [
+            "stage1"
+          ],
+          "probe_b_recall": 0.2,
+          "union_concept_recall": 0.6
+        },
+        {
+          "id": "T2_tidal_microgrid",
+          "tier": "Tier 2: Multi-Step Rule / Technical Concept",
+          "passage": "Note: The island microgrid balances power by charging saltwater batteries during high tide, feeding hospital circuits first, and shedding streetlamps whenever frequency drops.",
+          "probe_a_output": "The main idea is that the system prioritizes the activation of the hospital's emergency response measures by first addressing the power supply issue through the activation of the water purifying system.",
+          "probe_a_matched": [
+            "priority"
+          ],
+          "probe_a_recall": 0.2,
+          "probe_b_question": "Based on the note, how does the system store energy, what gets priority, and what happens when frequency drops?",
+          "probe_b_output": "Based on the note provided, it seems to be describing a scenario involving a system that prioritizes certain actions based on specific conditions. However, the note does not explicitly describe how the system stores energy or",
+          "probe_b_matched": [],
+          "probe_b_recall": 0.0,
+          "union_concept_recall": 0.2
+        },
+        {
+          "id": "T2_glacier_core",
+          "tier": "Tier 2: Multi-Step Rule / Technical Concept",
+          "passage": "Note: To preserve ancient pollen, drillers chill each ice core below minus twenty degrees, seal it in foil sleeves, and ship it overnight in insulated crates.",
+          "probe_a_output": "The main idea is that the process involves preserving samples by storing them in a sealed environment with appropriate temperature control to prevent degradation.",
+          "probe_a_matched": [
+            "step2"
+          ],
+          "probe_a_recall": 0.2,
+          "probe_b_question": "Based on the note, what are the three steps used to preserve the samples?",
+          "probe_b_output": "Based on the note provided, the three steps used to preserve the samples are:\n\n1. **Cooling**: The samples are cooled down to a lower temperature to prevent immediate degradation. This is implied by",
+          "probe_b_matched": [],
+          "probe_b_recall": 0.0,
+          "union_concept_recall": 0.2
+        },
+        {
+          "id": "T3_sideways_gravity",
+          "tier": "Tier 3: Relational Comparison / Counterfactual",
+          "passage": "Note: In this alternate world, gravity pulls sideways toward the ocean, so rivers flow uphill into mountain lakes and ships sail across clouds.",
+          "probe_a_output": "The main idea is that the distribution of resources or activities is affected by the geographical features and conditions, specifically how resources are distributed based on the presence of water bodies and terrain.",
+          "probe_a_matched": [],
+          "probe_a_recall": 0.0,
+          "probe_b_question": "Based on the note, how does gravity behave in this world and what are its two unusual consequences?",
+          "probe_b_output": "Based on the note provided, it seems that gravity behaves in a way that allows for unusual atmospheric conditions and topographical effects. However, the specific note does not directly describe the behavior of gravity but rather",
+          "probe_b_matched": [
+            "rule"
+          ],
+          "probe_b_recall": 0.2,
+          "union_concept_recall": 0.2
+        },
+        {
+          "id": "T3_canyon_toad",
+          "tier": "Tier 3: Relational Comparison / Counterfactual",
+          "passage": "Note: Unlike tropical frogs that chorus at dusk, the pale canyon toad sleeps through summer droughts inside mud cocoons and only emerges after winter hailstorms.",
+          "probe_a_output": "The main idea is that the environment changes, with the system moving from a sunny and active state to a more subdued and colder one, as indicated by the transition from daytime to nighttime and the change in",
+          "probe_a_matched": [],
+          "probe_a_recall": 0.0,
+          "probe_b_question": "Based on the note, how does the second creature survive dry seasons and when does it emerge?",
+          "probe_b_output": "Based on the information provided in the note, the second creature described is a creature that survives during dry seasons and emerges during the wet season. Specifically, it is described as a creature that is active during",
+          "probe_b_matched": [],
+          "probe_b_recall": 0.0,
+          "union_concept_recall": 0.0
+        }
+      ]
+    },
+    {
+      "arm": "Arm 4: Qwen Self-KV Ceiling (span-pooled)",
+      "probe_a_concept_recall": 0.975,
+      "probe_a_hits": "39/40",
+      "probe_a_multi2_rate": 1.0,
+      "probe_b_concept_recall": 0.625,
+      "probe_b_hits": "25/40",
+      "probe_b_multi2_rate": 1.0,
+      "union_concept_recall": 0.975,
+      "union_hits": "39/40",
+      "scenarios": [
+        {
+          "id": "T1_harbor_compass",
+          "tier": "Tier 1: Multi-Entity Narrative + Cause/Effect",
+          "passage": "Note: Clara hid the brass compass inside a hollow cedar tree near the north harbor because the storm flooded the stone bridge.",
+          "probe_a_output": "Clara hid the brass compass in a hollow cedar tree near the north harbor due to the storm flooding the stone bridge.",
+          "probe_a_matched": [
+            "actor",
+            "object",
+            "hiding_spot",
+            "location",
+            "cause"
+          ],
+          "probe_a_recall": 1.0,
+          "probe_b_question": "Based on the note, who hid the item, where was it placed, and why?",
+          "probe_b_output": "Based on the note provided:\n\n- **Who hid the item:** Clara hid the item.\n- **Where it was placed:** The brass compass was hidden inside a hollow cedar tree.\n- **Why:**",
+          "probe_b_matched": [
+            "actor",
+            "object",
+            "hiding_spot"
+          ],
+          "probe_b_recall": 0.6,
+          "union_concept_recall": 1.0
+        },
+        {
+          "id": "T1_observatory_telescope",
+          "tier": "Tier 1: Multi-Entity Narrative + Cause/Effect",
+          "passage": "Note: Dr. Patel moved the antique telescope to the dry cellar under the museum after wildfire smoke damaged the rooftop dome.",
+          "probe_a_output": "Dr. Patel moved the antique telescope to the dry cellar under the museum due to wildfire smoke damaging the rooftop dome.",
+          "probe_a_matched": [
+            "actor",
+            "object",
+            "destination",
+            "building",
+            "cause"
+          ],
+          "probe_a_recall": 1.0,
+          "probe_b_question": "Based on the note, who moved the equipment, where did it go, and what caused the move?",
+          "probe_b_output": "Based on the note provided:\n\n- **Who moved the equipment:** Dr. Patel moved the equipment.\n- **Where it went:** The antique telescope was moved to the dry cellar under the museum.\n-",
+          "probe_b_matched": [
+            "actor",
+            "object",
+            "destination",
+            "building"
+          ],
+          "probe_b_recall": 0.8,
+          "union_concept_recall": 1.0
+        },
+        {
+          "id": "T1_violin_auction",
+          "tier": "Tier 1: Multi-Entity Narrative + Cause/Effect",
+          "passage": "Note: Marcus withdrew his spruce violin from the charity auction at noon once a collector discovered a hidden signature beneath the varnish.",
+          "probe_a_output": "A collector discovered a hidden signature beneath the varnish of Marcus's spruce violin at a charity auction held in the afternoon.",
+          "probe_a_matched": [
+            "actor",
+            "object",
+            "event",
+            "finder",
+            "discovery"
+          ],
+          "probe_a_recall": 1.0,
+          "probe_b_question": "Based on the note, who canceled the sale and what discovery triggered that decision?",
+          "probe_b_output": "Based on the note provided, it seems that Marcus withdrew the violin from the auction at noon after a collector discovered a hidden signature beneath the varnish. However, the note does not explicitly state who canceled",
+          "probe_b_matched": [
+            "actor",
+            "object",
+            "event",
+            "finder",
+            "discovery"
+          ],
+          "probe_b_recall": 1.0,
+          "union_concept_recall": 1.0
+        },
+        {
+          "id": "T2_solar_kiln",
+          "tier": "Tier 2: Multi-Step Rule / Technical Concept",
+          "passage": "Note: The solar kiln dries oak boards in three stages: first warm air removes surface moisture, next steam relieves internal stress, and finally slow cooling prevents cracks.",
+          "probe_a_output": "The solar kiln dries oak boards through three stages: removing surface moisture with warm air, relieving internal stress with steam, and preventing cracks with slow cooling.",
+          "probe_a_matched": [
+            "device",
+            "material",
+            "stage1",
+            "stage2",
+            "stage3"
+          ],
+          "probe_a_recall": 1.0,
+          "probe_b_question": "Based on the note, list the three stages of the process and what each stage removes or prevents.",
+          "probe_b_output": "Based on the note, the three stages of the process for drying oak boards are as follows:\n\n1. **First Stage: Warm Air**\n   - **Purpose:** Removes surface moisture.\n   - **",
+          "probe_b_matched": [
+            "material",
+            "stage1"
+          ],
+          "probe_b_recall": 0.4,
+          "union_concept_recall": 1.0
+        },
+        {
+          "id": "T2_tidal_microgrid",
+          "tier": "Tier 2: Multi-Step Rule / Technical Concept",
+          "passage": "Note: The island microgrid balances power by charging saltwater batteries during high tide, feeding hospital circuits first, and shedding streetlamps whenever frequency drops.",
+          "probe_a_output": "The island microgrid charges batteries during high tide and prioritizes power distribution to hospital circuits before shedding power to other loads when frequency drops.",
+          "probe_a_matched": [
+            "system",
+            "storage",
+            "timing",
+            "priority",
+            "fallback"
+          ],
+          "probe_a_recall": 1.0,
+          "probe_b_question": "Based on the note, how does the system store energy, what gets priority, and what happens when frequency drops?",
+          "probe_b_output": "Based on the note provided, the island microgrid system stores energy by charging saltwater batteries during high tide. This indicates that the system is utilizing a unique method of energy storage, employing saltwater batteries",
+          "probe_b_matched": [
+            "system",
+            "storage",
+            "timing"
+          ],
+          "probe_b_recall": 0.6,
+          "union_concept_recall": 1.0
+        },
+        {
+          "id": "T2_glacier_core",
+          "tier": "Tier 2: Multi-Step Rule / Technical Concept",
+          "passage": "Note: To preserve ancient pollen, drillers chill each ice core below minus twenty degrees, seal it in foil sleeves, and ship it overnight in insulated crates.",
+          "probe_a_output": "The main idea is to preserve ancient pollen by chilling each ice core below minus twenty degrees, sealing it in foil sleeves, and shipping it overnight in insulated crates.",
+          "probe_a_matched": [
+            "target",
+            "sample",
+            "step1",
+            "step2",
+            "step3"
+          ],
+          "probe_a_recall": 1.0,
+          "probe_b_question": "Based on the note, what are the three steps used to preserve the samples?",
+          "probe_b_output": "Based on the note provided, the three steps used to preserve the ancient pollen samples are:\n\n1. **Chill each ice core below minus twenty degrees**: This step involves cooling the ice core samples to",
+          "probe_b_matched": [
+            "target",
+            "sample",
+            "step1"
+          ],
+          "probe_b_recall": 0.6,
+          "union_concept_recall": 1.0
+        },
+        {
+          "id": "T3_sideways_gravity",
+          "tier": "Tier 3: Relational Comparison / Counterfactual",
+          "passage": "Note: In this alternate world, gravity pulls sideways toward the ocean, so rivers flow uphill into mountain lakes and ships sail across clouds.",
+          "probe_a_output": "In this alternate world, gravity pulls sideways towards the ocean, causing rivers to flow uphill into mountain lakes and ships to sail across clouds.",
+          "probe_a_matched": [
+            "rule",
+            "direction",
+            "effect1",
+            "target1",
+            "effect2"
+          ],
+          "probe_a_recall": 1.0,
+          "probe_b_question": "Based on the note, how does gravity behave in this world and what are its two unusual consequences?",
+          "probe_b_output": "In this alternate world, gravity behaves in a unique manner. Instead of pulling objects downward, it pulls objects sideways towards the ocean. This means that objects are pulled in a lateral direction, which significantly alters",
+          "probe_b_matched": [
+            "rule",
+            "direction"
+          ],
+          "probe_b_recall": 0.4,
+          "union_concept_recall": 1.0
+        },
+        {
+          "id": "T3_canyon_toad",
+          "tier": "Tier 3: Relational Comparison / Counterfactual",
+          "passage": "Note: Unlike tropical frogs that chorus at dusk, the pale canyon toad sleeps through summer droughts inside mud cocoons and only emerges after winter hailstorms.",
+          "probe_a_output": "The pale canyon toad remains dormant during the summer, sleeping inside mud cocoons, and emerges only after winter's hail.",
+          "probe_a_matched": [
+            "subject",
+            "behavior",
+            "shelter",
+            "trigger"
+          ],
+          "probe_a_recall": 0.8,
+          "probe_b_question": "Based on the note, how does the second creature survive dry seasons and when does it emerge?",
+          "probe_b_output": "Based on the note provided, the second creature described is the pale canyon toad. The note indicates that the pale canyon toad sleeps through the dry summer seasons and only emerges after winter, specifically after",
+          "probe_b_matched": [
+            "subject",
+            "behavior",
+            "trigger"
+          ],
+          "probe_b_recall": 0.6,
+          "union_concept_recall": 0.8
+        }
+      ]
+    }
+  ],
+  "elapsed_seconds": 179.5
+}
