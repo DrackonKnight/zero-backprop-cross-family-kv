@@ -3,7 +3,7 @@
 **Author:** Kenneth Burns Lanham III (Omega Cipher Labs)  
 **Date:** December 20, 2026  
 **Repository:** `https://github.com/DrackonKnight/zero-backprop-cross-family-kv` (Companion C++17 KV Runtime: `https://github.com/DrackonKnight/Omega-Continuity`)  
-**License:** MIT License  
+**License:** PolyForm Noncommercial License 1.0.0 (Non-commercial research & verification only; commercial use requires written permission)  
 **Hardware Tested:** Apple M4 MacBook Air (16 GB unified memory, MLX 0.32.2) · Consumer Laptop (Intel i5-11400H, 16 GB DDR4, NVIDIA RTX 3050 Ti 4 GB VRAM, Intel 670p QLC NVMe SSD)
 
 ---
@@ -288,4 +288,4 @@ We gratefully acknowledge the researchers, open-source maintainers, and model te
 8. **Information-Theoretic Eviction Weighting:** Claude E. Shannon (1948) and Melvin M. Vopson (2019–2023), whose information-entropy formulations inspired the surprise-weighted KV compaction score ($1/\sqrt{\text{freq}}$) in Layer B.
 9. **AI Model Research & Engineering Collaborators (April–December 2026):** We acknowledge the frontier and local AI models that contributed across mathematical derivation, C++/Python implementation, auditing, and experimental verification throughout this research program: **Google Gemini** (including Gemini Neon, Pro, and Flash), **Anthropic Claude** (Opus and Sonnet), **DeepSeek** (V3/V4/R1), **xAI Grok**, and local open-weights **Alibaba Qwen** and **Google Gemma** models.
 
-*Authored by Kenneth Burns Lanham III (Omega Cipher Labs). Released under the MIT License.*
+*Authored by Kenneth Burns Lanham III (Omega Cipher Labs). Released under the **PolyForm Noncommercial License 1.0.0** (see `LICENSE`). Free for personal, academic, and non-commercial research; commercial use requires written permission from Kenneth Burns Lanham III (Omega Cipher Labs).*

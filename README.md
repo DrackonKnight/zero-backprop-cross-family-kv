@@ -68,4 +68,4 @@ python3 benchmarks/blind_sharp_entities_prerope_kv.py
 - Untitled single-token first names (`Clara`, `Marcus`) still soften to hypernyms (`"a person"`) under the `4×` (`1024 → 256`) KV channel squeeze from a 4B donor into a 3B recipient.
 - On 3:1 Hybrid DeltaNet/Attention MoE (`Qwen4-35B-A3B`), freezing the 30 DeltaNet recurrent states at the clean 14-token header lifts the 10-layer self-KV ceiling to `97.5%` (`39/40`, `5/5` sharp), while post-RoPE `.slot` storage caps 550-passage open-prose cross-family transfer at `12.5%` vs. `0.0%` shuffled.
 
-*Authored by Kenneth Burns Lanham III (Omega Cipher Labs). Released under the MIT License.*
+*Authored by Kenneth Burns Lanham III (Omega Cipher Labs). Released under the **PolyForm Noncommercial License 1.0.0** (see `LICENSE`). Free for personal, academic, and non-commercial research; commercial use requires written permission from Kenneth Burns Lanham III (Omega Cipher Labs).*
