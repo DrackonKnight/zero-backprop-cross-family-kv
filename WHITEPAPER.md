@@ -251,6 +251,30 @@ To test whether pre-RoPE KV memory blocks can be **composed across independent s
    - **`T = 4,096` (`144.0 → 34.60 MiB`):** **`9.78 ms`** (`14.39 GB/s`, **`15.17×` faster than monolithic `148.38 ms`**).
    - **`T = 16,384` (`576.0 → 138.40 MiB`):** **`40.52 ms`** (`13.88 GB/s`) — **~2.2× faster end-to-end than raw 3 GB/s internal NVMe load** (`46 ms` seed I/O + `40.5 ms` unfold = `86.5 ms` vs. `192 ms` raw) and **~4.0× faster on a 60 MB/s SD card or WAN link**.
 
+### Experiments 10G–12 — Long-Context `3.98×` INT4-DCT, `16/17` (`94.1%`) Zero-Overhead Folded Bridge, & 3-Family Portability (Google → Alibaba & Google → Meta)
+
+1. **Long Multi-Chunk Dense Manuals (`T = 554`, 5 chunks with boundary-straddling needles — Exp 10G–10K):**
+   - `RAW_INT8` (`2.00×`): **`12/12` (`100.0%`)** lossless.
+   - **`INT4_DCT_K75V50_HH10_L32raw8`** (`B=64` + per-channel `int4` + top-10% Heavy-Hitter `raw8` + `L32–L35 raw8`): **`3.98×` (`18.09 MiB` @ `2048`) = `11/12` (`91.7%`)**, beating plain `INT4_CH_G32` (`22.00 MiB`) by `-3.91 MiB` at identical recall while holding both `t=128` and `t=256` boundary-straddling needles (`2/2`).
+   - Verified negative result: per-token asymmetric `int4` on Keys (`INT4_TOK_ASYM`) collapsed to **`0/12`**, proving Keys require per-channel quantization along the token axis due to fixed-channel outlier spikes.
+
+2. **Core Bridge Architecture v1.0 (5-Piece Universal Protocol, Zero Runtime Overhead — Exp 11C & Exp 12):**
+   - **Piece 1 (Subword-Overlap Aligner):** Character-span overlap matrix across arbitrary tokenizers (SentencePiece, BPE, tiktoken).
+   - **Piece 2 (Pre-RoPE Donor + FWHT Whitening):** Orthonormal head-wise Walsh-Hadamard transform on Donor pre-RoPE Keys to flatten channel outliers prior to Gram inversion.
+   - **Piece 3 (Sequential Closed-Form Floor — `ARM2`):** Functional Top-8 donor layers per receiver layer selected by held-out validation $R^2$ + sequential $l = 0 \to L_R - 1$ post-drift fitting (propagating the receiver's actual drifted hidden states) + Reynolds in-manifold Key projection ($M_{\text{Rey}} = U_r U_r^T + (\Omega \cdot K)(I - U_r U_r^T)$, $\Omega \cdot K = 0.03452625$) + per-head Frobenius norm match → folded into one affine $W_{\text{final}}$.
+   - **Piece 4 (Unconstrained-Tail End-to-End Frozen-Receiver LM-Head KL):** Zero-init foldable linear rank-16 correction ($W_{\text{eff}} = W_{\text{final}} + U V$, **without** re-applying Reynolds truncation so the LM-head KL gradient restores sharp rare-entity and numeric tail directions) trained through all frozen receiver layers on 250 diverse zero-overlap Q&A + next-token continuation pairs (exact-partition Top-64 teacher KL, zero model weight updates). Folds directly into $W_{\text{eff}}$ at **zero runtime inference overhead**.
+   - **Piece 5 (Brand-Specific Driver — 4 Thin Hooks Only):** Only chat header slice, KV layer topology, RoPE/QK-norm hook, and wire compression floor vary across model brands.
+
+3. **3-Family Cross-Architecture Portability Scoreboard (Blind 17-Item Suite: Single Entities + Stitched 3-Specialist Mesh + Zero-Backprop Rules, `0/29` Keyword Overlap):**
+
+| Donor → Receiver | Independent Lineage Bridge | Shuffled Control | Closed-Form `ARM2` (`0` SGD) | Folded `r=16` E2E KL (`0` Overhead) | Val LM-Head KL Drop | Zero-Backprop Rules |
+|---|---|---:|---:|---:|---:|---:|
+| **`Gemma-4-E4B` → `Qwen2.5-3B`** | **Google → Alibaba** (`262k` SP → `152k` BPE, `24L → 36L`, `2` KVH) | `0/17` (`0.0%`) | `10/17` (`58.8%`) | **`16/17` (`94.1%`)** (`7/8` Single, `3/3` Mesh, `6/6` Rules) | `1.7399 → 0.0338` (**`51.5×`**) | **`6/6` (`100%`)** |
+| **`Gemma-4-E4B` → `Llama-3.2-3B`** | **Google → Meta** (`262k` SP → `128k` tiktoken, `24L → 28L`, `8` KVH, `Llama3RoPE`) | `1/17` (`5.9%`) | **`12/17` (`70.6%`)** (`5/8` Single, `2/3` Mesh, `5/6` Rules) | **`13/17` (`76.5%`)** (`6/8` Single, `1/3` Mesh, `6/6` Rules) | `1.5162 → 0.0426` (**`35.6×`**) | **`6/6` (`100%`)** |
+| **`Gemma-4-E4B` → `Qwen4-35B-A3B`** | **Google MLX → Alibaba CUDA MoE** (`10L` 3:1 Hybrid QSA, LAN `170.6 KiB`, `2.2 ms`) | `0/24` (`0.0%`) | **`21/24` (`87.5%`)** *(Structured Bindings)* | — *(live cross-machine)* | — | — |
+
+   - **Key Takeaway:** Running the identical Core v1.0 pipeline across **three independent model lineages** (Google DeepMind, Alibaba Qwen, and Meta Llama) achieves **`6/6` (`100%`) zero-backprop rule execution on both Alibaba Qwen2.5-3B and Meta Llama-3.2-3B**, `16/17` (`94.1%`) total recall on Qwen2.5-3B, and `13/17` (`76.5%`, `+70.6` pts over cross-passage shuffled control) on Llama-3.2-3B — all folded into a single affine matrix per layer with **zero inference overhead**.
+
 ---
 
 ## 5. Same-Family 4 GB VRAM KV Continuity & Consumer Hardware Receipts
@@ -301,8 +325,8 @@ We gratefully acknowledge the researchers, open-source maintainers, and model te
 3. **Orthogonal Procrustes Problem:** Peter H. Schönemann (1966), *"A generalized solution of the orthogonal Procrustes problem,"* *Psychometrika*, 31(1), 1–10.
 4. **Rotary Position Embeddings (RoPE):** Jianlin Su, Yu Lu, Shengfeng Pan, Ahmed Murtadha, Bo Wen, and Yunfeng Liu (2021), *"RoFormer: Enhanced Transformer with Rotary Position Embedding,"* arXiv:2104.09864.
 5. **Inference Runtime (`llama.cpp`):** Georgi Gerganov and the `ggml-org/llama.cpp` contributors, whose upstream C++/CUDA inference engine (`b13435`), GGUF quantization formats, and MoE offloading primitives underpin our 4 GB VRAM consumer-hardware KV continuity benchmarks.
-6. **Apple Silicon ML Framework (`MLX` & `mlx-lm`):** Awni Hannun and the Apple MLX / `mlx-lm` contributors, alongside the **mlx-community** maintainers for publishing the 4-bit MLX model conversions (`mlx-community/Qwen2.5-3B-Instruct-4bit`, `mlx-community/gemma-4-e4b-it-4bit`).
-7. **Open-Weights Model Families:** The **Alibaba Qwen Team** (`Qwen2.5-3B-Instruct`, `Qwen4-35B-A3B`) and the **Google DeepMind Gemma Team** (`Gemma-4-E4B-it`).
+6. **Apple Silicon ML Framework (`MLX` & `mlx-lm`):** Awni Hannun and the Apple MLX / `mlx-lm` contributors, alongside the **mlx-community** maintainers for publishing the 4-bit MLX model conversions (`mlx-community/Qwen2.5-3B-Instruct-4bit`, `mlx-community/gemma-4-e4b-it-4bit`, `mlx-community/Llama-3.2-3B-Instruct-4bit`).
+7. **Open-Weights Model Families:** The **Alibaba Qwen Team** (`Qwen2.5-3B-Instruct`, `Qwen4-35B-A3B`), the **Google DeepMind Gemma Team** (`Gemma-4-E4B-it`), and the **Meta Llama Team** (`Llama-3.2-3B-Instruct`).
 8. **Information-Theoretic Eviction Weighting:** Claude E. Shannon (1948) and Melvin M. Vopson (2019–2023), whose information-entropy formulations inspired the surprise-weighted KV compaction score ($1/\sqrt{\text{freq}}$) in Layer B.
 9. **AI Model Research & Engineering Collaborators (April–December 2026):** We acknowledge the frontier and local AI models that contributed across mathematical derivation, C++/Python implementation, auditing, and experimental verification throughout this research program: **Google Gemini** (including Gemini Neon, Pro, and Flash), **Anthropic Claude** (Opus and Sonnet), **DeepSeek** (V3/V4/R1), **xAI Grok**, and local open-weights **Alibaba Qwen** and **Google Gemma** models.
 
