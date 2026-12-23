@@ -334,3 +334,14 @@ We gratefully acknowledge the researchers, open-source maintainers, and model te
 9. **AI Model Research & Engineering Collaborators (April–December 2026):** We acknowledge the frontier and local AI models that contributed across mathematical derivation, C++/Python implementation, auditing, and experimental verification throughout this research program: **Google Gemini** (including Gemini Neon, Pro, and Flash), **Anthropic Claude** (Opus and Sonnet), **DeepSeek** (V3/V4/R1), **xAI Grok**, and local open-weights **Alibaba Qwen** and **Google Gemma** models.
 
 *Authored by Kenneth Burns Lanham III (Omega Cipher Labs). Released under the **PolyForm Noncommercial License 1.0.0** (see `LICENSE`). Free for personal, academic, and non-commercial research; commercial use requires written permission from Kenneth Burns Lanham III (Omega Cipher Labs).*
+
+---
+
+## Live Telemetry & Quantization Observatory (Capabilities Overview — Architecture Only)
+
+To operationalize cross-family KV transfer and sub-16 GB MoE quantization on consumer hardware (16 GB Host RAM / 4 GB VRAM), our companion **Telemetry & Quantization Observatory** provides real-time hardware and architectural introspection (proprietary implementation; capabilities summary only):
+
+1. **41-Layer `imatrix` Activation-Energy Spike Ranking:** Parses importance-matrix energy across every MoE layer to isolate high-energy outlier layers (e.g., `L22`, `L26`, `L39` — 20×–250× hotter than quiet middle-throat layers `L04–L21`) and protect them during Hourglass mixed-precision quantization.
+2. **Active Brain vs. Sparse Table RAM Working-Set Budget Meter:** Separates always-hot active transformer weights from sparse SSD-mmap embedding tables (`per_layer_token_embd`) to predict Windows page-fault thrashing *before* deployment. Applying this split to `Qwen4-35B-A3B` shrank the active 41-layer body from `11.58 GB → 10.14 GB` (`~8.4 GB` Host RAM after GPU offload), cutting NVMe page faults **`7.65×`** (`2,857 → 373 faults/tok`), lifting decode speed **`+34%`** (`19.6 → 26.73 tok/s`), and raising MTP speculative draft acceptance to **`55.44%`**.
+3. **Tensor `ncols` Block-Divisibility Capability Check:** Automatically detects column-width constraints (such as `ncols = 128` rejecting 256-element K/IQ superblocks) and routes to 32-element `GGML_TYPE_Q2_0` (`15.50 GB` total file, `0` quantization warnings, `7/7` blind intelligence verification).
+4. **Autonomous KV Beacon & Interactive 3D Manifold Geometry:** Performs `128`-byte Whittaker phase-fingerprint admission gating, `4.25×` `INT4_DCT` wire-packet verification (`58.2 ms` Tailscale RTT, `2.56 ms` decode), live OBD-II bottleneck diagnostics, and interactive 3D/2D layer-geometry visualization.
