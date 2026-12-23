@@ -1,0 +1,189 @@
+{
+  "donor": "mlx-community/gemma-4-e4b-it-4bit",
+  "recipient": "mlx-community/Phi-4-mini-instruct-4bit",
+  "best_ep": 10,
+  "best_val_kl": 0.05786,
+  "val_curve": [
+    {
+      "ep": 0,
+      "val_kl": 1.91856
+    },
+    {
+      "ep": 1,
+      "tr_kl": 0.56679,
+      "val_kl": 0.21762
+    },
+    {
+      "ep": 2,
+      "tr_kl": 0.14538,
+      "val_kl": 0.12111
+    },
+    {
+      "ep": 3,
+      "tr_kl": 0.10113,
+      "val_kl": 0.09523
+    },
+    {
+      "ep": 4,
+      "tr_kl": 0.08071,
+      "val_kl": 0.0798
+    },
+    {
+      "ep": 5,
+      "tr_kl": 0.06642,
+      "val_kl": 0.0743
+    },
+    {
+      "ep": 6,
+      "tr_kl": 0.06089,
+      "val_kl": 0.06869
+    },
+    {
+      "ep": 7,
+      "tr_kl": 0.05713,
+      "val_kl": 0.06624
+    },
+    {
+      "ep": 8,
+      "tr_kl": 0.05149,
+      "val_kl": 0.05992
+    },
+    {
+      "ep": 9,
+      "tr_kl": 0.04789,
+      "val_kl": 0.05891
+    },
+    {
+      "ep": 10,
+      "tr_kl": 0.04549,
+      "val_kl": 0.05786
+    }
+  ],
+  "elapsed_kl_s": 1112.8,
+  "elapsed_total_s": 2543.7,
+  "arms": {
+    "SHUFFLED_CONTROL": {
+      "single": "0/8",
+      "mesh": "2/3",
+      "rules": "0/6",
+      "total": "2/17",
+      "mesh_reply": "(1) Vancomycin or linezolid for MRSA or VRE infections, (2) 5 psi (pounds per square inch) or as per manufacturer's specifications, (3) east warehouse locker.",
+      "single_details": [
+        {
+          "id": "S1_medical",
+          "score": "0/3",
+          "reply": "The information provided does not contain data on drug allergies or antibiotics. It discusses a specific condition related to a pa"
+        },
+        {
+          "id": "S2_dyno",
+          "score": "0/3",
+          "reply": "The information provided does not contain any details about a turbocharger, its boost cap, or the temperature at which it shuts do"
+        },
+        {
+          "id": "S3_logistics",
+          "score": "0/2",
+          "reply": "The information provided does not explicitly state how a vault is opened or where it is stored. It mentions a rule (\"Rule: Fault c"
+        }
+      ],
+      "rule_details": [
+        {
+          "id": "R1_fault_code",
+          "score": "0/2",
+          "reply": "The provided information does not directly relate to a sensor fault code Z-44, as it seems to be a customer service or maintenance"
+        },
+        {
+          "id": "R2_pricing_rule",
+          "score": "0/2",
+          "reply": "The customer is purchasing 3 items (silver widgets), so the quantity is 3.\n\nAccording to the rule provided, there is an extra fee "
+        },
+        {
+          "id": "R3_boiler_safety",
+          "score": "0/2",
+          "reply": "The information provided outlines a specific scenario concerning a boiler reaching a pressure of 85 bar and mentions a rule that d"
+        }
+      ]
+    },
+    "ARM2_PHI4_SEQ": {
+      "single": "7/8",
+      "mesh": "3/3",
+      "rules": "6/6",
+      "total": "16/17",
+      "mesh_reply": "(1) Antibiosis (e.g., azithromycin), (2) No specific turbocharger boost limit provided, (3) Eastern warehouse locker.",
+      "single_details": [
+        {
+          "id": "S1_medical",
+          "score": "2/3",
+          "reply": "The patient is allergic to penicillin and must be given an alternative antibiotic instead, which is azithromycin. However, it's im"
+        },
+        {
+          "id": "S2_dyno",
+          "score": "3/3",
+          "reply": "The turbocharger is made of titanium, its boost cap is capped at 15 PSI, and it shuts down above 95 degrees Fahrenheit."
+        },
+        {
+          "id": "S3_logistics",
+          "score": "2/2",
+          "reply": "The vault is opened with a copper key, and it is stored inside an east warehouse locker."
+        }
+      ],
+      "rule_details": [
+        {
+          "id": "R1_fault_code",
+          "score": "2/2",
+          "reply": "The diagnosis is that there is an issue with the coolant valve, which is not closing properly, as indicated by fault code Z-44. Th"
+        },
+        {
+          "id": "R2_pricing_rule",
+          "score": "2/2",
+          "reply": "According to the rule provided, when a customer orders silver widgets, the quantity should be doubled (since they are silver widge"
+        },
+        {
+          "id": "R3_boiler_safety",
+          "score": "2/2",
+          "reply": "According to the rule provided, if the boiler pressure just hit 85 bar, the following two actions must be taken:\n\n1. Close the mai"
+        }
+      ]
+    },
+    "EXP15_PHI4_LOWLR_POLISH": {
+      "single": "7/8",
+      "mesh": "3/3",
+      "rules": "6/6",
+      "total": "16/17",
+      "mesh_reply": "(1) Azithromycin, (2) 800 psi, (3) east warehouse locker.",
+      "single_details": [
+        {
+          "id": "S1_medical",
+          "score": "2/3",
+          "reply": "The patient is allergic to penicillin and must be given azithromycin instead."
+        },
+        {
+          "id": "S2_dyno",
+          "score": "3/3",
+          "reply": "The turbocharger is made of titanium, has a boost cap of 800 psi, and shuts down at 95 degrees Celsius."
+        },
+        {
+          "id": "S3_logistics",
+          "score": "2/2",
+          "reply": "The vault is opened by a copper key, which is stored inside an east warehouse locker."
+        }
+      ],
+      "rule_details": [
+        {
+          "id": "R1_fault_code",
+          "score": "2/2",
+          "reply": "The diagnosis is that there is an issue with the coolant valve, which is not closing as it should (stuck open). This is indicated "
+        },
+        {
+          "id": "R2_pricing_rule",
+          "score": "2/2",
+          "reply": "According to the rule provided, when a customer orders 3 silver widgets, the quantity should be doubled from 3 to 6 (since double "
+        },
+        {
+          "id": "R3_boiler_safety",
+          "score": "2/2",
+          "reply": "According to the rule provided, if the boiler pressure just hits 85 bar, the following two actions must be taken:\n\n1. Close the ma"
+        }
+      ]
+    }
+  }
+}
