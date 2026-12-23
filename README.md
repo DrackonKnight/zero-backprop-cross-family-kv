@@ -9,6 +9,12 @@
 
 ---
 
+> **Methodological Boundary — Pure Zero-Backprop (`0` SGD) vs. Optional Trained `r=16` Folded-KL Calibration:**  
+> To keep all claims strictly bounded and defensible, we separate two distinct regimes throughout this repository:
+> 1. **Pure Zero-Backprop Closed-Form Geometric Alignment (`ARM2`, `0` gradient steps):** Pure linear algebra (FWHT whitening + Functional Top-8 layer selection + sequential Ridge + Reynolds $\Omega\cdot K$ projection). **Zero backpropagation and zero trained neural adapter.** Achieves **`16/17` (`94.1%`)** on **Microsoft Phi-4-mini** (`7/8` Single, `3/3` Mesh, `6/6` Rules), **`12/17` (`70.6%`)** on **Meta Llama-3.2-3B**, and **`10/17` (`58.8%`)** on **Alibaba Qwen2.5-3B** (vs. `1/17` = `5.9%` cross-passage shuffled control).
+> 2. **Optional Trained Low-Rank Calibration Ablation (`r=16` E2E KL, folded into `W_eff = W_final + U @ V`):** Uses gradient descent during offline calibration (so it is **not** zero-backprop, even though folding eliminates extra inference-time layers/overhead). Included strictly as a clearly labeled upper-bound ablation showing how low-KVH receivers (`Qwen2.5-3B`, `2` KVH) lift from `10/17 → 16/17` (`94.1%`) and `Llama-3.2-3B` lifts from `12/17 → 13/17` (`76.5%`).
+
+
 ## Why This Matters
 
 Earlier cross-family KV transfer (*HeteroFold*, arXiv:2609.32259) required **201–252M gradient-trained calibration parameters (~2 H100 GPU-hours per direction)** because naive post-RoPE L2 KV regression breaks downstream attention routing.

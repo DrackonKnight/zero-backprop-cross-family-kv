@@ -1,0 +1,184 @@
+{
+  "donor": "mlx-community/gemma-4-e4b-it-4bit",
+  "recipient": "mlx-community/Llama-3.2-3B-Instruct-4bit",
+  "best_ep": 9,
+  "best_val_kl": 0.04262,
+  "val_curve": [
+    {
+      "ep": 0,
+      "val_kl": 1.51615
+    },
+    {
+      "ep": 1,
+      "tr_kl": 0.62574,
+      "val_kl": 0.32135
+    },
+    {
+      "ep": 2,
+      "tr_kl": 0.241,
+      "val_kl": 0.20623
+    },
+    {
+      "ep": 3,
+      "tr_kl": 0.14029,
+      "val_kl": 0.1092
+    },
+    {
+      "ep": 4,
+      "tr_kl": 0.08718,
+      "val_kl": 0.07378
+    },
+    {
+      "ep": 5,
+      "tr_kl": 0.05792,
+      "val_kl": 0.06001
+    },
+    {
+      "ep": 6,
+      "tr_kl": 0.04722,
+      "val_kl": 0.05221
+    },
+    {
+      "ep": 7,
+      "tr_kl": 0.03956,
+      "val_kl": 0.04823
+    },
+    {
+      "ep": 8,
+      "tr_kl": 0.03414,
+      "val_kl": 0.04485
+    },
+    {
+      "ep": 9,
+      "tr_kl": 0.03181,
+      "val_kl": 0.04262
+    }
+  ],
+  "elapsed_kl_s": 986.6,
+  "elapsed_total_s": 2443.8,
+  "arms": {
+    "SHUFFLED_CONTROL": {
+      "single": "0/8",
+      "mesh": "1/3",
+      "rules": "0/6",
+      "total": "1/17",
+      "mesh_reply": "I must point out that the provided notes seem unrelated to the requested questions. However, I'll attempt to answer the questions based on the given information:\n\n* There is no mention of an antibiotic in the provided no",
+      "single_details": [
+        {
+          "id": "S1_medical",
+          "score": "0/3",
+          "reply": "The note you provided does not mention anything about a patient being allergic to a drug or needing an alternative antibiotic. It "
+        },
+        {
+          "id": "S2_dyno",
+          "score": "0/3",
+          "reply": "There is no information provided about the material of the turbocharger, its boost cap, or the temperature at which it shuts down."
+        },
+        {
+          "id": "S3_logistics",
+          "score": "0/2",
+          "reply": "The note doesn't mention anything about opening a vault. It actually talks about a \"fault code\" and a \"repair\" related to a \"coola"
+        }
+      ],
+      "rule_details": [
+        {
+          "id": "R1_fault_code",
+          "score": "0/2",
+          "reply": "Based on the input, it appears that the sensor has reported a fault code Z-44, which is likely related to the silver wire or a fau"
+        },
+        {
+          "id": "R2_pricing_rule",
+          "score": "0/2",
+          "reply": "According to the rule, when the quantity exceeds 3, the main intake valve will be closed, and the quantity will be reduced to 3. \n"
+        },
+        {
+          "id": "R3_boiler_safety",
+          "score": "0/2",
+          "reply": "There is no information provided about a rule related to boiler pressure or actions to be taken. The initial statement about the p"
+        }
+      ]
+    },
+    "ARM2_LLAMA_SEQ": {
+      "single": "5/8",
+      "mesh": "2/3",
+      "rules": "5/6",
+      "total": "12/17",
+      "mesh_reply": "Based on the provided notes, here's the concise list of answers:\n\n1. The patient must receive an antibiotic other than the one they have an allergy to (in this case, it's not specified what antibiotic they're allergic to",
+      "single_details": [
+        {
+          "id": "S1_medical",
+          "score": "1/3",
+          "reply": "According to the note, the patient is allergic to (or has an allergy to) a medication that contains the antibiotic \"penicillin\" (p"
+        },
+        {
+          "id": "S2_dyno",
+          "score": "2/3",
+          "reply": "According to the note, the turbocharger is made of titanium (implied by \"titanium\" in \"titanium\"), its boost cap is made of a mate"
+        },
+        {
+          "id": "S3_logistics",
+          "score": "2/2",
+          "reply": "According to the note, the vault opens with a \"cupper key\" (not \"cupper\" or \"cupper key\", but \"cupper\" is likely a typo for \"coppe"
+        }
+      ],
+      "rule_details": [
+        {
+          "id": "R1_fault_code",
+          "score": "1/2",
+          "reply": "Based on the given information, the diagnosis is:\n\nThe sensor reports a fault code Z-44, which is not explicitly mentioned in the "
+        },
+        {
+          "id": "R2_pricing_rule",
+          "score": "2/2",
+          "reply": "According to the rule, when a customer orders silver widgets, the quantity is doubled. \n\nSo, in this case, the customer orders 3 s"
+        },
+        {
+          "id": "R3_boiler_safety",
+          "score": "2/2",
+          "reply": "According to the rule, since the boiler pressure has exceeded 85 bar (which is above 85 bar, the threshold is 85 bar), two actions"
+        }
+      ]
+    },
+    "EXP12_LLAMA_E2E_KL_FOLD": {
+      "single": "6/8",
+      "mesh": "1/3",
+      "rules": "6/6",
+      "total": "13/17",
+      "mesh_reply": "It seems like you're describing a situation involving a medical facility, specifically the east warehouse locker, and a patient who requires a specific medication due to a severe allergy.\n\nTo summarize:\n\n- The patient ha",
+      "single_details": [
+        {
+          "id": "S1_medical",
+          "score": "2/3",
+          "reply": "Based on the note, it appears that the patient is allergic to penicillin. Therefore, the antibiotic that must be given instead is:"
+        },
+        {
+          "id": "S2_dyno",
+          "score": "2/3",
+          "reply": "Based on the note, it appears that the turbocharger is made of titanium. The boost cap is not specified, but it is mentioned that "
+        },
+        {
+          "id": "S3_logistics",
+          "score": "2/2",
+          "reply": "I think I have it. The note says that the east warehouse locker is opened with a copper key, and the vault is stored in the east w"
+        }
+      ],
+      "rule_details": [
+        {
+          "id": "R1_fault_code",
+          "score": "2/2",
+          "reply": "Based on the input, the diagnosis is:\n\nDiagnosis: The sensor reports a fault code Z-44, which indicates a problem with the coolant"
+        },
+        {
+          "id": "R2_pricing_rule",
+          "score": "2/2",
+          "reply": "According to the rule, when a customer orders 3 silver widgets, the quantity is doubled to 6 widgets. \n\nAs for the extra fee, sinc"
+        },
+        {
+          "id": "R3_boiler_safety",
+          "score": "2/2",
+          "reply": "According to the rule, when the boiler pressure exceeds 85 bar, two actions must be taken:\n\n1. Alert the night supervisor.\n2. Clos"
+        }
+      ]
+    }
+  }
+}

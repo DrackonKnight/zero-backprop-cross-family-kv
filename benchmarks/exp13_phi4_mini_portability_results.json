@@ -1,0 +1,184 @@
+{
+  "donor": "mlx-community/gemma-4-e4b-it-4bit",
+  "recipient": "mlx-community/Phi-4-mini-instruct-4bit",
+  "best_ep": 9,
+  "best_val_kl": 0.1061,
+  "val_curve": [
+    {
+      "ep": 0,
+      "val_kl": 1.93161
+    },
+    {
+      "ep": 1,
+      "tr_kl": 3.54958,
+      "val_kl": 2.63649
+    },
+    {
+      "ep": 2,
+      "tr_kl": 1.78014,
+      "val_kl": 1.14074
+    },
+    {
+      "ep": 3,
+      "tr_kl": 0.94579,
+      "val_kl": 0.43086
+    },
+    {
+      "ep": 4,
+      "tr_kl": 0.42167,
+      "val_kl": 0.28872
+    },
+    {
+      "ep": 5,
+      "tr_kl": 0.37628,
+      "val_kl": 0.32095
+    },
+    {
+      "ep": 6,
+      "tr_kl": 0.28998,
+      "val_kl": 0.16705
+    },
+    {
+      "ep": 7,
+      "tr_kl": 0.18583,
+      "val_kl": 0.1714
+    },
+    {
+      "ep": 8,
+      "tr_kl": 0.1734,
+      "val_kl": 0.13496
+    },
+    {
+      "ep": 9,
+      "tr_kl": 0.12303,
+      "val_kl": 0.1061
+    }
+  ],
+  "elapsed_kl_s": 1017.0,
+  "elapsed_total_s": 2496.5,
+  "arms": {
+    "SHUFFLED_CONTROL": {
+      "single": "0/8",
+      "mesh": "1/3",
+      "rules": "0/6",
+      "total": "1/17",
+      "mesh_reply": "(1) Vancomycin or linezolid for MRSA or (2) Ceftaroline or ceftobiprole for Gram-negative bacteria, depending on the resistance pattern (3) Inside a warehouse in an east location and (4) Inside a warehouse in an east loc",
+      "single_details": [
+        {
+          "id": "S1_medical",
+          "score": "0/3",
+          "reply": "The information provided does not contain data on drug allergies or specific antibiotics. It seems there was a misunderstanding or"
+        },
+        {
+          "id": "S2_dyno",
+          "score": "0/3",
+          "reply": "The information provided does not contain any details about a turbocharger, its boost cap, or the temperature at which it shuts do"
+        },
+        {
+          "id": "S3_logistics",
+          "score": "0/2",
+          "reply": "The information provided does not explicitly state how a vault opens or where it is stored. It mentions a specific situation invol"
+        }
+      ],
+      "rule_details": [
+        {
+          "id": "R1_fault_code",
+          "score": "0/2",
+          "reply": "The information provided does not directly relate to a sensor fault code Z-44, as it seems to be a fictional or specific code not "
+        },
+        {
+          "id": "R2_pricing_rule",
+          "score": "0/2",
+          "reply": "According to the provided rule, a customer who orders 3 silver widgets would not be affected by any specific instructions since th"
+        },
+        {
+          "id": "R3_boiler_safety",
+          "score": "0/2",
+          "reply": "The information provided does not directly relate to boiler operations or safety procedures concerning boiler pressure. It seems l"
+        }
+      ]
+    },
+    "ARM2_PHI4_SEQ": {
+      "single": "7/8",
+      "mesh": "3/3",
+      "rules": "5/6",
+      "total": "15/17",
+      "mesh_reply": "(1) Vancomycin or Clindamycin (as penicillin is not suitable for penicillin-allergic patients), (2) 800 psi (as an arbitrary example, as specific limits depend on the turbocharger model and application), (3) east warehou",
+      "single_details": [
+        {
+          "id": "S1_medical",
+          "score": "2/3",
+          "reply": "The patient is allergic to penicillin. However, the provided note does not specify an alternative antibiotic to penicillin but men"
+        },
+        {
+          "id": "S2_dyno",
+          "score": "3/3",
+          "reply": "The turbocharger is made of titanium, its boost cap is 15 psi, and it shuts down above 95 degrees Fahrenheit."
+        },
+        {
+          "id": "S3_logistics",
+          "score": "2/2",
+          "reply": "The vault is opened with a copper key, and it is stored inside an east warehouse. Specifically, it is a warehouse that is part of "
+        }
+      ],
+      "rule_details": [
+        {
+          "id": "R1_fault_code",
+          "score": "2/2",
+          "reply": "The diagnosis is that the thermostat is sending a fault code Z-44, which indicates that the cooling circuit is blocked or that the"
+        },
+        {
+          "id": "R2_pricing_rule",
+          "score": "2/2",
+          "reply": "According to the rule provided, when a customer orders silver widgets, the quantity is doubled (since it's a silver widget, not sp"
+        },
+        {
+          "id": "R3_boiler_safety",
+          "score": "1/2",
+          "reply": "According to the rule provided, if the boiler pressure just hit 85 bar (which is below the specified condition of exceeding 80 bar"
+        }
+      ]
+    },
+    "EXP13_PHI4_E2E_KL_FOLD": {
+      "single": "3/8",
+      "mesh": "0/3",
+      "rules": "3/6",
+      "total": "6/17",
+      "mesh_reply": "is a of of is of of drug is a of drug is Iron Van a drug drug is Van M n drug drug M Van M Van M Van Van Con stop Con Con Con Con Con M drug drug M Van Van Van Van of drug drug is not drug is Iron Con M M Van Van Van Van",
+      "single_details": [
+        {
+          "id": "S1_medical",
+          "score": "1/3",
+          "reply": "(. ( a to to take a.. a to a a to... is a to a. a is as as a to. as as as as as as as as as as as as as as as as as ConAd: The: az"
+        },
+        {
+          "id": "S2_dyno",
+          "score": "0/3",
+          "reply": "( is not data is not Power data data not Power data data Power data data data not not\n\nThe data data data data data data data data"
+        },
+        {
+          "id": "S3_logistics",
+          "score": "2/2",
+          "reply": "inside inside inside east warehouse is treasure inside east warehouse treasure treasure  inside New  east warehouse locker inside "
+        }
+      ],
+      "rule_details": [
+        {
+          "id": "R1_fault_code",
+          "score": "0/2",
+          "reply": "The diagnosis is that the first stage is that the first stage is that the first stage is that the first stage is that the first st"
+        },
+        {
+          "id": "R2_pricing_rule",
+          "score": "1/2",
+          "reply": "The customer will order 3 silver widgets and an extra fee of $ ten is applied on a $ ten dollar order. This is equivalent to a $ 9"
+        },
+        {
+          "id": "R3_boiler_safety",
+          "score": "2/2",
+          "reply": "The first action is to close the main intake valve and close the night supervisor. This is a safety measure to stop leaks and clos"
+        }
+      ]
+    }
+  }
+}
