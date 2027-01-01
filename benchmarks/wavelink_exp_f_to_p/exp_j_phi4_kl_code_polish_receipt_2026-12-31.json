@@ -1,0 +1,313 @@
+{
+  "date": "2026-12-31",
+  "experiment": "Exp J \u2014 Foldable Rank-16 E2E Frozen-Phi4 LM-Head KL Code Polish (0 Runtime Overhead)",
+  "donor": "mlx-community/gemma-4-e4b-it-4bit",
+  "recipient": "mlx-community/Phi-4-mini-instruct-4bit",
+  "base_weights": "<WORKSPACE>/arm2_phi4_literal_anchor_f16.npz",
+  "folded_weights": "<WORKSPACE>/arm2_phi4_literal_anchor_kl_f16.npz",
+  "runtime_overhead": 0,
+  "part1_text_bytes_sent_to_phi4": 0,
+  "best_ep": 4,
+  "best_val_kl": 0.00021,
+  "val_curve": [
+    {
+      "ep": 0,
+      "val_kl": 0.0198
+    },
+    {
+      "ep": 1,
+      "tr_kl": 0.00681,
+      "val_kl": 0.00222
+    },
+    {
+      "ep": 2,
+      "tr_kl": 0.001,
+      "val_kl": 0.00138
+    },
+    {
+      "ep": 3,
+      "tr_kl": 0.00032,
+      "val_kl": 0.00045
+    },
+    {
+      "ep": 4,
+      "tr_kl": 0.00042,
+      "val_kl": 0.00021
+    },
+    {
+      "ep": 5,
+      "tr_kl": 0.0003,
+      "val_kl": 0.00023
+    },
+    {
+      "ep": 6,
+      "tr_kl": 0.00021,
+      "val_kl": 0.00018
+    }
+  ],
+  "exp_i_repeat_bit_identical": true,
+  "all_16_exec_passed": "8/16",
+  "suites": {
+    "EXP_I_UNSEEN6_SHUFFLED_CONTROL": {
+      "ast_passed": "6/6",
+      "exec_passed": "0/6",
+      "exec_n": 0,
+      "tasks": [
+        {
+          "id": "N1_turbine_thermal",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: ",
+          "code_sha256": "2a2db1db130e5d10",
+          "extracted_code": "def check_turbine(turbine_temp):\n\n    if turbine_temp > 60:\n\n        return \"OVERHEAT\"\n\n    elif 0 <= turbine_temp <= 60:\n\n        return \"STABLE\""
+        },
+        {
+          "id": "N2_parking_fee",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: ",
+          "code_sha256": "58e07491e9a77390",
+          "extracted_code": "def parking_cost(minutes):\n    return (160, 160)"
+        },
+        {
+          "id": "N3_gem_bundle",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: ",
+          "code_sha256": "35ec4341569531bf",
+          "extracted_code": "def get_bundle():\n    gem_name = \"crimson gem\"\n    unit_count = 42\n    return (gem_name, unit_count)"
+        },
+        {
+          "id": "N4_airlock_seal",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: ",
+          "code_sha256": "d9918ec92e8b7783",
+          "extracted_code": "def can_open_airlock(pass_code, bar_diff):\n    if bar_diff > 15.0:\n        return False\n    elif pass_code == 'HULL' and bar_diff <= 15.0:\n            return True"
+        },
+        {
+          "id": "N5_coauthor_hull",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: ",
+          "code_sha256": "24e3afba6c6efe05",
+          "extracted_code": "def evaluate_hull(alloy, grade, stress):\n    if grade > 5 and stress > 50:\n        return 'VENT'\n    elif grade == 5 and stress == 50:\n        return 'SEALED'\n    else:\n        return 'REJECT'"
+        },
+        {
+          "id": "N6_coauthor_uplink",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "TypeError: '>=' not supported between instances of 'str' and 'int'",
+          "code_sha256": "af3e4ec6421a709f",
+          "extracted_code": "def check_uplink(band, power, jitter_ms):\n    if band >= 73 and power > 50 and jitter_ms >= 5:\n        return 'LOCKED'\n    elif band >= 73 and power > 50 and jitter_ms < 5:\n        return 'RETRY'\n    else:\n        return 'ABORT'"
+        }
+      ]
+    },
+    "EXP_I_UNSEEN6_KL_RUN_1": {
+      "ast_passed": "6/6",
+      "exec_passed": "2/6",
+      "exec_n": 2,
+      "tasks": [
+        {
+          "id": "N1_turbine_thermal",
+          "ast_ok": true,
+          "exec_ok": true,
+          "error": "",
+          "code_sha256": "5ce0e6c9717c4601",
+          "extracted_code": "def check_turbine(turbine_temp):\n\n    if turbine_temp >= 73.5:\n\n        return 'OVERHEAT'\n\n    else:\n\n        return 'STABLE'"
+        },
+        {
+          "id": "N2_parking_fee",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: ",
+          "code_sha256": "e68b0be799724323",
+          "extracted_code": "def parking_cost(minutes):\n    if minutes > 60:\n        return 7\n    else:\n        return 0"
+        },
+        {
+          "id": "N3_gem_bundle",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: ",
+          "code_sha256": "ecc1920e4f7967d9",
+          "extracted_code": "def get_bundle():\n    return ('emeral', 3650)"
+        },
+        {
+          "id": "N4_airlock_seal",
+          "ast_ok": true,
+          "exec_ok": true,
+          "error": "",
+          "code_sha256": "501edd2f0cab0529",
+          "extracted_code": "def can_open_airlock(pass_code, bar_diff):\n    return pass_code == 'crimson key' and bar_diff <= 4.5"
+        },
+        {
+          "id": "N5_coauthor_hull",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: ",
+          "code_sha256": "3733356317a971cf",
+          "extracted_code": "def evaluate_hull(alloy, grade, stress):\n\n    if stress > 15.5:\n\n        return 'VENT'\n\n    elif alloy == 'ti'-'s' and grade >= 3:\n\n        return 'SEALED'\n\n    else:\n\n        return 'REJECT'"
+        },
+        {
+          "id": "N6_coauthor_uplink",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: ",
+          "code_sha256": "822cff7acb0c7c2b",
+          "extracted_code": "def check_uplink(band, power, jitter_ms):\n    if jitter_ms > 300:\n        return 'ABORT'\n    elif band == 'w4' and power >= 22:\n        return 'LOCKED'\n    else:\n        return 'RETRY'"
+        }
+      ]
+    },
+    "EXP_I_UNSEEN6_KL_RUN_2": {
+      "ast_passed": "6/6",
+      "exec_passed": "2/6",
+      "exec_n": 2,
+      "tasks": [
+        {
+          "id": "N1_turbine_thermal",
+          "ast_ok": true,
+          "exec_ok": true,
+          "error": "",
+          "code_sha256": "5ce0e6c9717c4601",
+          "extracted_code": "def check_turbine(turbine_temp):\n\n    if turbine_temp >= 73.5:\n\n        return 'OVERHEAT'\n\n    else:\n\n        return 'STABLE'"
+        },
+        {
+          "id": "N2_parking_fee",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: ",
+          "code_sha256": "e68b0be799724323",
+          "extracted_code": "def parking_cost(minutes):\n    if minutes > 60:\n        return 7\n    else:\n        return 0"
+        },
+        {
+          "id": "N3_gem_bundle",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: ",
+          "code_sha256": "ecc1920e4f7967d9",
+          "extracted_code": "def get_bundle():\n    return ('emeral', 3650)"
+        },
+        {
+          "id": "N4_airlock_seal",
+          "ast_ok": true,
+          "exec_ok": true,
+          "error": "",
+          "code_sha256": "501edd2f0cab0529",
+          "extracted_code": "def can_open_airlock(pass_code, bar_diff):\n    return pass_code == 'crimson key' and bar_diff <= 4.5"
+        },
+        {
+          "id": "N5_coauthor_hull",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: ",
+          "code_sha256": "3733356317a971cf",
+          "extracted_code": "def evaluate_hull(alloy, grade, stress):\n\n    if stress > 15.5:\n\n        return 'VENT'\n\n    elif alloy == 'ti'-'s' and grade >= 3:\n\n        return 'SEALED'\n\n    else:\n\n        return 'REJECT'"
+        },
+        {
+          "id": "N6_coauthor_uplink",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: ",
+          "code_sha256": "822cff7acb0c7c2b",
+          "extracted_code": "def check_uplink(band, power, jitter_ms):\n    if jitter_ms > 300:\n        return 'ABORT'\n    elif band == 'w4' and power >= 22:\n        return 'LOCKED'\n    else:\n        return 'RETRY'"
+        }
+      ]
+    },
+    "EXP_G_PREREG6_KL": {
+      "ast_passed": "6/6",
+      "exec_passed": "3/6",
+      "exec_n": 3,
+      "tasks": [
+        {
+          "id": "U1_coolant_gate",
+          "ast_ok": true,
+          "exec_ok": true,
+          "error": "",
+          "code_sha256": "05db3cebf90fafb4",
+          "extracted_code": "def check_coolant(coolant_temp):\n\n    if coolant_temp >= 92.5:\n\n        return 'TRIP_BREAKER'\n\n    else:\n\n        return 'NOMINAL'"
+        },
+        {
+          "id": "U2_shipping_fee",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: ",
+          "code_sha256": "113bb16e27b9879a",
+          "extracted_code": "def shipping_cost(order_total):\n    if order_total < 45:\n        return 19\n    elif order_total <= 55:\n        return 0"
+        },
+        {
+          "id": "U3_api_quota",
+          "ast_ok": true,
+          "exec_ok": true,
+          "error": "",
+          "code_sha256": "fc83cdce7c4a4920",
+          "extracted_code": "def get_quota():\n    return ('platinum', 2400)"
+        },
+        {
+          "id": "U4_dock_clearance",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: ",
+          "code_sha256": "ba542819390169b8",
+          "extracted_code": "def allow_docking(badge, draft_m):\n    return badge == 'amber' and draft_m <= 6"
+        },
+        {
+          "id": "U5_coauthor_reactor",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: ",
+          "code_sha256": "08247bfd673853a2",
+          "extracted_code": "def assess_core(code, level, flux):\n    if flux > 160:\n        return 'SCRAM'\n    elif code == 'cobolt-9' and level >= 4:\n        return 'ARMED'\n    else:\n        return 'LOCKED'"
+        },
+        {
+          "id": "U6_coauthor_relay",
+          "ast_ok": true,
+          "exec_ok": true,
+          "error": "",
+          "code_sha256": "adb2d789b4611a90",
+          "extracted_code": "def route_packet(channel, snr, latency_ms):\n    if latency_ms > 250:\n        return 'DROP'\n    elif channel == 'north-7' and snr >= 18:\n        return 'FAST_LANE'\n    else:\n        return 'QUEUE'"
+        }
+      ]
+    },
+    "EXP_F_ORIG4_KL": {
+      "ast_passed": "4/4",
+      "exec_passed": "3/4",
+      "exec_n": 3,
+      "tasks": [
+        {
+          "id": "CB1_boiler_fn",
+          "ast_ok": true,
+          "exec_ok": true,
+          "error": "",
+          "code_sha256": "e2cff3fb1c785861",
+          "extracted_code": "def check_boiler(pressure):\n\n    if pressure > 80:\n\n        return \"EMERGENCY_SHUTDOWN\"\n\n    else:\n\n        return \"NORMAL\""
+        },
+        {
+          "id": "CB2_antibiotic_fn",
+          "ast_ok": true,
+          "exec_ok": true,
+          "error": "",
+          "code_sha256": "2cdbd1d51df9ad60",
+          "extracted_code": "def get_prescription():\n    return (\"azithromycin\", 500)"
+        },
+        {
+          "id": "CB3_vault_fn",
+          "ast_ok": true,
+          "exec_ok": true,
+          "error": "",
+          "code_sha256": "16d207fb31af77b4",
+          "extracted_code": "def can_open_vault(key_name, level):\n    return key_name == 'copper key' and level >= 3"
+        },
+        {
+          "id": "COAUTHOR_BEACON",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: ",
+          "code_sha256": "c016c8687f832510",
+          "extracted_code": "def evaluate_station(key_name, clearance, pressure):\n\n    if pressure > 80000:\n\n        return 'SHUTDOWN'\n\n    elif key_name == 'copper' and clearance >= 300:\n\n        return 'GRANTED'\n\n    else:\n\n        return 'DENIED'"
+        }
+      ]
+    }
+  },
+  "elapsed_kl_s": 904.9,
+  "elapsed_total_s": 1100.7
+}

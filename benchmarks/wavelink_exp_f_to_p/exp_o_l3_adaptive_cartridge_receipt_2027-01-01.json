@@ -1,0 +1,142 @@
+{
+  "date": "2027-01-01",
+  "experiment": "Exp O \u2014 Adaptive Hourglass SVD + INT8 Cartridge Compression on Frozen Exp L3 Weights",
+  "source_weights": "arm2_phi4_triad_merge_f16.npz",
+  "source_size_mib": 1511.25,
+  "uncompressed_baseline": {
+    "exp_f": "3/4",
+    "exp_g": "3/6",
+    "exp_i": "5/6",
+    "exp_m": "4/6",
+    "blind_12": "9/12",
+    "all_22": "15/22"
+  },
+  "best_overall_arm": "L3_DIRECT_INT8",
+  "best_compact_arm": "L3_ADAPT_E98_INT8",
+  "arms": {
+    "L3_ADAPT_E96_INT8": {
+      "size_mib": 335.83,
+      "ratio_x": 4.5,
+      "pack_s": 46.29,
+      "mean_rank_k": 331.8,
+      "mean_rank_v": 502.3,
+      "min_max_rank_k": [
+        32,
+        467
+      ],
+      "cross_ms_per_task": 77.9,
+      "exp_f": {
+        "ast": "4/4",
+        "exec": "2/4",
+        "n": 2
+      },
+      "exp_g": {
+        "ast": "6/6",
+        "exec": "5/6",
+        "n": 5
+      },
+      "exp_i": {
+        "ast": "6/6",
+        "exec": "4/6",
+        "n": 4
+      },
+      "exp_m": {
+        "ast": "6/6",
+        "exec": "4/6",
+        "n": 4
+      },
+      "shuffled_m": {
+        "ast": "4/6",
+        "exec": "0/6",
+        "n": 0
+      },
+      "repeat_m_identical": true,
+      "blind_12": "8/12",
+      "all_22": "15/22",
+      "all_22_n": 15
+    },
+    "L3_ADAPT_E98_INT8": {
+      "size_mib": 404.51,
+      "ratio_x": 3.74,
+      "pack_s": 46.01,
+      "mean_rank_k": 376.5,
+      "mean_rank_v": 629.1,
+      "min_max_rank_k": [
+        32,
+        518
+      ],
+      "cross_ms_per_task": 84.9,
+      "exp_f": {
+        "ast": "4/4",
+        "exec": "2/4",
+        "n": 2
+      },
+      "exp_g": {
+        "ast": "6/6",
+        "exec": "4/6",
+        "n": 4
+      },
+      "exp_i": {
+        "ast": "6/6",
+        "exec": "5/6",
+        "n": 5
+      },
+      "exp_m": {
+        "ast": "6/6",
+        "exec": "4/6",
+        "n": 4
+      },
+      "shuffled_m": {
+        "ast": "5/6",
+        "exec": "0/6",
+        "n": 0
+      },
+      "repeat_m_identical": true,
+      "blind_12": "9/12",
+      "all_22": "15/22",
+      "all_22_n": 15
+    },
+    "L3_DIRECT_INT8": {
+      "size_mib": 755.79,
+      "ratio_x": 2.0,
+      "pack_s": 1.5,
+      "mean_rank_k": 1024.0,
+      "mean_rank_v": 1024.0,
+      "min_max_rank_k": [
+        1024,
+        1024
+      ],
+      "cross_ms_per_task": 196.1,
+      "exp_f": {
+        "ast": "4/4",
+        "exec": "4/4",
+        "n": 4
+      },
+      "exp_g": {
+        "ast": "6/6",
+        "exec": "3/6",
+        "n": 3
+      },
+      "exp_i": {
+        "ast": "6/6",
+        "exec": "5/6",
+        "n": 5
+      },
+      "exp_m": {
+        "ast": "6/6",
+        "exec": "4/6",
+        "n": 4
+      },
+      "shuffled_m": {
+        "ast": "4/6",
+        "exec": "0/6",
+        "n": 0
+      },
+      "repeat_m_identical": true,
+      "blind_12": "9/12",
+      "all_22": "16/22",
+      "all_22_n": 16
+    }
+  },
+  "elapsed_s": 287.6
+}

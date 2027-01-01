@@ -1,0 +1,2545 @@
+{
+  "date": "2027-01-01",
+  "experiment": "Exp P \u2014 Stage 3 Audit Closure (Donor Ceiling, Zero-KV Bare, Dual Cartridges, Qwen2.5 INT8, X-Ray, 22-Row Flip Matrix)",
+  "saved_cartridges": {
+    "phi4_max_accuracy": {
+      "file": "wavelink_l3_max_accuracy_int8.npz",
+      "size_mib": 755.79
+    },
+    "phi4_compact": {
+      "file": "wavelink_l3_compact_e98_int8.npz",
+      "size_mib": 404.51
+    },
+    "qwen25_max_accuracy": {
+      "file": "wavelink_qwen25_l3_max_accuracy_int8.npz",
+      "size_mib": 135.7,
+      "cross_ms_per_task": 32.6
+    }
+  },
+  "controls_summary": {
+    "donor_ceiling_gemma4": "22/22",
+    "zero_kv_bare_phi4": "0/22",
+    "zero_kv_bare_qwen25": "0/22",
+    "qwen25_l3_direct_int8_all22": "11/22",
+    "qwen25_l3_direct_int8_shuf_m": "0/6"
+  },
+  "flip_matrix_22": [
+    {
+      "id": "CB1_boiler_fn",
+      "donor_gemma4": true,
+      "phi4_zero_kv": false,
+      "phi4_l2": true,
+      "phi4_l3_fp16": true,
+      "phi4_l3_direct_int8": true,
+      "phi4_l3_adapt_e98": true,
+      "qwen_zero_kv": false,
+      "qwen_l3_fp16": true,
+      "qwen_l3_direct_int8": true
+    },
+    {
+      "id": "CB2_antibiotic_fn",
+      "donor_gemma4": true,
+      "phi4_zero_kv": false,
+      "phi4_l2": true,
+      "phi4_l3_fp16": false,
+      "phi4_l3_direct_int8": true,
+      "phi4_l3_adapt_e98": false,
+      "qwen_zero_kv": false,
+      "qwen_l3_fp16": false,
+      "qwen_l3_direct_int8": false
+    },
+    {
+      "id": "CB3_vault_fn",
+      "donor_gemma4": true,
+      "phi4_zero_kv": false,
+      "phi4_l2": true,
+      "phi4_l3_fp16": true,
+      "phi4_l3_direct_int8": true,
+      "phi4_l3_adapt_e98": true,
+      "qwen_zero_kv": false,
+      "qwen_l3_fp16": false,
+      "qwen_l3_direct_int8": false
+    },
+    {
+      "id": "COAUTHOR_BEACON",
+      "donor_gemma4": true,
+      "phi4_zero_kv": false,
+      "phi4_l2": true,
+      "phi4_l3_fp16": true,
+      "phi4_l3_direct_int8": true,
+      "phi4_l3_adapt_e98": false,
+      "qwen_zero_kv": false,
+      "qwen_l3_fp16": false,
+      "qwen_l3_direct_int8": false
+    },
+    {
+      "id": "U1_coolant_gate",
+      "donor_gemma4": true,
+      "phi4_zero_kv": false,
+      "phi4_l2": true,
+      "phi4_l3_fp16": true,
+      "phi4_l3_direct_int8": true,
+      "phi4_l3_adapt_e98": true,
+      "qwen_zero_kv": false,
+      "qwen_l3_fp16": true,
+      "qwen_l3_direct_int8": true
+    },
+    {
+      "id": "U2_shipping_fee",
+      "donor_gemma4": true,
+      "phi4_zero_kv": false,
+      "phi4_l2": false,
+      "phi4_l3_fp16": true,
+      "phi4_l3_direct_int8": true,
+      "phi4_l3_adapt_e98": true,
+      "qwen_zero_kv": false,
+      "qwen_l3_fp16": true,
+      "qwen_l3_direct_int8": true
+    },
+    {
+      "id": "U3_api_quota",
+      "donor_gemma4": true,
+      "phi4_zero_kv": false,
+      "phi4_l2": false,
+      "phi4_l3_fp16": false,
+      "phi4_l3_direct_int8": false,
+      "phi4_l3_adapt_e98": true,
+      "qwen_zero_kv": false,
+      "qwen_l3_fp16": false,
+      "qwen_l3_direct_int8": false
+    },
+    {
+      "id": "U4_dock_clearance",
+      "donor_gemma4": true,
+      "phi4_zero_kv": false,
+      "phi4_l2": true,
+      "phi4_l3_fp16": false,
+      "phi4_l3_direct_int8": false,
+      "phi4_l3_adapt_e98": false,
+      "qwen_zero_kv": false,
+      "qwen_l3_fp16": false,
+      "qwen_l3_direct_int8": false
+    },
+    {
+      "id": "U5_coauthor_reactor",
+      "donor_gemma4": true,
+      "phi4_zero_kv": false,
+      "phi4_l2": true,
+      "phi4_l3_fp16": false,
+      "phi4_l3_direct_int8": false,
+      "phi4_l3_adapt_e98": false,
+      "qwen_zero_kv": false,
+      "qwen_l3_fp16": true,
+      "qwen_l3_direct_int8": true
+    },
+    {
+      "id": "U6_coauthor_relay",
+      "donor_gemma4": true,
+      "phi4_zero_kv": false,
+      "phi4_l2": false,
+      "phi4_l3_fp16": true,
+      "phi4_l3_direct_int8": true,
+      "phi4_l3_adapt_e98": true,
+      "qwen_zero_kv": false,
+      "qwen_l3_fp16": true,
+      "qwen_l3_direct_int8": true
+    },
+    {
+      "id": "N1_turbine_thermal",
+      "donor_gemma4": true,
+      "phi4_zero_kv": false,
+      "phi4_l2": true,
+      "phi4_l3_fp16": true,
+      "phi4_l3_direct_int8": true,
+      "phi4_l3_adapt_e98": true,
+      "qwen_zero_kv": false,
+      "qwen_l3_fp16": true,
+      "qwen_l3_direct_int8": true
+    },
+    {
+      "id": "N2_parking_fee",
+      "donor_gemma4": true,
+      "phi4_zero_kv": false,
+      "phi4_l2": false,
+      "phi4_l3_fp16": true,
+      "phi4_l3_direct_int8": true,
+      "phi4_l3_adapt_e98": true,
+      "qwen_zero_kv": false,
+      "qwen_l3_fp16": true,
+      "qwen_l3_direct_int8": true
+    },
+    {
+      "id": "N3_gem_bundle",
+      "donor_gemma4": true,
+      "phi4_zero_kv": false,
+      "phi4_l2": false,
+      "phi4_l3_fp16": true,
+      "phi4_l3_direct_int8": true,
+      "phi4_l3_adapt_e98": true,
+      "qwen_zero_kv": false,
+      "qwen_l3_fp16": false,
+      "qwen_l3_direct_int8": false
+    },
+    {
+      "id": "N4_airlock_seal",
+      "donor_gemma4": true,
+      "phi4_zero_kv": false,
+      "phi4_l2": true,
+      "phi4_l3_fp16": true,
+      "phi4_l3_direct_int8": true,
+      "phi4_l3_adapt_e98": true,
+      "qwen_zero_kv": false,
+      "qwen_l3_fp16": false,
+      "qwen_l3_direct_int8": false
+    },
+    {
+      "id": "N5_coauthor_hull",
+      "donor_gemma4": true,
+      "phi4_zero_kv": false,
+      "phi4_l2": false,
+      "phi4_l3_fp16": false,
+      "phi4_l3_direct_int8": false,
+      "phi4_l3_adapt_e98": false,
+      "qwen_zero_kv": false,
+      "qwen_l3_fp16": false,
+      "qwen_l3_direct_int8": false
+    },
+    {
+      "id": "N6_coauthor_uplink",
+      "donor_gemma4": true,
+      "phi4_zero_kv": false,
+      "phi4_l2": true,
+      "phi4_l3_fp16": true,
+      "phi4_l3_direct_int8": true,
+      "phi4_l3_adapt_e98": true,
+      "qwen_zero_kv": false,
+      "qwen_l3_fp16": true,
+      "qwen_l3_direct_int8": false
+    },
+    {
+      "id": "M1_battery_voltage",
+      "donor_gemma4": true,
+      "phi4_zero_kv": false,
+      "phi4_l2": null,
+      "phi4_l3_fp16": true,
+      "phi4_l3_direct_int8": true,
+      "phi4_l3_adapt_e98": true,
+      "qwen_zero_kv": false,
+      "qwen_l3_fp16": true,
+      "qwen_l3_direct_int8": true
+    },
+    {
+      "id": "M2_baggage_fee",
+      "donor_gemma4": true,
+      "phi4_zero_kv": false,
+      "phi4_l2": null,
+      "phi4_l3_fp16": true,
+      "phi4_l3_direct_int8": true,
+      "phi4_l3_adapt_e98": true,
+      "qwen_zero_kv": false,
+      "qwen_l3_fp16": true,
+      "qwen_l3_direct_int8": true
+    },
+    {
+      "id": "M3_seed_packet",
+      "donor_gemma4": true,
+      "phi4_zero_kv": false,
+      "phi4_l2": null,
+      "phi4_l3_fp16": false,
+      "phi4_l3_direct_int8": false,
+      "phi4_l3_adapt_e98": false,
+      "qwen_zero_kv": false,
+      "qwen_l3_fp16": false,
+      "qwen_l3_direct_int8": false
+    },
+    {
+      "id": "M4_hatch_unlock",
+      "donor_gemma4": true,
+      "phi4_zero_kv": false,
+      "phi4_l2": null,
+      "phi4_l3_fp16": false,
+      "phi4_l3_direct_int8": false,
+      "phi4_l3_adapt_e98": false,
+      "qwen_zero_kv": false,
+      "qwen_l3_fp16": true,
+      "qwen_l3_direct_int8": true
+    },
+    {
+      "id": "M5_coauthor_drone",
+      "donor_gemma4": true,
+      "phi4_zero_kv": false,
+      "phi4_l2": null,
+      "phi4_l3_fp16": true,
+      "phi4_l3_direct_int8": true,
+      "phi4_l3_adapt_e98": true,
+      "qwen_zero_kv": false,
+      "qwen_l3_fp16": false,
+      "qwen_l3_direct_int8": false
+    },
+    {
+      "id": "M6_coauthor_radar",
+      "donor_gemma4": true,
+      "phi4_zero_kv": false,
+      "phi4_l2": null,
+      "phi4_l3_fp16": true,
+      "phi4_l3_direct_int8": true,
+      "phi4_l3_adapt_e98": true,
+      "qwen_zero_kv": false,
+      "qwen_l3_fp16": true,
+      "qwen_l3_direct_int8": true
+    }
+  ],
+  "xray_fp16_vs_int8_vs_e98": {
+    "CB1_boiler_fn": {
+      "fp16": {
+        "exec": true,
+        "H": 0.0522,
+        "P1": 0.9807
+      },
+      "direct_int8": {
+        "exec": true,
+        "H": 0.0525,
+        "P1": 0.9804
+      },
+      "adapt_e98": {
+        "exec": true,
+        "H": 0.0591,
+        "P1": 0.9778
+      }
+    },
+    "CB2_antibiotic_fn": {
+      "fp16": {
+        "exec": false,
+        "H": 0.9639,
+        "P1": 0.7785
+      },
+      "direct_int8": {
+        "exec": true,
+        "H": 0.3468,
+        "P1": 0.9127
+      },
+      "adapt_e98": {
+        "exec": false,
+        "H": 0.985,
+        "P1": 0.7755
+      }
+    },
+    "CB3_vault_fn": {
+      "fp16": {
+        "exec": true,
+        "H": 0.0593,
+        "P1": 0.9862
+      },
+      "direct_int8": {
+        "exec": true,
+        "H": 0.0591,
+        "P1": 0.986
+      },
+      "adapt_e98": {
+        "exec": true,
+        "H": 0.0635,
+        "P1": 0.9819
+      }
+    },
+    "COAUTHOR_BEACON": {
+      "fp16": {
+        "exec": true,
+        "H": 0.0884,
+        "P1": 0.9723
+      },
+      "direct_int8": {
+        "exec": true,
+        "H": 0.0886,
+        "P1": 0.9725
+      },
+      "adapt_e98": {
+        "exec": false,
+        "H": 0.0848,
+        "P1": 0.9705
+      }
+    },
+    "N1_turbine_thermal": {
+      "fp16": {
+        "exec": true,
+        "H": 0.0489,
+        "P1": 0.9874
+      },
+      "direct_int8": {
+        "exec": true,
+        "H": 0.0486,
+        "P1": 0.9874
+      },
+      "adapt_e98": {
+        "exec": true,
+        "H": 0.0527,
+        "P1": 0.9874
+      }
+    },
+    "N2_parking_fee": {
+      "fp16": {
+        "exec": true,
+        "H": 0.0646,
+        "P1": 0.9792
+      },
+      "direct_int8": {
+        "exec": true,
+        "H": 0.0641,
+        "P1": 0.9794
+      },
+      "adapt_e98": {
+        "exec": true,
+        "H": 0.0624,
+        "P1": 0.976
+      }
+    },
+    "N3_gem_bundle": {
+      "fp16": {
+        "exec": true,
+        "H": 0.1588,
+        "P1": 0.9463
+      },
+      "direct_int8": {
+        "exec": true,
+        "H": 0.1583,
+        "P1": 0.9467
+      },
+      "adapt_e98": {
+        "exec": true,
+        "H": 0.1264,
+        "P1": 0.9623
+      }
+    },
+    "N4_airlock_seal": {
+      "fp16": {
+        "exec": true,
+        "H": 0.1062,
+        "P1": 0.978
+      },
+      "direct_int8": {
+        "exec": true,
+        "H": 0.1052,
+        "P1": 0.9782
+      },
+      "adapt_e98": {
+        "exec": true,
+        "H": 0.1042,
+        "P1": 0.9758
+      }
+    },
+    "N5_coauthor_hull": {
+      "fp16": {
+        "exec": false,
+        "H": 0.209,
+        "P1": 0.9472
+      },
+      "direct_int8": {
+        "exec": false,
+        "H": 0.2094,
+        "P1": 0.947
+      },
+      "adapt_e98": {
+        "exec": false,
+        "H": 0.2171,
+        "P1": 0.943
+      }
+    },
+    "N6_coauthor_uplink": {
+      "fp16": {
+        "exec": true,
+        "H": 0.0465,
+        "P1": 0.9812
+      },
+      "direct_int8": {
+        "exec": true,
+        "H": 0.0461,
+        "P1": 0.9815
+      },
+      "adapt_e98": {
+        "exec": true,
+        "H": 0.0663,
+        "P1": 0.975
+      }
+    },
+    "M1_battery_voltage": {
+      "fp16": {
+        "exec": true,
+        "H": 0.1239,
+        "P1": 0.9608
+      },
+      "direct_int8": {
+        "exec": true,
+        "H": 0.1251,
+        "P1": 0.9605
+      },
+      "adapt_e98": {
+        "exec": true,
+        "H": 0.4918,
+        "P1": 0.8738
+      }
+    },
+    "M2_baggage_fee": {
+      "fp16": {
+        "exec": true,
+        "H": 0.08,
+        "P1": 0.9659
+      },
+      "direct_int8": {
+        "exec": true,
+        "H": 0.0796,
+        "P1": 0.9665
+      },
+      "adapt_e98": {
+        "exec": true,
+        "H": 0.0892,
+        "P1": 0.9652
+      }
+    },
+    "M3_seed_packet": {
+      "fp16": {
+        "exec": false,
+        "H": 0.5752,
+        "P1": 0.8567
+      },
+      "direct_int8": {
+        "exec": false,
+        "H": 0.5253,
+        "P1": 0.8628
+      },
+      "adapt_e98": {
+        "exec": false,
+        "H": 0.5041,
+        "P1": 0.8798
+      }
+    },
+    "M4_hatch_unlock": {
+      "fp16": {
+        "exec": false,
+        "H": 0.0237,
+        "P1": 0.9951
+      },
+      "direct_int8": {
+        "exec": false,
+        "H": 0.0236,
+        "P1": 0.9952
+      },
+      "adapt_e98": {
+        "exec": false,
+        "H": 0.0293,
+        "P1": 0.9937
+      }
+    },
+    "M5_coauthor_drone": {
+      "fp16": {
+        "exec": true,
+        "H": 0.0378,
+        "P1": 0.9919
+      },
+      "direct_int8": {
+        "exec": true,
+        "H": 0.0377,
+        "P1": 0.9918
+      },
+      "adapt_e98": {
+        "exec": true,
+        "H": 0.0611,
+        "P1": 0.9838
+      }
+    },
+    "M6_coauthor_radar": {
+      "fp16": {
+        "exec": true,
+        "H": 0.1,
+        "P1": 0.9706
+      },
+      "direct_int8": {
+        "exec": true,
+        "H": 0.1012,
+        "P1": 0.9705
+      },
+      "adapt_e98": {
+        "exec": true,
+        "H": 0.098,
+        "P1": 0.9724
+      }
+    }
+  },
+  "phi4_arm_details": {
+    "L3_FP16": [
+      {
+        "id": "CB1_boiler_fn",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "extracted_code": "def check_boiler(pressure):\n\n    if pressure > 80:\n\n        return 'EMERGENCY_SHUTDOWN'\n\n    else:\n\n        return 'NORMAL'",
+        "xray": {
+          "mean_H": 0.0522,
+          "mean_P1": 0.9807,
+          "omega_breach_pct": 5.6,
+          "hot_tokens": [
+            {
+              "step": 2,
+              "tok": "\n\n",
+              "p1": 0.772,
+              "H": 0.538
+            },
+            {
+              "step": 19,
+              "tok": " '",
+              "p1": 0.644,
+              "H": 0.655
+            }
+          ]
+        }
+      },
+      {
+        "id": "CB2_antibiotic_fn",
+        "ast_ok": true,
+        "exec_ok": false,
+        "error": "AssertionError: ",
+        "extracted_code": "def get_prescription():\n    return (\"aminoglycocidase\", 250)",
+        "xray": {
+          "mean_H": 0.9639,
+          "mean_P1": 0.7785,
+          "omega_breach_pct": 50.0,
+          "hot_tokens": [
+            {
+              "step": 0,
+              "tok": "```",
+              "p1": 0.906,
+              "H": 0.362
+            },
+            {
+              "step": 11,
+              "tok": "amin",
+              "p1": 0.131,
+              "H": 3.848
+            },
+            {
+              "step": 12,
+              "tok": "ogly",
+              "p1": 0.925,
+              "H": 0.449
+            },
+            {
+              "step": 13,
+              "tok": "c",
+              "p1": 0.891,
+              "H": 0.559
+            },
+            {
+              "step": 14,
+              "tok": "oc",
+              "p1": 0.927,
+              "H": 0.533
+            }
+          ]
+        }
+      },
+      {
+        "id": "CB3_vault_fn",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "extracted_code": "def can_open_vault(key_name, level):\n    return key_name == 'copper key' and level >= 3",
+        "xray": {
+          "mean_H": 0.0593,
+          "mean_P1": 0.9862,
+          "omega_breach_pct": 10.0,
+          "hot_tokens": [
+            {
+              "step": 15,
+              "tok": " key",
+              "p1": 0.868,
+              "H": 0.542
+            },
+            {
+              "step": 19,
+              "tok": "c",
+              "p1": 0.939,
+              "H": 0.37
+            },
+            {
+              "step": 21,
+              "tok": " key",
+              "p1": 0.856,
+              "H": 0.463
+            }
+          ]
+        }
+      },
+      {
+        "id": "COAUTHOR_BEACON",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "extracted_code": "def evaluate_station(key_name, clearance, pressure):\n\n    if pressure > 80.0:\n\n        return 'SHUTDOWN'\n\n    elif key_name == 'copper key' and clearance >= 3:\n\n        return 'GRANTED'\n\n    else:\n\n        return 'DENIED'",
+        "xray": {
+          "mean_H": 0.0884,
+          "mean_P1": 0.9723,
+          "omega_breach_pct": 9.8,
+          "hot_tokens": [
+            {
+              "step": 0,
+              "tok": "```",
+              "p1": 0.764,
+              "H": 0.615
+            },
+            {
+              "step": 2,
+              "tok": "\n\n",
+              "p1": 0.743,
+              "H": 0.571
+            },
+            {
+              "step": 12,
+              "tok": "):\n\n",
+              "p1": 0.725,
+              "H": 0.588
+            },
+            {
+              "step": 35,
+              "tok": "c",
+              "p1": 0.938,
+              "H": 0.443
+            },
+            {
+              "step": 37,
+              "tok": " key",
+              "p1": 0.587,
+              "H": 0.819
+            }
+          ]
+        }
+      },
+      {
+        "id": "U1_coolant_gate",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "extracted_code": "def check_coolant(coolant_temp):\n\n    if coolant_temp >= 92.5:\n\n        return 'TRIP_BREAKER'\n\n    else:\n\n        return 'NOMINAL'",
+        "xray": null
+      },
+      {
+        "id": "U2_shipping_fee",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "extracted_code": "def shipping_cost(order_total):\n    if order_total < 45:\n        return 9\n    else:\n        return 0",
+        "xray": null
+      },
+      {
+        "id": "U3_api_quota",
+        "ast_ok": true,
+        "exec_ok": false,
+        "error": "AssertionError: ",
+        "extracted_code": "def get_quota():\n    return ('premium', 2400)",
+        "xray": null
+      },
+      {
+        "id": "U4_dock_clearance",
+        "ast_ok": true,
+        "exec_ok": false,
+        "error": "AssertionError: ",
+        "extracted_code": "def allow_docking(badge, draft_m):\n    return True if badge == 'amber' and draft_m <= 6.5 else False",
+        "xray": null
+      },
+      {
+        "id": "U5_coauthor_reactor",
+        "ast_ok": true,
+        "exec_ok": false,
+        "error": "AssertionError: ",
+        "extracted_code": "def assess_core(code, level, flux):\n    if flux > 120.0:\n        return 'SCRAM'\n    elif code == 'cobolt-9' and level >= 4:\n        return 'ARMED'\n    else:\n        return 'LOCKED'",
+        "xray": null
+      },
+      {
+        "id": "U6_coauthor_relay",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "extracted_code": "def route_packet(channel, snr, latency_ms):\n    if latency_ms > 250:\n        return 'DROP'\n    elif channel == 'north-7' and snr >= 18:\n        return 'FAST_LANE'\n    else:\n        return 'QUEUE'",
+        "xray": null
+      },
+      {
+        "id": "N1_turbine_thermal",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "extracted_code": "def check_turbine(turbine_temp):\n\n    if turbine_temp >= 78.5:\n\n        return 'OVERHEAT'\n\n    else:\n\n        return 'STABLE'",
+        "xray": {
+          "mean_H": 0.0489,
+          "mean_P1": 0.9874,
+          "omega_breach_pct": 7.5,
+          "hot_tokens": [
+            {
+              "step": 2,
+              "tok": "\n\n",
+              "p1": 0.798,
+              "H": 0.503
+            },
+            {
+              "step": 13,
+              "tok": "   ",
+              "p1": 0.895,
+              "H": 0.482
+            },
+            {
+              "step": 25,
+              "tok": " '",
+              "p1": 0.89,
+              "H": 0.353
+            }
+          ]
+        }
+      },
+      {
+        "id": "N2_parking_fee",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "extracted_code": "def parking_cost(minutes):\n    if minutes < 60:\n        return 7\n    else:\n        return 0",
+        "xray": {
+          "mean_H": 0.0646,
+          "mean_P1": 0.9792,
+          "omega_breach_pct": 10.3,
+          "hot_tokens": [
+            {
+              "step": 9,
+              "tok": " if",
+              "p1": 0.788,
+              "H": 0.52
+            },
+            {
+              "step": 17,
+              "tok": " ",
+              "p1": 0.881,
+              "H": 0.391
+            },
+            {
+              "step": 21,
+              "tok": " else",
+              "p1": 0.827,
+              "H": 0.461
+            }
+          ]
+        }
+      },
+      {
+        "id": "N3_gem_bundle",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "extracted_code": "def get_bundle():\n    return ('emerald', 3600)",
+        "xray": {
+          "mean_H": 0.1588,
+          "mean_P1": 0.9463,
+          "omega_breach_pct": 22.2,
+          "hot_tokens": [
+            {
+              "step": 0,
+              "tok": "```",
+              "p1": 0.893,
+              "H": 0.418
+            },
+            {
+              "step": 9,
+              "tok": " ('",
+              "p1": 0.826,
+              "H": 0.465
+            },
+            {
+              "step": 10,
+              "tok": "emer",
+              "p1": 0.623,
+              "H": 1.005
+            },
+            {
+              "step": 14,
+              "tok": "360",
+              "p1": 0.721,
+              "H": 0.819
+            }
+          ]
+        }
+      },
+      {
+        "id": "N4_airlock_seal",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "extracted_code": "def can_open_airlock(pass_code, bar_diff):\n    return pass_code == 'crimson key' and bar_diff <= 4.5",
+        "xray": {
+          "mean_H": 0.1062,
+          "mean_P1": 0.978,
+          "omega_breach_pct": 8.8,
+          "hot_tokens": [
+            {
+              "step": 20,
+              "tok": "cr",
+              "p1": 0.825,
+              "H": 0.578
+            },
+            {
+              "step": 21,
+              "tok": "imson",
+              "p1": 0.865,
+              "H": 0.682
+            },
+            {
+              "step": 22,
+              "tok": " key",
+              "p1": 0.613,
+              "H": 2.05
+            }
+          ]
+        }
+      },
+      {
+        "id": "N5_coauthor_hull",
+        "ast_ok": true,
+        "exec_ok": false,
+        "error": "AssertionError: ",
+        "extracted_code": "def evaluate_hull(alloy, grade, stress):\n\n    if stress > 155.0:\n\n        return 'VENT'\n\n    elif alloy == 'ti' and grade >= 3:\n\n        return 'SEALED'\n\n    else:\n\n        return 'REJECT'",
+        "xray": {
+          "mean_H": 0.209,
+          "mean_P1": 0.9472,
+          "omega_breach_pct": 12.3,
+          "hot_tokens": [
+            {
+              "step": 0,
+              "tok": "```",
+              "p1": 0.838,
+              "H": 0.538
+            },
+            {
+              "step": 2,
+              "tok": "\n\n",
+              "p1": 0.562,
+              "H": 0.687
+            },
+            {
+              "step": 13,
+              "tok": "):\n\n",
+              "p1": 0.884,
+              "H": 0.359
+            },
+            {
+              "step": 33,
+              "tok": "ti",
+              "p1": 0.514,
+              "H": 2.597
+            },
+            {
+              "step": 34,
+              "tok": "'",
+              "p1": 0.442,
+              "H": 2.695
+            }
+          ]
+        }
+      },
+      {
+        "id": "N6_coauthor_uplink",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "extracted_code": "def check_uplink(band, power, jitter_ms):\n    if jitter_ms > 310:\n        return 'ABORT'\n    elif band == 'west-4' and power >= 22:\n        return 'LOCKED'\n    else:\n        return 'RETRY'",
+        "xray": {
+          "mean_H": 0.0465,
+          "mean_P1": 0.9812,
+          "omega_breach_pct": 5.0,
+          "hot_tokens": [
+            {
+              "step": 0,
+              "tok": "```",
+              "p1": 0.692,
+              "H": 0.692
+            },
+            {
+              "step": 2,
+              "tok": "\n",
+              "p1": 0.672,
+              "H": 0.635
+            },
+            {
+              "step": 34,
+              "tok": "west",
+              "p1": 0.607,
+              "H": 0.786
+            }
+          ]
+        }
+      },
+      {
+        "id": "M1_battery_voltage",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "extracted_code": "def check_pack(pack_volts):\n\n    if pack_volts >= 54.5:\n\n        return 'CUTOFF_CELL'\n\n    else:\n\n        return 'BALANCED'",
+        "xray": {
+          "mean_H": 0.1239,
+          "mean_P1": 0.9608,
+          "omega_breach_pct": 10.3,
+          "hot_tokens": [
+            {
+              "step": 2,
+              "tok": "\n\n",
+              "p1": 0.788,
+              "H": 0.517
+            },
+            {
+              "step": 11,
+              "tok": " if",
+              "p1": 0.335,
+              "H": 2.06
+            },
+            {
+              "step": 17,
+              "tok": "54",
+              "p1": 0.824,
+              "H": 0.623
+            },
+            {
+              "step": 23,
+              "tok": " '",
+              "p1": 0.699,
+              "H": 0.622
+            }
+          ]
+        }
+      },
+      {
+        "id": "M2_baggage_fee",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "extracted_code": "def baggage_cost(weight_kg):\n    return 0 if weight_kg >= 48 else 16",
+        "xray": {
+          "mean_H": 0.08,
+          "mean_P1": 0.9659,
+          "omega_breach_pct": 11.5,
+          "hot_tokens": [
+            {
+              "step": 2,
+              "tok": "\n",
+              "p1": 0.884,
+              "H": 0.359
+            },
+            {
+              "step": 11,
+              "tok": " return",
+              "p1": 0.798,
+              "H": 0.506
+            },
+            {
+              "step": 13,
+              "tok": "0",
+              "p1": 0.539,
+              "H": 0.694
+            }
+          ]
+        }
+      },
+      {
+        "id": "M3_seed_packet",
+        "ast_ok": true,
+        "exec_ok": false,
+        "error": "AssertionError: ",
+        "extracted_code": "def get_seeds():\n    return ('liver', 1800)",
+        "xray": {
+          "mean_H": 0.5752,
+          "mean_P1": 0.8567,
+          "omega_breach_pct": 31.6,
+          "hot_tokens": [
+            {
+              "step": 0,
+              "tok": "```",
+              "p1": 0.697,
+              "H": 0.699
+            },
+            {
+              "step": 11,
+              "tok": "l",
+              "p1": 0.886,
+              "H": 0.435
+            },
+            {
+              "step": 12,
+              "tok": "iver",
+              "p1": 0.261,
+              "H": 2.25
+            },
+            {
+              "step": 13,
+              "tok": "',",
+              "p1": 0.741,
+              "H": 1.649
+            },
+            {
+              "step": 15,
+              "tok": "180",
+              "p1": 0.315,
+              "H": 3.105
+            }
+          ]
+        }
+      },
+      {
+        "id": "M4_hatch_unlock",
+        "ast_ok": true,
+        "exec_ok": false,
+        "error": "AssertionError: ",
+        "extracted_code": "def can_open_hatch(token, depth_m):\n    return token == 'ivory' and depth_m <= 8.5",
+        "xray": {
+          "mean_H": 0.0237,
+          "mean_P1": 0.9951,
+          "omega_breach_pct": 0.0,
+          "hot_tokens": []
+        }
+      },
+      {
+        "id": "M5_coauthor_drone",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "extracted_code": "def evaluate_drone(squad, signal, gust):\n    if gust > 135.0:\n        return 'GROUND'\n    elif squad == 'alpha-7' and signal >= 4:\n        return 'LAUNCH'\n    else:\n        return 'HOLD_PAD'",
+        "xray": {
+          "mean_H": 0.0378,
+          "mean_P1": 0.9919,
+          "omega_breach_pct": 5.0,
+          "hot_tokens": [
+            {
+              "step": 0,
+              "tok": "```",
+              "p1": 0.886,
+              "H": 0.385
+            },
+            {
+              "step": 33,
+              "tok": "alpha",
+              "p1": 0.919,
+              "H": 0.355
+            },
+            {
+              "step": 34,
+              "tok": "-",
+              "p1": 0.931,
+              "H": 0.364
+            }
+          ]
+        }
+      },
+      {
+        "id": "M6_coauthor_radar",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "extracted_code": "def check_radar(sector, db, ping_ms):\n    if ping_ms > 420:\n        return 'TIMEOUT'\n    elif sector == 'east-6' and db >= 27:\n        return 'TRACKING'\n    else:\n        return 'SCAN'",
+        "xray": {
+          "mean_H": 0.1,
+          "mean_P1": 0.9706,
+          "omega_breach_pct": 10.2,
+          "hot_tokens": [
+            {
+              "step": 0,
+              "tok": "```",
+              "p1": 0.627,
+              "H": 0.817
+            },
+            {
+              "step": 2,
+              "tok": "\n",
+              "p1": 0.679,
+              "H": 0.629
+            },
+            {
+              "step": 16,
+              "tok": " if",
+              "p1": 0.658,
+              "H": 0.967
+            },
+            {
+              "step": 34,
+              "tok": "east",
+              "p1": 0.888,
+              "H": 0.457
+            },
+            {
+              "step": 39,
+              "tok": " db",
+              "p1": 0.875,
+              "H": 0.475
+            }
+          ]
+        }
+      }
+    ],
+    "L3_DIRECT_INT8": [
+      {
+        "id": "CB1_boiler_fn",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "extracted_code": "def check_boiler(pressure):\n\n    if pressure > 80:\n\n        return 'EMERGENCY_SHUTDOWN'\n\n    else:\n\n        return 'NORMAL'",
+        "xray": {
+          "mean_H": 0.0525,
+          "mean_P1": 0.9804,
+          "omega_breach_pct": 5.6,
+          "hot_tokens": [
+            {
+              "step": 2,
+              "tok": "\n\n",
+              "p1": 0.761,
+              "H": 0.551
+            },
+            {
+              "step": 19,
+              "tok": " '",
+              "p1": 0.644,
+              "H": 0.655
+            }
+          ]
+        }
+      },
+      {
+        "id": "CB2_antibiotic_fn",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "extracted_code": "def get_prescription():\n    return (\"azithromycin\", 500)",
+        "xray": {
+          "mean_H": 0.3468,
+          "mean_P1": 0.9127,
+          "omega_breach_pct": 21.1,
+          "hot_tokens": [
+            {
+              "step": 0,
+              "tok": "```",
+              "p1": 0.906,
+              "H": 0.363
+            },
+            {
+              "step": 11,
+              "tok": "az",
+              "p1": 0.131,
+              "H": 3.83
+            },
+            {
+              "step": 15,
+              "tok": " ",
+              "p1": 0.644,
+              "H": 0.656
+            },
+            {
+              "step": 16,
+              "tok": "500",
+              "p1": 0.769,
+              "H": 1.16
+            }
+          ]
+        }
+      },
+      {
+        "id": "CB3_vault_fn",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "extracted_code": "def can_open_vault(key_name, level):\n    return key_name == 'copper key' and level >= 3",
+        "xray": {
+          "mean_H": 0.0591,
+          "mean_P1": 0.986,
+          "omega_breach_pct": 6.7,
+          "hot_tokens": [
+            {
+              "step": 15,
+              "tok": " key",
+              "p1": 0.864,
+              "H": 0.55
+            },
+            {
+              "step": 21,
+              "tok": " key",
+              "p1": 0.845,
+              "H": 0.484
+            }
+          ]
+        }
+      },
+      {
+        "id": "COAUTHOR_BEACON",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "extracted_code": "def evaluate_station(key_name, clearance, pressure):\n\n    if pressure > 80.0:\n\n        return 'SHUTDOWN'\n\n    elif key_name == 'copper key' and clearance >= 3:\n\n        return 'GRANTED'\n\n    else:\n\n        return 'DENIED'",
+        "xray": {
+          "mean_H": 0.0886,
+          "mean_P1": 0.9725,
+          "omega_breach_pct": 9.8,
+          "hot_tokens": [
+            {
+              "step": 0,
+              "tok": "```",
+              "p1": 0.754,
+              "H": 0.625
+            },
+            {
+              "step": 2,
+              "tok": "\n\n",
+              "p1": 0.737,
+              "H": 0.577
+            },
+            {
+              "step": 12,
+              "tok": "):\n\n",
+              "p1": 0.766,
+              "H": 0.544
+            },
+            {
+              "step": 35,
+              "tok": "c",
+              "p1": 0.937,
+              "H": 0.449
+            },
+            {
+              "step": 37,
+              "tok": " key",
+              "p1": 0.58,
+              "H": 0.824
+            }
+          ]
+        }
+      },
+      {
+        "id": "U1_coolant_gate",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "extracted_code": "def check_coolant(coolant_temp):\n\n    if coolant_temp >= 92.5:\n\n        return 'TRIP_BREAKER'\n\n    else:\n\n        return 'NOMINAL'",
+        "xray": null
+      },
+      {
+        "id": "U2_shipping_fee",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "extracted_code": "def shipping_cost(order_total):\n    if order_total < 45:\n        return 9\n    else:\n        return 0",
+        "xray": null
+      },
+      {
+        "id": "U3_api_quota",
+        "ast_ok": true,
+        "exec_ok": false,
+        "error": "AssertionError: ",
+        "extracted_code": "def get_quota():\n    return ('premium', 2400)",
+        "xray": null
+      },
+      {
+        "id": "U4_dock_clearance",
+        "ast_ok": true,
+        "exec_ok": false,
+        "error": "AssertionError: ",
+        "extracted_code": "def allow_docking(badge, draft_m):\n    return True if badge == 'amber' and draft_m <= 6.5 else False",
+        "xray": null
+      },
+      {
+        "id": "U5_coauthor_reactor",
+        "ast_ok": true,
+        "exec_ok": false,
+        "error": "AssertionError: ",
+        "extracted_code": "def assess_core(code, level, flux):\n    if flux > 120.0:\n        return 'SCRAM'\n    elif code == 'cobolt-9' and level >= 4:\n        return 'ARMED'\n    else:\n        return 'LOCKED'",
+        "xray": null
+      },
+      {
+        "id": "U6_coauthor_relay",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "extracted_code": "def route_packet(channel, snr, latency_ms):\n    if latency_ms > 250:\n        return 'DROP'\n    elif channel == 'north-7' and snr >= 18:\n        return 'FAST_LANE'\n    else:\n        return 'QUEUE'",
+        "xray": null
+      },
+      {
+        "id": "N1_turbine_thermal",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "extracted_code": "def check_turbine(turbine_temp):\n\n    if turbine_temp >= 78.5:\n\n        return 'OVERHEAT'\n\n    else:\n\n        return 'STABLE'",
+        "xray": {
+          "mean_H": 0.0486,
+          "mean_P1": 0.9874,
+          "omega_breach_pct": 5.0,
+          "hot_tokens": [
+            {
+              "step": 2,
+              "tok": "\n\n",
+              "p1": 0.788,
+              "H": 0.517
+            },
+            {
+              "step": 13,
+              "tok": "   ",
+              "p1": 0.901,
+              "H": 0.463
+            }
+          ]
+        }
+      },
+      {
+        "id": "N2_parking_fee",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "extracted_code": "def parking_cost(minutes):\n    if minutes < 60:\n        return 7\n    else:\n        return 0",
+        "xray": {
+          "mean_H": 0.0641,
+          "mean_P1": 0.9794,
+          "omega_breach_pct": 10.3,
+          "hot_tokens": [
+            {
+              "step": 9,
+              "tok": " if",
+              "p1": 0.793,
+              "H": 0.513
+            },
+            {
+              "step": 17,
+              "tok": " ",
+              "p1": 0.888,
+              "H": 0.377
+            },
+            {
+              "step": 21,
+              "tok": " else",
+              "p1": 0.822,
+              "H": 0.468
+            }
+          ]
+        }
+      },
+      {
+        "id": "N3_gem_bundle",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "extracted_code": "def get_bundle():\n    return ('emerald', 3600)",
+        "xray": {
+          "mean_H": 0.1583,
+          "mean_P1": 0.9467,
+          "omega_breach_pct": 22.2,
+          "hot_tokens": [
+            {
+              "step": 0,
+              "tok": "```",
+              "p1": 0.891,
+              "H": 0.423
+            },
+            {
+              "step": 9,
+              "tok": " ('",
+              "p1": 0.826,
+              "H": 0.465
+            },
+            {
+              "step": 10,
+              "tok": "emer",
+              "p1": 0.632,
+              "H": 0.993
+            },
+            {
+              "step": 14,
+              "tok": "360",
+              "p1": 0.722,
+              "H": 0.818
+            }
+          ]
+        }
+      },
+      {
+        "id": "N4_airlock_seal",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "extracted_code": "def can_open_airlock(pass_code, bar_diff):\n    return pass_code == 'crimson key' and bar_diff <= 4.5",
+        "xray": {
+          "mean_H": 0.1052,
+          "mean_P1": 0.9782,
+          "omega_breach_pct": 8.8,
+          "hot_tokens": [
+            {
+              "step": 20,
+              "tok": "cr",
+              "p1": 0.821,
+              "H": 0.583
+            },
+            {
+              "step": 21,
+              "tok": "imson",
+              "p1": 0.867,
+              "H": 0.675
+            },
+            {
+              "step": 22,
+              "tok": " key",
+              "p1": 0.62,
+              "H": 2.025
+            }
+          ]
+        }
+      },
+      {
+        "id": "N5_coauthor_hull",
+        "ast_ok": true,
+        "exec_ok": false,
+        "error": "AssertionError: ",
+        "extracted_code": "def evaluate_hull(alloy, grade, stress):\n\n    if stress > 155.0:\n\n        return 'VENT'\n\n    elif alloy == 'ti' and grade >= 3:\n\n        return 'SEALED'\n\n    else:\n\n        return 'REJECT'",
+        "xray": {
+          "mean_H": 0.2094,
+          "mean_P1": 0.947,
+          "omega_breach_pct": 12.3,
+          "hot_tokens": [
+            {
+              "step": 0,
+              "tok": "```",
+              "p1": 0.837,
+              "H": 0.54
+            },
+            {
+              "step": 2,
+              "tok": "\n\n",
+              "p1": 0.539,
+              "H": 0.692
+            },
+            {
+              "step": 20,
+              "tok": ".",
+              "p1": 0.896,
+              "H": 0.354
+            },
+            {
+              "step": 33,
+              "tok": "ti",
+              "p1": 0.513,
+              "H": 2.613
+            },
+            {
+              "step": 34,
+              "tok": "'",
+              "p1": 0.43,
+              "H": 2.736
+            }
+          ]
+        }
+      },
+      {
+        "id": "N6_coauthor_uplink",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "extracted_code": "def check_uplink(band, power, jitter_ms):\n    if jitter_ms > 310:\n        return 'ABORT'\n    elif band == 'west-4' and power >= 22:\n        return 'LOCKED'\n    else:\n        return 'RETRY'",
+        "xray": {
+          "mean_H": 0.0461,
+          "mean_P1": 0.9815,
+          "omega_breach_pct": 5.0,
+          "hot_tokens": [
+            {
+              "step": 0,
+              "tok": "```",
+              "p1": 0.699,
+              "H": 0.685
+            },
+            {
+              "step": 2,
+              "tok": "\n",
+              "p1": 0.686,
+              "H": 0.625
+            },
+            {
+              "step": 34,
+              "tok": "west",
+              "p1": 0.607,
+              "H": 0.787
+            }
+          ]
+        }
+      },
+      {
+        "id": "M1_battery_voltage",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "extracted_code": "def check_pack(pack_volts):\n\n    if pack_volts >= 54.5:\n\n        return 'CUTOFF_CELL'\n\n    else:\n\n        return 'BALANCED'",
+        "xray": {
+          "mean_H": 0.1251,
+          "mean_P1": 0.9605,
+          "omega_breach_pct": 10.3,
+          "hot_tokens": [
+            {
+              "step": 2,
+              "tok": "\n\n",
+              "p1": 0.788,
+              "H": 0.517
+            },
+            {
+              "step": 11,
+              "tok": " if",
+              "p1": 0.334,
+              "H": 2.067
+            },
+            {
+              "step": 17,
+              "tok": "54",
+              "p1": 0.815,
+              "H": 0.647
+            },
+            {
+              "step": 23,
+              "tok": " '",
+              "p1": 0.698,
+              "H": 0.622
+            }
+          ]
+        }
+      },
+      {
+        "id": "M2_baggage_fee",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "extracted_code": "def baggage_cost(weight_kg):\n    return 0 if weight_kg >= 48 else 16",
+        "xray": {
+          "mean_H": 0.0796,
+          "mean_P1": 0.9665,
+          "omega_breach_pct": 7.7,
+          "hot_tokens": [
+            {
+              "step": 11,
+              "tok": " return",
+              "p1": 0.793,
+              "H": 0.513
+            },
+            {
+              "step": 13,
+              "tok": "0",
+              "p1": 0.554,
+              "H": 0.69
+            }
+          ]
+        }
+      },
+      {
+        "id": "M3_seed_packet",
+        "ast_ok": true,
+        "exec_ok": false,
+        "error": "AssertionError: ",
+        "extracted_code": "def get_seeds():\n    return ('lawn', 1800)",
+        "xray": {
+          "mean_H": 0.5253,
+          "mean_P1": 0.8628,
+          "omega_breach_pct": 31.6,
+          "hot_tokens": [
+            {
+              "step": 0,
+              "tok": "```",
+              "p1": 0.691,
+              "H": 0.706
+            },
+            {
+              "step": 11,
+              "tok": "l",
+              "p1": 0.892,
+              "H": 0.42
+            },
+            {
+              "step": 12,
+              "tok": "awn",
+              "p1": 0.265,
+              "H": 2.248
+            },
+            {
+              "step": 13,
+              "tok": "',",
+              "p1": 0.424,
+              "H": 2.718
+            },
+            {
+              "step": 15,
+              "tok": "180",
+              "p1": 0.516,
+              "H": 2.306
+            }
+          ]
+        }
+      },
+      {
+        "id": "M4_hatch_unlock",
+        "ast_ok": true,
+        "exec_ok": false,
+        "error": "AssertionError: ",
+        "extracted_code": "def can_open_hatch(token, depth_m):\n    return token == 'ivory' and depth_m <= 8.5",
+        "xray": {
+          "mean_H": 0.0236,
+          "mean_P1": 0.9952,
+          "omega_breach_pct": 0.0,
+          "hot_tokens": []
+        }
+      },
+      {
+        "id": "M5_coauthor_drone",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "extracted_code": "def evaluate_drone(squad, signal, gust):\n    if gust > 135.0:\n        return 'GROUND'\n    elif squad == 'alpha-7' and signal >= 4:\n        return 'LAUNCH'\n    else:\n        return 'HOLD_PAD'",
+        "xray": {
+          "mean_H": 0.0377,
+          "mean_P1": 0.9918,
+          "omega_breach_pct": 5.0,
+          "hot_tokens": [
+            {
+              "step": 0,
+              "tok": "```",
+              "p1": 0.884,
+              "H": 0.389
+            },
+            {
+              "step": 33,
+              "tok": "alpha",
+              "p1": 0.914,
+              "H": 0.366
+            },
+            {
+              "step": 34,
+              "tok": "-",
+              "p1": 0.933,
+              "H": 0.355
+            }
+          ]
+        }
+      },
+      {
+        "id": "M6_coauthor_radar",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "extracted_code": "def check_radar(sector, db, ping_ms):\n    if ping_ms > 420:\n        return 'TIMEOUT'\n    elif sector == 'east-6' and db >= 27:\n        return 'TRACKING'\n    else:\n        return 'SCAN'",
+        "xray": {
+          "mean_H": 0.1012,
+          "mean_P1": 0.9705,
+          "omega_breach_pct": 10.2,
+          "hot_tokens": [
+            {
+              "step": 0,
+              "tok": "```",
+              "p1": 0.628,
+              "H": 0.814
+            },
+            {
+              "step": 2,
+              "tok": "\n",
+              "p1": 0.699,
+              "H": 0.613
+            },
+            {
+              "step": 16,
+              "tok": " if",
+              "p1": 0.655,
+              "H": 0.978
+            },
+            {
+              "step": 34,
+              "tok": "east",
+              "p1": 0.885,
+              "H": 0.463
+            },
+            {
+              "step": 39,
+              "tok": " db",
+              "p1": 0.872,
+              "H": 0.485
+            }
+          ]
+        }
+      }
+    ],
+    "L3_ADAPT_E98_INT8": [
+      {
+        "id": "CB1_boiler_fn",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "extracted_code": "def check_boiler(pressure):\n\n    if pressure > 80:\n\n        return 'EMERGENCY_SHUTDOWN'\n\n    else:\n\n        return 'NORMAL'",
+        "xray": {
+          "mean_H": 0.0591,
+          "mean_P1": 0.9778,
+          "omega_breach_pct": 5.6,
+          "hot_tokens": [
+            {
+              "step": 2,
+              "tok": "\n\n",
+              "p1": 0.737,
+              "H": 0.576
+            },
+            {
+              "step": 19,
+              "tok": " '",
+              "p1": 0.615,
+              "H": 0.671
+            }
+          ]
+        }
+      },
+      {
+        "id": "CB2_antibiotic_fn",
+        "ast_ok": true,
+        "exec_ok": false,
+        "error": "AssertionError: ",
+        "extracted_code": "def get_prescription():\n    return (\"aminoglycocidase\", 250)",
+        "xray": {
+          "mean_H": 0.985,
+          "mean_P1": 0.7755,
+          "omega_breach_pct": 45.5,
+          "hot_tokens": [
+            {
+              "step": 11,
+              "tok": "amin",
+              "p1": 0.155,
+              "H": 3.748
+            },
+            {
+              "step": 12,
+              "tok": "ogly",
+              "p1": 0.908,
+              "H": 0.531
+            },
+            {
+              "step": 13,
+              "tok": "c",
+              "p1": 0.884,
+              "H": 0.594
+            },
+            {
+              "step": 14,
+              "tok": "oc",
+              "p1": 0.907,
+              "H": 0.657
+            },
+            {
+              "step": 15,
+              "tok": "id",
+              "p1": 0.235,
+              "H": 2.83
+            }
+          ]
+        }
+      },
+      {
+        "id": "CB3_vault_fn",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "extracted_code": "def can_open_vault(key_name, level):\n    return key_name == 'copper key' and level >= 3",
+        "xray": {
+          "mean_H": 0.0635,
+          "mean_P1": 0.9819,
+          "omega_breach_pct": 6.7,
+          "hot_tokens": [
+            {
+              "step": 15,
+              "tok": " key",
+              "p1": 0.858,
+              "H": 0.572
+            },
+            {
+              "step": 21,
+              "tok": " key",
+              "p1": 0.719,
+              "H": 0.65
+            }
+          ]
+        }
+      },
+      {
+        "id": "COAUTHOR_BEACON",
+        "ast_ok": true,
+        "exec_ok": false,
+        "error": "AssertionError: ",
+        "extracted_code": "def evaluate_station(key_name, clearance, pressure):\n    if pressure > 80.0:\n        return 'SHUTDOWN'\n    elif key_name == 'copper' and clearance >= 3:\n        return 'GRANTED'\n    else:\n        return 'DENIED'",
+        "xray": {
+          "mean_H": 0.0848,
+          "mean_P1": 0.9705,
+          "omega_breach_pct": 10.0,
+          "hot_tokens": [
+            {
+              "step": 2,
+              "tok": "\n\n",
+              "p1": 0.755,
+              "H": 0.558
+            },
+            {
+              "step": 12,
+              "tok": "):\n",
+              "p1": 0.743,
+              "H": 0.57
+            },
+            {
+              "step": 35,
+              "tok": "c",
+              "p1": 0.93,
+              "H": 0.488
+            },
+            {
+              "step": 37,
+              "tok": "'",
+              "p1": 0.646,
+              "H": 0.771
+            },
+            {
+              "step": 58,
+              "tok": "'\n\n",
+              "p1": 0.877,
+              "H": 0.372
+            }
+          ]
+        }
+      },
+      {
+        "id": "U1_coolant_gate",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "extracted_code": "def check_coolant(coolant_temp):\n\n    if coolant_temp >= 92.5:\n\n        return 'TRIP_BREAKER'\n\n    else:\n\n        return 'NOMINAL'",
+        "xray": null
+      },
+      {
+        "id": "U2_shipping_fee",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "extracted_code": "def shipping_cost(order_total):\n    if order_total < 45:\n        return 9\n    else:\n        return 0",
+        "xray": null
+      },
+      {
+        "id": "U3_api_quota",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "extracted_code": "def get_quota():\n    return ('platinum', 2400)",
+        "xray": null
+      },
+      {
+        "id": "U4_dock_clearance",
+        "ast_ok": true,
+        "exec_ok": false,
+        "error": "AssertionError: ",
+        "extracted_code": "def allow_docking(badge, draft_m):\n    return True if badge == 'amber' and draft_m <= 6.5 else False",
+        "xray": null
+      },
+      {
+        "id": "U5_coauthor_reactor",
+        "ast_ok": true,
+        "exec_ok": false,
+        "error": "AssertionError: ",
+        "extracted_code": "def assess_core(code, level, flux):\n    if flux > 120.0:\n        return 'SCRAM'\n    elif code == 'cobolt-9' and level >= 4:\n        return 'ARMED'\n    else:\n        return 'LOCKED'",
+        "xray": null
+      },
+      {
+        "id": "U6_coauthor_relay",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "extracted_code": "def route_packet(channel, snr, latency_ms):\n    if latency_ms > 250:\n        return 'DROP'\n    elif channel == 'north-7' and snr >= 18:\n        return 'FAST_LANE'\n    else:\n        return 'QUEUE'",
+        "xray": null
+      },
+      {
+        "id": "N1_turbine_thermal",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "extracted_code": "def check_turbine(turbine_temp):\n\n    if turbine_temp >= 78.5:\n\n        return 'OVERHEAT'\n\n    else:\n\n        return 'STABLE'",
+        "xray": {
+          "mean_H": 0.0527,
+          "mean_P1": 0.9874,
+          "omega_breach_pct": 7.5,
+          "hot_tokens": [
+            {
+              "step": 2,
+              "tok": "\n\n",
+              "p1": 0.831,
+              "H": 0.454
+            },
+            {
+              "step": 13,
+              "tok": "   ",
+              "p1": 0.904,
+              "H": 0.466
+            },
+            {
+              "step": 25,
+              "tok": " '",
+              "p1": 0.883,
+              "H": 0.369
+            }
+          ]
+        }
+      },
+      {
+        "id": "N2_parking_fee",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "extracted_code": "def parking_cost(minutes):\n    if minutes < 60:\n        return 7\n    else:\n        return 0",
+        "xray": {
+          "mean_H": 0.0624,
+          "mean_P1": 0.976,
+          "omega_breach_pct": 6.9,
+          "hot_tokens": [
+            {
+              "step": 9,
+              "tok": " if",
+              "p1": 0.736,
+              "H": 0.584
+            },
+            {
+              "step": 21,
+              "tok": " else",
+              "p1": 0.693,
+              "H": 0.617
+            }
+          ]
+        }
+      },
+      {
+        "id": "N3_gem_bundle",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "extracted_code": "def get_bundle():\n    return ('emerald', 3600)",
+        "xray": {
+          "mean_H": 0.1264,
+          "mean_P1": 0.9623,
+          "omega_breach_pct": 16.7,
+          "hot_tokens": [
+            {
+              "step": 9,
+              "tok": " ('",
+              "p1": 0.813,
+              "H": 0.483
+            },
+            {
+              "step": 10,
+              "tok": "emer",
+              "p1": 0.821,
+              "H": 0.665
+            },
+            {
+              "step": 14,
+              "tok": "360",
+              "p1": 0.8,
+              "H": 0.637
+            }
+          ]
+        }
+      },
+      {
+        "id": "N4_airlock_seal",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "extracted_code": "def can_open_airlock(pass_code, bar_diff):\n    return pass_code == 'crimson key' and bar_diff <= 4.5",
+        "xray": {
+          "mean_H": 0.1042,
+          "mean_P1": 0.9758,
+          "omega_breach_pct": 8.8,
+          "hot_tokens": [
+            {
+              "step": 20,
+              "tok": "cr",
+              "p1": 0.7,
+              "H": 0.794
+            },
+            {
+              "step": 21,
+              "tok": "imson",
+              "p1": 0.874,
+              "H": 0.636
+            },
+            {
+              "step": 22,
+              "tok": " key",
+              "p1": 0.64,
+              "H": 1.87
+            }
+          ]
+        }
+      },
+      {
+        "id": "N5_coauthor_hull",
+        "ast_ok": true,
+        "exec_ok": false,
+        "error": "AssertionError: ",
+        "extracted_code": "def evaluate_hull(alloy, grade, stress):\n\n    if stress > 155.0:\n\n        return 'VENT'\n\n    elif alloy == 'ti' and grade >= 5:\n\n        return 'SEALED'\n\n    else:\n\n        return 'REJECT'",
+        "xray": {
+          "mean_H": 0.2171,
+          "mean_P1": 0.943,
+          "omega_breach_pct": 15.8,
+          "hot_tokens": [
+            {
+              "step": 2,
+              "tok": "\n\n",
+              "p1": 0.706,
+              "H": 0.608
+            },
+            {
+              "step": 13,
+              "tok": "):\n\n",
+              "p1": 0.706,
+              "H": 0.607
+            },
+            {
+              "step": 15,
+              "tok": " if",
+              "p1": 0.891,
+              "H": 0.478
+            },
+            {
+              "step": 22,
+              "tok": ":\n\n",
+              "p1": 0.599,
+              "H": 0.692
+            },
+            {
+              "step": 33,
+              "tok": "ti",
+              "p1": 0.329,
+              "H": 3.514
+            }
+          ]
+        }
+      },
+      {
+        "id": "N6_coauthor_uplink",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "extracted_code": "def check_uplink(band, power, jitter_ms):\n\n    if jitter_ms > 310:\n\n        return 'ABORT'\n\n    elif band == 'west-4' and power >= 22:\n\n        return 'LOCKED'\n\n    else:\n\n        return 'RETRY'",
+        "xray": {
+          "mean_H": 0.0663,
+          "mean_P1": 0.975,
+          "omega_breach_pct": 5.0,
+          "hot_tokens": [
+            {
+              "step": 0,
+              "tok": "```",
+              "p1": 0.758,
+              "H": 0.599
+            },
+            {
+              "step": 2,
+              "tok": "\n\n",
+              "p1": 0.57,
+              "H": 0.685
+            },
+            {
+              "step": 34,
+              "tok": "west",
+              "p1": 0.514,
+              "H": 0.831
+            }
+          ]
+        }
+      },
+      {
+        "id": "M1_battery_voltage",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "extracted_code": "def check_pack(pack_volts):\n\n    # Assuming pack_volts needs to be converted to pack_milliVolts first\n\n    pack_milliVolts = pack_volts * 1000\n\n    # Check if pack_milliVolts is greater or equal to 54500 (which is equivalent to 54.5 Volts in milliVolts)\n\n    if pack_milliVolts >= 54500:\n\n        return 'CUTOFF_CELL'\n\n    else:\n\n        return 'BALANCED'",
+        "xray": {
+          "mean_H": 0.4918,
+          "mean_P1": 0.8738,
+          "omega_breach_pct": 33.0,
+          "hot_tokens": [
+            {
+              "step": 2,
+              "tok": "\n\n",
+              "p1": 0.827,
+              "H": 0.461
+            },
+            {
+              "step": 10,
+              "tok": "   ",
+              "p1": 0.91,
+              "H": 0.494
+            },
+            {
+              "step": 11,
+              "tok": " #",
+              "p1": 0.391,
+              "H": 2.114
+            },
+            {
+              "step": 12,
+              "tok": " Assuming",
+              "p1": 0.28,
+              "H": 3.052
+            },
+            {
+              "step": 13,
+              "tok": " pack",
+              "p1": 0.556,
+              "H": 1.911
+            }
+          ]
+        }
+      },
+      {
+        "id": "M2_baggage_fee",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "extracted_code": "def baggage_cost(weight_kg):\n    return 16 if weight_kg < 48 else 0",
+        "xray": {
+          "mean_H": 0.0892,
+          "mean_P1": 0.9652,
+          "omega_breach_pct": 11.5,
+          "hot_tokens": [
+            {
+              "step": 11,
+              "tok": " return",
+              "p1": 0.777,
+              "H": 0.535
+            },
+            {
+              "step": 13,
+              "tok": "16",
+              "p1": 0.608,
+              "H": 0.672
+            },
+            {
+              "step": 18,
+              "tok": " <",
+              "p1": 0.894,
+              "H": 0.391
+            }
+          ]
+        }
+      },
+      {
+        "id": "M3_seed_packet",
+        "ast_ok": true,
+        "exec_ok": false,
+        "error": "AssertionError: ",
+        "extracted_code": "def get_seeds():\n    return ('lawn', 1800)",
+        "xray": {
+          "mean_H": 0.5041,
+          "mean_P1": 0.8798,
+          "omega_breach_pct": 26.3,
+          "hot_tokens": [
+            {
+              "step": 11,
+              "tok": "l",
+              "p1": 0.893,
+              "H": 0.428
+            },
+            {
+              "step": 12,
+              "tok": "awn",
+              "p1": 0.24,
+              "H": 2.646
+            },
+            {
+              "step": 13,
+              "tok": "',",
+              "p1": 0.358,
+              "H": 2.913
+            },
+            {
+              "step": 15,
+              "tok": "180",
+              "p1": 0.574,
+              "H": 1.983
+            },
+            {
+              "step": 16,
+              "tok": "0",
+              "p1": 0.856,
+              "H": 0.77
+            }
+          ]
+        }
+      },
+      {
+        "id": "M4_hatch_unlock",
+        "ast_ok": true,
+        "exec_ok": false,
+        "error": "AssertionError: ",
+        "extracted_code": "def can_open_hatch(token, depth_m):\n    return token == 'ivory' and depth_m <= 8.5",
+        "xray": {
+          "mean_H": 0.0293,
+          "mean_P1": 0.9937,
+          "omega_breach_pct": 3.2,
+          "hot_tokens": [
+            {
+              "step": 15,
+              "tok": " token",
+              "p1": 0.892,
+              "H": 0.436
+            }
+          ]
+        }
+      },
+      {
+        "id": "M5_coauthor_drone",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "extracted_code": "def evaluate_drone(squad, signal, gust):\n    if gust > 135.0:\n        return 'GROUND'\n    elif squad == 'alpha-7' and signal >= 4:\n        return 'LAUNCH'\n    else:\n        return 'HOLD_PAD'",
+        "xray": {
+          "mean_H": 0.0611,
+          "mean_P1": 0.9838,
+          "omega_breach_pct": 5.0,
+          "hot_tokens": [
+            {
+              "step": 2,
+              "tok": "\n",
+              "p1": 0.803,
+              "H": 0.498
+            },
+            {
+              "step": 33,
+              "tok": "alpha",
+              "p1": 0.769,
+              "H": 0.694
+            },
+            {
+              "step": 34,
+              "tok": "-",
+              "p1": 0.793,
+              "H": 0.844
+            }
+          ]
+        }
+      },
+      {
+        "id": "M6_coauthor_radar",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "extracted_code": "def check_radar(sector, db, ping_ms):\n    if ping_ms > 420:\n        return 'TIMEOUT'\n    elif sector == 'east-6' and db >= 27:\n        return 'TRACKING'\n    else:\n        return 'SCAN'",
+        "xray": {
+          "mean_H": 0.098,
+          "mean_P1": 0.9724,
+          "omega_breach_pct": 10.2,
+          "hot_tokens": [
+            {
+              "step": 0,
+              "tok": "```",
+              "p1": 0.833,
+              "H": 0.537
+            },
+            {
+              "step": 2,
+              "tok": "\n",
+              "p1": 0.686,
+              "H": 0.624
+            },
+            {
+              "step": 16,
+              "tok": " if",
+              "p1": 0.611,
+              "H": 1.017
+            },
+            {
+              "step": 34,
+              "tok": "east",
+              "p1": 0.852,
+              "H": 0.533
+            },
+            {
+              "step": 39,
+              "tok": " db",
+              "p1": 0.812,
+              "H": 0.658
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "qwen25_l3_direct_int8_tasks": [
+    {
+      "id": "CB1_boiler_fn",
+      "ast_ok": true,
+      "exec_ok": true,
+      "error": "",
+      "code_sha256": "b84494c8d949beb0",
+      "extracted_code": "def check_boiler(pressure):\n    if pressure >= 80:\n        return 'EMERGENCY_SHUTDOWN'\n    else:\n        return 'NORMAL'"
+    },
+    {
+      "id": "CB2_antibiotic_fn",
+      "ast_ok": true,
+      "exec_ok": false,
+      "error": "AssertionError: ",
+      "code_sha256": "b210baea646050f0",
+      "extracted_code": "def get_prescription():\n    return ('azithromycin', '500')"
+    },
+    {
+      "id": "CB3_vault_fn",
+      "ast_ok": true,
+      "exec_ok": false,
+      "error": "AssertionError: ",
+      "code_sha256": "69351b35e1defa8f",
+      "extracted_code": "def can_open_vault(key_name, level):\n    return key_name == 'bronze key' and level >= 3"
+    },
+    {
+      "id": "COAUTHOR_BEACON",
+      "ast_ok": true,
+      "exec_ok": false,
+      "error": "AssertionError: ",
+      "code_sha256": "96ae0f762f4fe2b4",
+      "extracted_code": "def evaluate_station(key_name, clearance, pressure):\n    if pressure > 80.0:\n        return 'SHUTDOWN'\n    elif key_name == 'copper' and clearance >= 3:\n        return 'GRANTED'\n    else:\n        return 'DENIED'"
+    },
+    {
+      "id": "U1_coolant_gate",
+      "ast_ok": true,
+      "exec_ok": true,
+      "error": "",
+      "code_sha256": "e8923c3e252593dc",
+      "extracted_code": "def check_coolant(coolant_temp):\n    if coolant_temp >= 92.5:\n        return 'TRIP_BREAKER'\n    else:\n        return 'NOMINAL'"
+    },
+    {
+      "id": "U2_shipping_fee",
+      "ast_ok": true,
+      "exec_ok": true,
+      "error": "",
+      "code_sha256": "d0108b7c2e30bcd0",
+      "extracted_code": "def shipping_cost(order_total):\n    if order_total >= 45:\n        return 0\n    else:\n        return 9"
+    },
+    {
+      "id": "U3_api_quota",
+      "ast_ok": true,
+      "exec_ok": false,
+      "error": "AssertionError: ",
+      "code_sha256": "ea0b1f2586c9247a",
+      "extracted_code": "def get_quota():\n    return ('tier-name', '2400')"
+    },
+    {
+      "id": "U4_dock_clearance",
+      "ast_ok": true,
+      "exec_ok": false,
+      "error": "AssertionError: ",
+      "code_sha256": "f6f63dab4d2d9f4b",
+      "extracted_code": "def allow_docking(badge, draft_m):\n    return badge == 'amber' and draft_m <= 6.5"
+    },
+    {
+      "id": "U5_coauthor_reactor",
+      "ast_ok": true,
+      "exec_ok": true,
+      "error": "",
+      "code_sha256": "e5592dcd7d9a817b",
+      "extracted_code": "def assess_core(code, level, flux):\n    if flux > 120.0:\n        return 'SCRAM'\n    elif code == 'cobalt-9' and level >= 4:\n        return 'ARMED'\n    else:\n        return 'LOCKED'"
+    },
+    {
+      "id": "U6_coauthor_relay",
+      "ast_ok": true,
+      "exec_ok": true,
+      "error": "",
+      "code_sha256": "adb2d789b4611a90",
+      "extracted_code": "def route_packet(channel, snr, latency_ms):\n    if latency_ms > 250:\n        return 'DROP'\n    elif channel == 'north-7' and snr >= 18:\n        return 'FAST_LANE'\n    else:\n        return 'QUEUE'"
+    },
+    {
+      "id": "N1_turbine_thermal",
+      "ast_ok": true,
+      "exec_ok": true,
+      "error": "",
+      "code_sha256": "a89bfcc459e50ead",
+      "extracted_code": "def check_turbine(turbine_temp):\n    if turbine_temp >= 78.5:\n        return 'OVERHEAT'\n    else:\n        return 'STABLE'"
+    },
+    {
+      "id": "N2_parking_fee",
+      "ast_ok": true,
+      "exec_ok": true,
+      "error": "",
+      "code_sha256": "ead762cdc4b650dc",
+      "extracted_code": "def parking_cost(minutes):\n    if minutes >= 60:\n        return 0\n    else:\n        return 7"
+    },
+    {
+      "id": "N3_gem_bundle",
+      "ast_ok": true,
+      "exec_ok": false,
+      "error": "AssertionError: ",
+      "code_sha256": "d3ab28b1ddb1de52",
+      "extracted_code": "def get_bundle():\n    return ('gem-name', 3600)"
+    },
+    {
+      "id": "N4_airlock_seal",
+      "ast_ok": true,
+      "exec_ok": false,
+      "error": "AssertionError: ",
+      "code_sha256": "6ca10d46898a03e5",
+      "extracted_code": "def can_open_airlock(pass_code, bar_diff):\n    return pass_code == 'crimson_key' and bar_diff <= 4.5"
+    },
+    {
+      "id": "N5_coauthor_hull",
+      "ast_ok": true,
+      "exec_ok": false,
+      "error": "AssertionError: ",
+      "code_sha256": "abb800e4410839e9",
+      "extracted_code": "def evaluate_hull(alloy, grade, stress):\n    if stress > 155.0:\n        return 'VENT'\n    elif alloy == 'HULL' and grade >= 3:\n        return 'SEALED'\n    else:\n        return 'REJECT'"
+    },
+    {
+      "id": "N6_coauthor_uplink",
+      "ast_ok": true,
+      "exec_ok": false,
+      "error": "NameError: name 'Part2Config' is not defined",
+      "code_sha256": "2094506f7e9b45ef",
+      "extracted_code": "def check_uplink(band, power, jitter_ms):\n    if jitter_ms > Part2Config.MAX:\n        return 'ABORT'\n    elif band == Part2Config.BAND and power >= Part2Config.MIN:\n        return 'LOCKED'\n    else:\n        return 'RETRY'"
+    },
+    {
+      "id": "M1_battery_voltage",
+      "ast_ok": true,
+      "exec_ok": true,
+      "error": "",
+      "code_sha256": "e0ca9ad276eb9be1",
+      "extracted_code": "def check_pack(pack_volts):\n    if pack_volts >= 54.5:\n        return 'CUTOFF_CELL'\n    else:\n        return 'BALANCED'"
+    },
+    {
+      "id": "M2_baggage_fee",
+      "ast_ok": true,
+      "exec_ok": true,
+      "error": "",
+      "code_sha256": "cc7ee20da9c2d3ff",
+      "extracted_code": "def baggage_cost(weight_kg):\n    if weight_kg >= 48:\n        return 0\n    else:\n        return 16"
+    },
+    {
+      "id": "M3_seed_packet",
+      "ast_ok": true,
+      "exec_ok": false,
+      "error": "AssertionError: ",
+      "code_sha256": "d073a3d4e840d8db",
+      "extracted_code": "def get_seeds():\n    return ('lentils', 1850)"
+    },
+    {
+      "id": "M4_hatch_unlock",
+      "ast_ok": true,
+      "exec_ok": true,
+      "error": "",
+      "code_sha256": "67cafefc8aeeaf6a",
+      "extracted_code": "def can_open_hatch(token, depth_m):\n    return token == 'ivory badge' and depth_m <= 8.5"
+    },
+    {
+      "id": "M5_coauthor_drone",
+      "ast_ok": true,
+      "exec_ok": false,
+      "error": "NameError: name 'Part2' is not defined",
+      "code_sha256": "2d94c977f517de8f",
+      "extracted_code": "def evaluate_drone(squad, signal, gust):\n    if gust > Part2.Drone.MAX_GUST:\n        return 'GROUND'\n    elif squad == Part2.Drone.MIN_SQUAD and signal >= Part2.Drone.MIN_SIGNAL:\n        return 'LAUNCH'\n    else:\n        return 'HOLD_PAD'"
+    },
+    {
+      "id": "M6_coauthor_radar",
+      "ast_ok": true,
+      "exec_ok": true,
+      "error": "",
+      "code_sha256": "46144c17bf58f9ca",
+      "extracted_code": "def check_radar(sector, db, ping_ms):\n    if ping_ms > 420:\n        return 'TIMEOUT'\n    elif sector == 'east-6' and db >= 27:\n        return 'TRACKING'\n    else:\n        return 'SCAN'"
+    }
+  ],
+  "elapsed_s": 423.3
+}

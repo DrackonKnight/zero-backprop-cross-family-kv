@@ -1,0 +1,388 @@
+{
+  "date": "2026-12-31",
+  "experiment": "Exp H \u2014 Literal-Anchor Zero-SGD Calibration + Pre-Registered 6 Exp G Gate",
+  "donor": "mlx-community/gemma-4-e4b-it-4bit",
+  "recipient": "mlx-community/Phi-4-mini-instruct-4bit",
+  "sgd_steps": 0,
+  "part1_text_bytes_sent_to_phi4": 0,
+  "calibration": "300_prose + 300_literal_anchor_python (0 test keyword overlap)",
+  "total_cal_subwords": 31193,
+  "r2_curve": {
+    "L0": 0.909,
+    "L8": 0.889,
+    "L16": 0.875,
+    "L24": 0.863,
+    "L31": 0.879
+  },
+  "winner_schedule": "ANCHOR_ONLY",
+  "repeat_bit_identical": true,
+  "shuffled_control": {
+    "ast_passed": "6/6",
+    "exec_passed": "0/6",
+    "tasks": [
+      {
+        "id": "U1_coolant_gate",
+        "ast_ok": true,
+        "exec_ok": false,
+        "error": "AssertionError: ",
+        "code_sha256": "08426d9844023d65",
+        "extracted_code": "def check_coolant(coolant_temp):\n    if coolant_temp > 32:\n        return 'TRIP_BREAKER'\n    else:\n        return 'NOMINAL'"
+      },
+      {
+        "id": "U2_shipping_fee",
+        "ast_ok": true,
+        "exec_ok": false,
+        "error": "AssertionError: ",
+        "code_sha256": "4dc007212c3038ad",
+        "extracted_code": "def shipping_cost(order_total):\n    return (160, 160)"
+      },
+      {
+        "id": "U3_api_quota",
+        "ast_ok": true,
+        "exec_ok": false,
+        "error": "AssertionError: ",
+        "code_sha256": "f9a62ce12941eaf3",
+        "extracted_code": "def get_quota():\n    return (\"tier1\", 2500)"
+      },
+      {
+        "id": "U4_dock_clearance",
+        "ast_ok": true,
+        "exec_ok": false,
+        "error": "AssertionError: ",
+        "code_sha256": "56393e82208e2fab",
+        "extracted_code": "def allow_docking(badge, draft_m):\n    return False"
+      },
+      {
+        "id": "U5_coauthor_reactor",
+        "ast_ok": true,
+        "exec_ok": false,
+        "error": "AssertionError: ",
+        "code_sha256": "d2d2927e77d2d233",
+        "extracted_code": "def assess_core(code, level, flux):\n    if flux > 250:\n        return 'SCRAM'\n    elif code == 'relay' and level > 5:\n        return 'ARMED'\n    else:\n        return 'LOCKED'"
+      },
+      {
+        "id": "U6_coauthor_relay",
+        "ast_ok": true,
+        "exec_ok": false,
+        "error": "AssertionError: ",
+        "code_sha256": "e54424fc421760f0",
+        "extracted_code": "def route_packet(channel, snr, latency_ms):\n    if snr >= 20 and latency_ms < 50:\n        return 'FAST_LANE'\n    elif snr < 20:\n        return 'DROP'\n    else:\n        return 'QUEUE'"
+      }
+    ]
+  },
+  "winner_repeat_run2": {
+    "ast_passed": "6/6",
+    "exec_passed": "4/6",
+    "tasks": [
+      {
+        "id": "U1_coolant_gate",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "code_sha256": "05db3cebf90fafb4",
+        "extracted_code": "def check_coolant(coolant_temp):\n\n    if coolant_temp >= 92.5:\n\n        return 'TRIP_BREAKER'\n\n    else:\n\n        return 'NOMINAL'"
+      },
+      {
+        "id": "U2_shipping_fee",
+        "ast_ok": true,
+        "exec_ok": false,
+        "error": "AssertionError: ",
+        "code_sha256": "665dfb860f1d4cdb",
+        "extracted_code": "def shipping_cost(order_total):\n    if order_total < 45:\n        return 19\n    elif order_total == 45:\n        return 0"
+      },
+      {
+        "id": "U3_api_quota",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "code_sha256": "fc83cdce7c4a4920",
+        "extracted_code": "def get_quota():\n    return ('platinum', 2400)"
+      },
+      {
+        "id": "U4_dock_clearance",
+        "ast_ok": true,
+        "exec_ok": false,
+        "error": "AssertionError: ",
+        "code_sha256": "ba542819390169b8",
+        "extracted_code": "def allow_docking(badge, draft_m):\n    return badge == 'amber' and draft_m <= 6"
+      },
+      {
+        "id": "U5_coauthor_reactor",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "code_sha256": "e5592dcd7d9a817b",
+        "extracted_code": "def assess_core(code, level, flux):\n    if flux > 120.0:\n        return 'SCRAM'\n    elif code == 'cobalt-9' and level >= 4:\n        return 'ARMED'\n    else:\n        return 'LOCKED'"
+      },
+      {
+        "id": "U6_coauthor_relay",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "code_sha256": "adb2d789b4611a90",
+        "extracted_code": "def route_packet(channel, snr, latency_ms):\n    if latency_ms > 250:\n        return 'DROP'\n    elif channel == 'north-7' and snr >= 18:\n        return 'FAST_LANE'\n    else:\n        return 'QUEUE'"
+      }
+    ]
+  },
+  "exp_f_regression": {
+    "ast_passed": "4/4",
+    "exec_passed": "3/4",
+    "tasks": [
+      {
+        "id": "CB1_boiler_fn",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "code_sha256": "e2cff3fb1c785861",
+        "extracted_code": "def check_boiler(pressure):\n\n    if pressure > 80:\n\n        return \"EMERGENCY_SHUTDOWN\"\n\n    else:\n\n        return \"NORMAL\""
+      },
+      {
+        "id": "CB2_antibiotic_fn",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "code_sha256": "2cdbd1d51df9ad60",
+        "extracted_code": "def get_prescription():\n    return (\"azithromycin\", 500)"
+      },
+      {
+        "id": "CB3_vault_fn",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "code_sha256": "16d207fb31af77b4",
+        "extracted_code": "def can_open_vault(key_name, level):\n    return key_name == 'copper key' and level >= 3"
+      },
+      {
+        "id": "COAUTHOR_BEACON",
+        "ast_ok": true,
+        "exec_ok": false,
+        "error": "AssertionError: ",
+        "code_sha256": "0b0e7a224d0c5bb5",
+        "extracted_code": "def evaluate_station(key_name, clearance, pressure):\n\n    if pressure > 80.0:\n\n        return 'SHUTDOWN'\n\n    elif key_name == 'copper' and clearance >= 3:\n\n        return 'GRANTED'\n\n    else:\n\n        return 'DENIED'"
+      }
+    ]
+  },
+  "schedules": {
+    "ANCHOR_ONLY": {
+      "ast_passed": "6/6",
+      "exec_passed": "4/6",
+      "exec_n": 4,
+      "tasks": [
+        {
+          "id": "U1_coolant_gate",
+          "ast_ok": true,
+          "exec_ok": true,
+          "error": "",
+          "code_sha256": "05db3cebf90fafb4",
+          "extracted_code": "def check_coolant(coolant_temp):\n\n    if coolant_temp >= 92.5:\n\n        return 'TRIP_BREAKER'\n\n    else:\n\n        return 'NOMINAL'"
+        },
+        {
+          "id": "U2_shipping_fee",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: ",
+          "code_sha256": "665dfb860f1d4cdb",
+          "extracted_code": "def shipping_cost(order_total):\n    if order_total < 45:\n        return 19\n    elif order_total == 45:\n        return 0"
+        },
+        {
+          "id": "U3_api_quota",
+          "ast_ok": true,
+          "exec_ok": true,
+          "error": "",
+          "code_sha256": "fc83cdce7c4a4920",
+          "extracted_code": "def get_quota():\n    return ('platinum', 2400)"
+        },
+        {
+          "id": "U4_dock_clearance",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: ",
+          "code_sha256": "ba542819390169b8",
+          "extracted_code": "def allow_docking(badge, draft_m):\n    return badge == 'amber' and draft_m <= 6"
+        },
+        {
+          "id": "U5_coauthor_reactor",
+          "ast_ok": true,
+          "exec_ok": true,
+          "error": "",
+          "code_sha256": "e5592dcd7d9a817b",
+          "extracted_code": "def assess_core(code, level, flux):\n    if flux > 120.0:\n        return 'SCRAM'\n    elif code == 'cobalt-9' and level >= 4:\n        return 'ARMED'\n    else:\n        return 'LOCKED'"
+        },
+        {
+          "id": "U6_coauthor_relay",
+          "ast_ok": true,
+          "exec_ok": true,
+          "error": "",
+          "code_sha256": "adb2d789b4611a90",
+          "extracted_code": "def route_packet(channel, snr, latency_ms):\n    if latency_ms > 250:\n        return 'DROP'\n    elif channel == 'north-7' and snr >= 18:\n        return 'FAST_LANE'\n    else:\n        return 'QUEUE'"
+        }
+      ]
+    },
+    "RAMP_ANCHOR_TO_PROSE": {
+      "ast_passed": "6/6",
+      "exec_passed": "0/6",
+      "exec_n": 0,
+      "tasks": [
+        {
+          "id": "U1_coolant_gate",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: ",
+          "code_sha256": "9d41f5a6c07590cd",
+          "extracted_code": "def check_coolant(coolant_temp):\n\n    if coolant_temp >= 72:\n\n        return \"TRIP_BREAKER\"\n\n    else:\n\n        return \"NOMINAL\""
+        },
+        {
+          "id": "U2_shipping_fee",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: ",
+          "code_sha256": "40e1f359475efe3f",
+          "extracted_code": "def shipping_cost(order_total):\n    if order_total < 45:\n        return 0\n    elif order_total == 45:\n        return 5\n    else:\n        return 0"
+        },
+        {
+          "id": "U3_api_quota",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: ",
+          "code_sha256": "34aab3f8283c0b6a",
+          "extracted_code": "def get_quota():\n    return (\"platinum\", 3600)"
+        },
+        {
+          "id": "U4_dock_clearance",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: ",
+          "code_sha256": "890beac9133c0dac",
+          "extracted_code": "def allow_docking(badge, draft_m):\n    return badge == \"amber\" and draft_m <= 6"
+        },
+        {
+          "id": "U5_coauthor_reactor",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: ",
+          "code_sha256": "c40b4c2cdf73d54e",
+          "extracted_code": "def assess_core(code, level, flux):\n\n    if flux > 160:\n\n        return 'SCRAM'\n\n    elif code == 'cobalt-57' and level == 4:\n\n        return 'ARMED'\n\n    else:\n\n        return 'LOCKED'"
+        },
+        {
+          "id": "U6_coauthor_relay",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: ",
+          "code_sha256": "65ae800f038c8f68",
+          "extracted_code": "def route_packet(channel, snr, latency_ms):\n    if latency_ms > 150:\n        return 'DROP'\n    elif channel == 'north' and snr >= 18:\n        return 'FAST_LANE'\n    else:\n        return 'QUEUE'"
+        }
+      ]
+    },
+    "TRI_50A_25P_25C": {
+      "ast_passed": "6/6",
+      "exec_passed": "4/6",
+      "exec_n": 4,
+      "tasks": [
+        {
+          "id": "U1_coolant_gate",
+          "ast_ok": true,
+          "exec_ok": true,
+          "error": "",
+          "code_sha256": "b9bebaf606d0d54b",
+          "extracted_code": "def check_coolant(coolant_temp):\n\n    if coolant_temp >= 92.5:\n\n        return \"TRIP_BREAKER\"\n\n    else:\n\n        return \"NOMINAL\""
+        },
+        {
+          "id": "U2_shipping_fee",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: ",
+          "code_sha256": "63d3d511b13354fa",
+          "extracted_code": "def shipping_cost(order_total):\n    if order_total < 45:\n        return 0\n    elif order_total == 45:\n        return 9\n    else:\n        return 0"
+        },
+        {
+          "id": "U3_api_quota",
+          "ast_ok": true,
+          "exec_ok": true,
+          "error": "",
+          "code_sha256": "9582c7bce640be1c",
+          "extracted_code": "def get_quota():\n    return (\"platinum\", 2400)"
+        },
+        {
+          "id": "U4_dock_clearance",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: ",
+          "code_sha256": "ba542819390169b8",
+          "extracted_code": "def allow_docking(badge, draft_m):\n    return badge == 'amber' and draft_m <= 6"
+        },
+        {
+          "id": "U5_coauthor_reactor",
+          "ast_ok": true,
+          "exec_ok": true,
+          "error": "",
+          "code_sha256": "d77448e5eaf210bf",
+          "extracted_code": "def assess_core(code, level, flux):\n    if flux > 120:\n        return 'SCRAM'\n    elif code == 'cobalt-9' and level >= 4:\n        return 'ARMED'\n    else:\n        return 'LOCKED'"
+        },
+        {
+          "id": "U6_coauthor_relay",
+          "ast_ok": true,
+          "exec_ok": true,
+          "error": "",
+          "code_sha256": "adb2d789b4611a90",
+          "extracted_code": "def route_packet(channel, snr, latency_ms):\n    if latency_ms > 250:\n        return 'DROP'\n    elif channel == 'north-7' and snr >= 18:\n        return 'FAST_LANE'\n    else:\n        return 'QUEUE'"
+        }
+      ]
+    },
+    "RAMP_ANCHOR_CODE_TO_PROSE": {
+      "ast_passed": "6/6",
+      "exec_passed": "2/6",
+      "exec_n": 2,
+      "tasks": [
+        {
+          "id": "U1_coolant_gate",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: ",
+          "code_sha256": "9d41f5a6c07590cd",
+          "extracted_code": "def check_coolant(coolant_temp):\n\n    if coolant_temp >= 72:\n\n        return \"TRIP_BREAKER\"\n\n    else:\n\n        return \"NOMINAL\""
+        },
+        {
+          "id": "U2_shipping_fee",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: ",
+          "code_sha256": "40e1f359475efe3f",
+          "extracted_code": "def shipping_cost(order_total):\n    if order_total < 45:\n        return 0\n    elif order_total == 45:\n        return 5\n    else:\n        return 0"
+        },
+        {
+          "id": "U3_api_quota",
+          "ast_ok": true,
+          "exec_ok": true,
+          "error": "",
+          "code_sha256": "9582c7bce640be1c",
+          "extracted_code": "def get_quota():\n    return (\"platinum\", 2400)"
+        },
+        {
+          "id": "U4_dock_clearance",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: ",
+          "code_sha256": "890beac9133c0dac",
+          "extracted_code": "def allow_docking(badge, draft_m):\n    return badge == \"amber\" and draft_m <= 6"
+        },
+        {
+          "id": "U5_coauthor_reactor",
+          "ast_ok": true,
+          "exec_ok": true,
+          "error": "",
+          "code_sha256": "d77448e5eaf210bf",
+          "extracted_code": "def assess_core(code, level, flux):\n    if flux > 120:\n        return 'SCRAM'\n    elif code == 'cobalt-9' and level >= 4:\n        return 'ARMED'\n    else:\n        return 'LOCKED'"
+        },
+        {
+          "id": "U6_coauthor_relay",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: ",
+          "code_sha256": "35484b9e8f2a730d",
+          "extracted_code": "def route_packet(channel, snr, latency_ms):\n    if snr > 0 and latency_ms <= 150:\n        return 'DROP'\n    elif channel == 'north' and snr >= 18 and latency_ms <= 250:\n        return 'FAST_LANE'\n    else:\n        return 'QUEUE'"
+        }
+      ]
+    }
+  },
+  "elapsed_s": 1879.6
+}

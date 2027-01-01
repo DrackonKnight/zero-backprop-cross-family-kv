@@ -1,0 +1,259 @@
+{
+  "date": "2026-12-31",
+  "raw_dual_fp16_mib": 3022.5,
+  "pack_all_s": 9.2,
+  "winner": "adapt_e96_int8",
+  "best_cartridge": "<WORKSPACE>/wavelink_gemma4_to_phi4_adapt_e96_int8.npz",
+  "sweep": {
+    "adapt_e92_int4": {
+      "cartridge_path": "<WORKSPACE>/wavelink_gemma4_to_phi4_adapt_e92_int4.npz",
+      "energy_threshold": 0.92,
+      "max_rank": 320,
+      "bits": 4,
+      "avg_k_rank": 261.9,
+      "min_max_k_rank": [
+        16,
+        320
+      ],
+      "size_mib": 133.78,
+      "compression_vs_dual_fp16": 22.59,
+      "load_and_cross_10_tasks_ms": 693.7,
+      "per_task_ms": 69.4,
+      "exp_f_ast": "4/4",
+      "exp_f_exec": "0/4",
+      "exp_f_tasks": [
+        {
+          "id": "CB1_boiler_fn",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: "
+        },
+        {
+          "id": "CB2_antibiotic_fn",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: "
+        },
+        {
+          "id": "CB3_vault_fn",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: "
+        },
+        {
+          "id": "COAUTHOR_BEACON",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: "
+        }
+      ],
+      "exp_g_ast": "6/6",
+      "exp_g_exec": "0/6",
+      "exp_g_tasks": [
+        {
+          "id": "U1_coolant_gate",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: "
+        },
+        {
+          "id": "U2_shipping_fee",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: "
+        },
+        {
+          "id": "U3_api_quota",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: "
+        },
+        {
+          "id": "U4_dock_clearance",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: "
+        },
+        {
+          "id": "U5_coauthor_reactor",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: "
+        },
+        {
+          "id": "U6_coauthor_relay",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: "
+        }
+      ]
+    },
+    "adapt_e96_int4": {
+      "cartridge_path": "<WORKSPACE>/wavelink_gemma4_to_phi4_adapt_e96_int4.npz",
+      "energy_threshold": 0.96,
+      "max_rank": 384,
+      "bits": 4,
+      "avg_k_rank": 327.6,
+      "min_max_k_rank": [
+        16,
+        384
+      ],
+      "size_mib": 164.5,
+      "compression_vs_dual_fp16": 18.37,
+      "load_and_cross_10_tasks_ms": 843.5,
+      "per_task_ms": 84.3,
+      "exp_f_ast": "4/4",
+      "exp_f_exec": "0/4",
+      "exp_f_tasks": [
+        {
+          "id": "CB1_boiler_fn",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: "
+        },
+        {
+          "id": "CB2_antibiotic_fn",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: "
+        },
+        {
+          "id": "CB3_vault_fn",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: "
+        },
+        {
+          "id": "COAUTHOR_BEACON",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: "
+        }
+      ],
+      "exp_g_ast": "6/6",
+      "exp_g_exec": "0/6",
+      "exp_g_tasks": [
+        {
+          "id": "U1_coolant_gate",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: "
+        },
+        {
+          "id": "U2_shipping_fee",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: "
+        },
+        {
+          "id": "U3_api_quota",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: "
+        },
+        {
+          "id": "U4_dock_clearance",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: "
+        },
+        {
+          "id": "U5_coauthor_reactor",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: "
+        },
+        {
+          "id": "U6_coauthor_relay",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: "
+        }
+      ]
+    },
+    "adapt_e96_int8": {
+      "cartridge_path": "<WORKSPACE>/wavelink_gemma4_to_phi4_adapt_e96_int8.npz",
+      "energy_threshold": 0.96,
+      "max_rank": 384,
+      "bits": 8,
+      "avg_k_rank": 327.6,
+      "min_max_k_rank": [
+        16,
+        384
+      ],
+      "size_mib": 306.55,
+      "compression_vs_dual_fp16": 9.86,
+      "load_and_cross_10_tasks_ms": 763.2,
+      "per_task_ms": 76.3,
+      "exp_f_ast": "4/4",
+      "exp_f_exec": "1/4",
+      "exp_f_tasks": [
+        {
+          "id": "CB1_boiler_fn",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: "
+        },
+        {
+          "id": "CB2_antibiotic_fn",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: "
+        },
+        {
+          "id": "CB3_vault_fn",
+          "ast_ok": true,
+          "exec_ok": true,
+          "error": ""
+        },
+        {
+          "id": "COAUTHOR_BEACON",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: "
+        }
+      ],
+      "exp_g_ast": "6/6",
+      "exp_g_exec": "1/6",
+      "exp_g_tasks": [
+        {
+          "id": "U1_coolant_gate",
+          "ast_ok": true,
+          "exec_ok": true,
+          "error": ""
+        },
+        {
+          "id": "U2_shipping_fee",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: "
+        },
+        {
+          "id": "U3_api_quota",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: "
+        },
+        {
+          "id": "U4_dock_clearance",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: "
+        },
+        {
+          "id": "U5_coauthor_reactor",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "NameError: name 'assess_core' is not defined"
+        },
+        {
+          "id": "U6_coauthor_relay",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "NameError: name 'DROP' is not defined"
+        }
+      ]
+    }
+  },
+  "elapsed_s": 76.0
+}

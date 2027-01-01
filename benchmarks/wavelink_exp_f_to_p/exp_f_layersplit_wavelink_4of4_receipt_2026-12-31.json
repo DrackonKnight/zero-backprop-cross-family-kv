@@ -1,0 +1,179 @@
+{
+  "date": "2026-12-31",
+  "donor": "mlx-community/gemma-4-e4b-it-4bit",
+  "recipient": "mlx-community/Phi-4-mini-instruct-4bit",
+  "sgd_steps": 0,
+  "schedules": {
+    "SPLIT_EARLY8_PROSE": {
+      "ast_passed": "4/4",
+      "exec_passed": "3/4",
+      "tasks": [
+        {
+          "id": "CB1_boiler_fn",
+          "ast_ok": true,
+          "exec_ok": true,
+          "error": "",
+          "extracted_code": "def check_boiler(pressure):\n    if pressure > 80:\n        return 'EMERGENCY_SHUTDOWN'\n    else:\n        return 'NORMAL'"
+        },
+        {
+          "id": "CB2_antibiotic_fn",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: ",
+          "extracted_code": "def get_prescription():\n    return (\"azithromycin\", 250)"
+        },
+        {
+          "id": "CB3_vault_fn",
+          "ast_ok": true,
+          "exec_ok": true,
+          "error": "",
+          "extracted_code": "def can_open_vault(key_name, level):\n    return key_name == 'copper key' and level >= 3"
+        },
+        {
+          "id": "COAUTHOR_BEACON",
+          "ast_ok": true,
+          "exec_ok": true,
+          "error": "",
+          "extracted_code": "def evaluate_station(key_name, clearance, pressure):\n    if pressure > 80.0:\n        return 'SHUTDOWN'\n    elif key_name == 'copper key' and clearance >= 3:\n        return 'GRANTED'\n    else:\n        return 'DENIED'"
+        }
+      ]
+    },
+    "SPLIT_EARLY12_PROSE": {
+      "ast_passed": "4/4",
+      "exec_passed": "3/4",
+      "tasks": [
+        {
+          "id": "CB1_boiler_fn",
+          "ast_ok": true,
+          "exec_ok": true,
+          "error": "",
+          "extracted_code": "def check_boiler(pressure):\n    if pressure > 80:\n        return 'EMERGENCY_SHUTDOWN'\n    else:\n        return 'NORMAL'"
+        },
+        {
+          "id": "CB2_antibiotic_fn",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: ",
+          "extracted_code": "def get_prescription():\n    return (\"azithromycin\", 250)"
+        },
+        {
+          "id": "CB3_vault_fn",
+          "ast_ok": true,
+          "exec_ok": true,
+          "error": "",
+          "extracted_code": "def can_open_vault(key_name, level):\n    return key_name == 'copper key' and level >= 3"
+        },
+        {
+          "id": "COAUTHOR_BEACON",
+          "ast_ok": true,
+          "exec_ok": true,
+          "error": "",
+          "extracted_code": "def evaluate_station(key_name, clearance, pressure):\n    if pressure > 80.0:\n        return 'SHUTDOWN'\n    elif key_name == 'copper key' and clearance >= 3:\n        return 'GRANTED'\n    else:\n        return 'DENIED'"
+        }
+      ]
+    },
+    "SPLIT_EARLY16_PROSE": {
+      "ast_passed": "4/4",
+      "exec_passed": "3/4",
+      "tasks": [
+        {
+          "id": "CB1_boiler_fn",
+          "ast_ok": true,
+          "exec_ok": true,
+          "error": "",
+          "extracted_code": "def check_boiler(pressure):\n    if pressure > 80:\n        return 'EMERGENCY_SHUTDOWN'\n    else:\n        return 'NORMAL'"
+        },
+        {
+          "id": "CB2_antibiotic_fn",
+          "ast_ok": true,
+          "exec_ok": true,
+          "error": "",
+          "extracted_code": "def get_prescription():\n    return (\"azithromycin\", 500)"
+        },
+        {
+          "id": "CB3_vault_fn",
+          "ast_ok": true,
+          "exec_ok": true,
+          "error": "",
+          "extracted_code": "def can_open_vault(key_name, level):\n    return key_name == 'copper key' and level >= 3"
+        },
+        {
+          "id": "COAUTHOR_BEACON",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: ",
+          "extracted_code": "def evaluate_station(key_name, clearance, pressure):\n    if key_name == 'copper key' and clearance >= 3 and pressure > 80:\n        return 'GRANTED'\n    elif key_name == 'copper key' and (clearance < 3 or pressure <= 80):\n        return 'DENIED'\n    else:\n        return 'SHUTDOWN'"
+        }
+      ]
+    },
+    "RAMP_PROSE_TO_CODE": {
+      "ast_passed": "4/4",
+      "exec_passed": "3/4",
+      "tasks": [
+        {
+          "id": "CB1_boiler_fn",
+          "ast_ok": true,
+          "exec_ok": true,
+          "error": "",
+          "extracted_code": "def check_boiler(pressure):\n\n    if pressure > 80:\n\n        return 'EMERGENCY_SHUTDOWN'\n\n    else:\n\n        return 'NORMAL'"
+        },
+        {
+          "id": "CB2_antibiotic_fn",
+          "ast_ok": true,
+          "exec_ok": false,
+          "error": "AssertionError: ",
+          "extracted_code": "def get_prescription():\n    return (\"azithromycin\", 250)"
+        },
+        {
+          "id": "CB3_vault_fn",
+          "ast_ok": true,
+          "exec_ok": true,
+          "error": "",
+          "extracted_code": "def can_open_vault(key_name, level):\n    return key_name == 'copper key' and level >= 3"
+        },
+        {
+          "id": "COAUTHOR_BEACON",
+          "ast_ok": true,
+          "exec_ok": true,
+          "error": "",
+          "extracted_code": "def evaluate_station(key_name, clearance, pressure):\n    if pressure > 80:\n        return 'SHUTDOWN'\n    elif key_name == 'copper key' and clearance >= 3:\n        return 'GRANTED'\n    else:\n        return 'DENIED'"
+        }
+      ]
+    },
+    "RAMP_CODE_TO_PROSE": {
+      "ast_passed": "4/4",
+      "exec_passed": "4/4",
+      "tasks": [
+        {
+          "id": "CB1_boiler_fn",
+          "ast_ok": true,
+          "exec_ok": true,
+          "error": "",
+          "extracted_code": "def check_boiler(pressure):\n    if pressure > 80:\n        return 'EMERGENCY_SHUTDOWN'\n    else:\n        return 'NORMAL'"
+        },
+        {
+          "id": "CB2_antibiotic_fn",
+          "ast_ok": true,
+          "exec_ok": true,
+          "error": "",
+          "extracted_code": "def get_prescription():\n    return (\"azithromycin\", 500)"
+        },
+        {
+          "id": "CB3_vault_fn",
+          "ast_ok": true,
+          "exec_ok": true,
+          "error": "",
+          "extracted_code": "def can_open_vault(key_name, level):\n    return key_name == \"copper key\" and level >= 3"
+        },
+        {
+          "id": "COAUTHOR_BEACON",
+          "ast_ok": true,
+          "exec_ok": true,
+          "error": "",
+          "extracted_code": "def evaluate_station(key_name, clearance, pressure):\n    if pressure > 80.0:\n        return 'SHUTDOWN'\n    elif key_name == 'copper key' and clearance >= 3:\n        return 'GRANTED'\n    else:\n        return 'DENIED'"
+        }
+      ]
+    }
+  },
+  "elapsed_s": 573.6
+}

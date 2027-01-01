@@ -1,7 +1,8 @@
-# Zero-Backprop Cross-Family KV Cache Transfer
+# WaveLink — Zero-Backprop Cross-Brand KV Cache Transfer
 
-**Closed-form, zero-backpropagation KV cache and residual-stream state transfer across heterogeneous Transformer families (`Gemma-4-E4B` ↔ `Qwen2.5-3B` and `Gemma-4-E4B` MLX → `Qwen4-35B-A3B` `llama.cpp`) on consumer hardware.**
+**Closed-form, zero-backpropagation KV cache and residual-stream state transfer across completely different model brands, architectures, and tokenizers (`Google Gemma-4-E4B` → `Microsoft Phi-4-mini`, `Alibaba Qwen2.5-3B`, `Meta Llama-3.2-3B`, and `Qwen4-35B-A3B` `llama.cpp`) on consumer hardware.**
 
+- **Stage 3 WaveLink Executable Python Proof (`Exp F–P`, Jan 1, 2027):** [WAVELINK_REPORT.md](WAVELINK_REPORT.md) (`16/22 = 72.7%` of `22/22` Gemma donor ceiling on Phi-4 INT8, `12/22` FP16 / `11/22` INT8 on Qwen2.5-3B vs `0/22` bare & `0/6` shuffled; `16/16` verified in [STAGE3_MANIFEST.sha256](STAGE3_MANIFEST.sha256))
 - **Full Standalone Whitepaper:** [WHITEPAPER.md](WHITEPAPER.md)
 - **Companion C++17 Portable KV Continuity Library (4 GB VRAM):** [DrackonKnight/Omega-Continuity](https://github.com/DrackonKnight/Omega-Continuity)
 - **Companion LLM ECU & Dyno Showcase (4 GB Hybrid Quantization & Diagnostics):** [DrackonKnight/llm-ecu-dyno](https://github.com/DrackonKnight/llm-ecu-dyno)

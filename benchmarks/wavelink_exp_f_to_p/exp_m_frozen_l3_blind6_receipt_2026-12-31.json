@@ -1,0 +1,1058 @@
+{
+  "date": "2026-12-31",
+  "experiment": "Exp M \u2014 6 Brand-New Blind Unseen Tasks on Frozen Exp L3 Weights (0 Retraining)",
+  "donor": "mlx-community/gemma-4-e4b-it-4bit",
+  "recipient": "mlx-community/Phi-4-mini-instruct-4bit",
+  "frozen_weights_file": "arm2_phi4_triad_merge_f16.npz",
+  "sgd_steps": 0,
+  "retraining_steps": 0,
+  "part1_text_bytes_sent_to_phi4": 0,
+  "repeat_bit_identical": true,
+  "collisions": {
+    "M1_battery_voltage": {
+      "gemma_toks": 28,
+      "phi4_toks": 26,
+      "merged_collisions": [
+        {
+          "phi4_tok": "_vol",
+          "gemma_merged": [
+            [
+              "_",
+              0.25
+            ],
+            [
+              "vol",
+              0.75
+            ]
+          ]
+        },
+        {
+          "phi4_tok": "54",
+          "gemma_merged": [
+            [
+              "5",
+              0.5
+            ],
+            [
+              "4",
+              0.5
+            ]
+          ]
+        },
+        {
+          "phi4_tok": "UTO",
+          "gemma_merged": [
+            [
+              "CUT",
+              0.67
+            ],
+            [
+              "OFF",
+              0.33
+            ]
+          ]
+        },
+        {
+          "phi4_tok": "_CELL",
+          "gemma_merged": [
+            [
+              "_",
+              0.2
+            ],
+            [
+              "CELL",
+              0.8
+            ]
+          ]
+        }
+      ]
+    },
+    "M2_baggage_fee": {
+      "gemma_toks": 32,
+      "phi4_toks": 30,
+      "merged_collisions": [
+        {
+          "phi4_tok": "48",
+          "gemma_merged": [
+            [
+              "4",
+              0.5
+            ],
+            [
+              "8",
+              0.5
+            ]
+          ]
+        },
+        {
+          "phi4_tok": "16",
+          "gemma_merged": [
+            [
+              "1",
+              0.5
+            ],
+            [
+              "6",
+              0.5
+            ]
+          ]
+        },
+        {
+          "phi4_tok": "48",
+          "gemma_merged": [
+            [
+              "4",
+              0.5
+            ],
+            [
+              "8",
+              0.5
+            ]
+          ]
+        }
+      ]
+    },
+    "M3_seed_packet": {
+      "gemma_toks": 36,
+      "phi4_toks": 30,
+      "merged_collisions": [
+        {
+          "phi4_tok": "Nur",
+          "gemma_merged": [
+            [
+              "N",
+              0.33
+            ],
+            [
+              "ursery",
+              0.67
+            ]
+          ]
+        },
+        {
+          "phi4_tok": "_name",
+          "gemma_merged": [
+            [
+              "_",
+              0.2
+            ],
+            [
+              "name",
+              0.8
+            ]
+          ]
+        },
+        {
+          "phi4_tok": "_count",
+          "gemma_merged": [
+            [
+              "_",
+              0.17
+            ],
+            [
+              "count",
+              0.83
+            ]
+          ]
+        },
+        {
+          "phi4_tok": "_name",
+          "gemma_merged": [
+            [
+              "_",
+              0.2
+            ],
+            [
+              "name",
+              0.8
+            ]
+          ]
+        },
+        {
+          "phi4_tok": "_count",
+          "gemma_merged": [
+            [
+              "_",
+              0.17
+            ],
+            [
+              "count",
+              0.83
+            ]
+          ]
+        },
+        {
+          "phi4_tok": "185",
+          "gemma_merged": [
+            [
+              "1",
+              0.33
+            ],
+            [
+              "8",
+              0.33
+            ],
+            [
+              "5",
+              0.33
+            ]
+          ]
+        }
+      ]
+    },
+    "M4_hatch_unlock": {
+      "gemma_toks": 28,
+      "phi4_toks": 27,
+      "merged_collisions": [
+        {
+          "phi4_tok": "_m",
+          "gemma_merged": [
+            [
+              "_",
+              0.5
+            ],
+            [
+              "m",
+              0.5
+            ]
+          ]
+        }
+      ]
+    },
+    "M5_coauthor_drone": {
+      "gemma_toks": 111,
+      "phi4_toks": 100,
+      "merged_collisions": [
+        {
+          "phi4_tok": "):\n",
+          "gemma_merged": [
+            [
+              "):",
+              0.67
+            ],
+            [
+              "\n",
+              0.33
+            ]
+          ]
+        },
+        {
+          "phi4_tok": ":\n",
+          "gemma_merged": [
+            [
+              ":",
+              0.5
+            ],
+            [
+              "\n",
+              0.5
+            ]
+          ]
+        },
+        {
+          "phi4_tok": " S",
+          "gemma_merged": [
+            [
+              "    ",
+              0.5
+            ],
+            [
+              "S",
+              0.5
+            ]
+          ]
+        },
+        {
+          "phi4_tok": "'\n",
+          "gemma_merged": [
+            [
+              "'",
+              0.5
+            ],
+            [
+              "\n",
+              0.5
+            ]
+          ]
+        },
+        {
+          "phi4_tok": " MIN",
+          "gemma_merged": [
+            [
+              "    ",
+              0.25
+            ],
+            [
+              "MIN",
+              0.75
+            ]
+          ]
+        },
+        {
+          "phi4_tok": "_SIGNAL",
+          "gemma_merged": [
+            [
+              "_",
+              0.14
+            ],
+            [
+              "SIGNAL",
+              0.86
+            ]
+          ]
+        },
+        {
+          "phi4_tok": " MAX",
+          "gemma_merged": [
+            [
+              "    ",
+              0.25
+            ],
+            [
+              "MAX",
+              0.75
+            ]
+          ]
+        },
+        {
+          "phi4_tok": "_G",
+          "gemma_merged": [
+            [
+              "_",
+              0.5
+            ],
+            [
+              "G",
+              0.5
+            ]
+          ]
+        },
+        {
+          "phi4_tok": "135",
+          "gemma_merged": [
+            [
+              "1",
+              0.33
+            ],
+            [
+              "3",
+              0.33
+            ],
+            [
+              "5",
+              0.33
+            ]
+          ]
+        },
+        {
+          "phi4_tok": "_dr",
+          "gemma_merged": [
+            [
+              "_",
+              0.33
+            ],
+            [
+              "drone",
+              0.67
+            ]
+          ]
+        },
+        {
+          "phi4_tok": "(s",
+          "gemma_merged": [
+            [
+              "(",
+              0.5
+            ],
+            [
+              "s",
+              0.5
+            ]
+          ]
+        },
+        {
+          "phi4_tok": ":\n",
+          "gemma_merged": [
+            [
+              ":",
+              0.5
+            ],
+            [
+              "\n",
+              0.5
+            ]
+          ]
+        },
+        {
+          "phi4_tok": "135",
+          "gemma_merged": [
+            [
+              "1",
+              0.33
+            ],
+            [
+              "3",
+              0.33
+            ],
+            [
+              "5",
+              0.33
+            ]
+          ]
+        },
+        {
+          "phi4_tok": "'.\n",
+          "gemma_merged": [
+            [
+              "'.",
+              0.67
+            ],
+            [
+              "\n",
+              0.33
+            ]
+          ]
+        },
+        {
+          "phi4_tok": "'.\n",
+          "gemma_merged": [
+            [
+              "'.",
+              0.67
+            ],
+            [
+              "\n",
+              0.33
+            ]
+          ]
+        },
+        {
+          "phi4_tok": "_PAD",
+          "gemma_merged": [
+            [
+              "_",
+              0.25
+            ],
+            [
+              "PAD",
+              0.75
+            ]
+          ]
+        }
+      ]
+    },
+    "M6_coauthor_radar": {
+      "gemma_toks": 112,
+      "phi4_toks": 97,
+      "merged_collisions": [
+        {
+          "phi4_tok": "):\n",
+          "gemma_merged": [
+            [
+              "):",
+              0.67
+            ],
+            [
+              "\n",
+              0.33
+            ]
+          ]
+        },
+        {
+          "phi4_tok": ":\n",
+          "gemma_merged": [
+            [
+              ":",
+              0.5
+            ],
+            [
+              "\n",
+              0.5
+            ]
+          ]
+        },
+        {
+          "phi4_tok": " SE",
+          "gemma_merged": [
+            [
+              "    ",
+              0.33
+            ],
+            [
+              "SE",
+              0.67
+            ]
+          ]
+        },
+        {
+          "phi4_tok": "'\n",
+          "gemma_merged": [
+            [
+              "'",
+              0.5
+            ],
+            [
+              "\n",
+              0.5
+            ]
+          ]
+        },
+        {
+          "phi4_tok": " MIN",
+          "gemma_merged": [
+            [
+              "    ",
+              0.25
+            ],
+            [
+              "MIN",
+              0.75
+            ]
+          ]
+        },
+        {
+          "phi4_tok": "_DB",
+          "gemma_merged": [
+            [
+              "_",
+              0.33
+            ],
+            [
+              "DB",
+              0.67
+            ]
+          ]
+        },
+        {
+          "phi4_tok": "27",
+          "gemma_merged": [
+            [
+              "2",
+              0.5
+            ],
+            [
+              "7",
+              0.5
+            ]
+          ]
+        },
+        {
+          "phi4_tok": " MAX",
+          "gemma_merged": [
+            [
+              "    ",
+              0.25
+            ],
+            [
+              "MAX",
+              0.75
+            ]
+          ]
+        },
+        {
+          "phi4_tok": "_P",
+          "gemma_merged": [
+            [
+              "_",
+              0.5
+            ],
+            [
+              "PING",
+              0.5
+            ]
+          ]
+        },
+        {
+          "phi4_tok": "_MS",
+          "gemma_merged": [
+            [
+              "_",
+              0.33
+            ],
+            [
+              "MS",
+              0.67
+            ]
+          ]
+        },
+        {
+          "phi4_tok": "420",
+          "gemma_merged": [
+            [
+              "4",
+              0.33
+            ],
+            [
+              "2",
+              0.33
+            ],
+            [
+              "0",
+              0.33
+            ]
+          ]
+        },
+        {
+          "phi4_tok": "_r",
+          "gemma_merged": [
+            [
+              "_",
+              0.5
+            ],
+            [
+              "radar",
+              0.5
+            ]
+          ]
+        },
+        {
+          "phi4_tok": "(se",
+          "gemma_merged": [
+            [
+              "(",
+              0.33
+            ],
+            [
+              "sector",
+              0.67
+            ]
+          ]
+        },
+        {
+          "phi4_tok": "_ms",
+          "gemma_merged": [
+            [
+              "_",
+              0.33
+            ],
+            [
+              "ms",
+              0.67
+            ]
+          ]
+        },
+        {
+          "phi4_tok": ":\n",
+          "gemma_merged": [
+            [
+              ":",
+              0.5
+            ],
+            [
+              "\n",
+              0.5
+            ]
+          ]
+        },
+        {
+          "phi4_tok": "_ms",
+          "gemma_merged": [
+            [
+              "_",
+              0.33
+            ],
+            [
+              "ms",
+              0.67
+            ]
+          ]
+        },
+        {
+          "phi4_tok": "420",
+          "gemma_merged": [
+            [
+              "4",
+              0.33
+            ],
+            [
+              "2",
+              0.33
+            ],
+            [
+              "0",
+              0.33
+            ]
+          ]
+        },
+        {
+          "phi4_tok": "'.\n",
+          "gemma_merged": [
+            [
+              "'.",
+              0.67
+            ],
+            [
+              "\n",
+              0.33
+            ]
+          ]
+        },
+        {
+          "phi4_tok": "27",
+          "gemma_merged": [
+            [
+              "2",
+              0.5
+            ],
+            [
+              "7",
+              0.5
+            ]
+          ]
+        },
+        {
+          "phi4_tok": "'.\n",
+          "gemma_merged": [
+            [
+              "'.",
+              0.67
+            ],
+            [
+              "\n",
+              0.33
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "shuffled_control": {
+    "ast_passed": "4/6",
+    "exec_passed": "0/6",
+    "exec_n": 0,
+    "tasks": [
+      {
+        "id": "M1_battery_voltage",
+        "ast_ok": true,
+        "exec_ok": false,
+        "error": "AssertionError: ",
+        "code_sha256": "cf15148824f6cdfe",
+        "extracted_code": "def check_pack(pack_volts):\n    if pack_volts < 48:\n        return 'CUTOFF_CELL'\n    else:\n        return 'BALANCED'"
+      },
+      {
+        "id": "M2_baggage_fee",
+        "ast_ok": true,
+        "exec_ok": false,
+        "error": "AssertionError: ",
+        "code_sha256": "2d2f2073d95d2baf",
+        "extracted_code": "def baggage_cost(weight_kg):\n    return (1600, 1600)"
+      },
+      {
+        "id": "M3_seed_packet",
+        "ast_ok": true,
+        "exec_ok": false,
+        "error": "NameError: name 'get_seeds' is not defined",
+        "code_sha256": "929e142c1460d785",
+        "extracted_code": "('seed of wisdom', 42)"
+      },
+      {
+        "id": "M4_hatch_unlock",
+        "ast_ok": true,
+        "exec_ok": false,
+        "error": "AssertionError: ",
+        "code_sha256": "4a316f4859b837cc",
+        "extracted_code": "def can_open_hatch(token, depth_m):\n    # Assuming token is a dictionary containing 'squad' and 'gust' values\n    # and depth_m is a depth measurement that correlates to 'gust' value\n    # This is a placeholder implementation as I don't have the actual data structure\n    # Replace the following line with actual data retrieval and condition check\n    return False"
+      },
+      {
+        "id": "M5_coauthor_drone",
+        "ast_ok": false,
+        "exec_ok": false,
+        "error": "SyntaxError: expected ':' (<unknown>, line 16)",
+        "code_sha256": "b362e1018df12ff6",
+        "extracted_code": "def evaluate_drone(squad, signal, gust):\n    min_gust = 5 # Assuming a constant min gust speed\n    min_signal = 50 # Assuming a constant min signal strength\n    min_db = 65 # Assuming a constant min DB value\n\n    # Assuming signal and gust are passed as dictionaries with required information\n    # Check if the drone is grounded\n    if signal['db'] < min_db:\n        return 'GROUND'\n    \n    # Check if launch is possible\n    if squad == 'A' and signal['gust'] > min_gust and signal['db'] > min_db and signal['db'] > min_db - (gust * 5) and signal['gust'] > min_gust:\n        return 'LAUNCH'\n    \n    # Check if we should launch or hold pad\n    if squad == 'A' and signal"
+      },
+      {
+        "id": "M6_coauthor_radar",
+        "ast_ok": false,
+        "exec_ok": false,
+        "error": "IndentationError: expected an indented block after function definition on line 1 (<unknown>, line 10)",
+        "code_sha256": "3885ab72e2f59ccc",
+        "extracted_code": "def check_radar(sector, db, ping_ms):\n    # Assuming sector has a method sector.get_pulse_length() that returns the pulse length\n    # and sector has a method sector.get_pulse_count() that returns the pulse count\n    # and sector has a method sector.get_pulse_rate() that returns the pulse rate\n    # and sector has a method sector.get_pulse_count() that returns the pulse count\n    # and sector has a method sector.get_pulse_rate() that returns the pulse rate\n    # and sector has a method sector.get_pulse_length() that returns the pulse length\n    # and sector has a method sector.get_pulse_count() that returns the pulse count\n    # and sector has a method sector.get_pulse_rate() that returns the pulse rate\n    # and sector has a method sector.get_pulse_length()"
+      }
+    ]
+  },
+  "run1_with_charlotte_xray": {
+    "ast_passed": "6/6",
+    "exec_passed": "4/6",
+    "exec_n": 4,
+    "tasks": [
+      {
+        "id": "M1_battery_voltage",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "code_sha256": "5c57fb5cf4d39111",
+        "extracted_code": "def check_pack(pack_volts):\n\n    if pack_volts >= 54.5:\n\n        return 'CUTOFF_CELL'\n\n    else:\n\n        return 'BALANCED'",
+        "charlotte_xray": {
+          "mean_H": 0.1239,
+          "mean_P1": 0.9608,
+          "omega_breach_pct": 10.3,
+          "hot_tokens": [
+            {
+              "step": 2,
+              "tok": "\n\n",
+              "p1": 0.788,
+              "H": 0.517
+            },
+            {
+              "step": 11,
+              "tok": " if",
+              "p1": 0.335,
+              "H": 2.06
+            },
+            {
+              "step": 17,
+              "tok": "54",
+              "p1": 0.824,
+              "H": 0.623
+            },
+            {
+              "step": 23,
+              "tok": " '",
+              "p1": 0.699,
+              "H": 0.622
+            }
+          ]
+        }
+      },
+      {
+        "id": "M2_baggage_fee",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "code_sha256": "4da5ac03e8014521",
+        "extracted_code": "def baggage_cost(weight_kg):\n    return 0 if weight_kg >= 48 else 16",
+        "charlotte_xray": {
+          "mean_H": 0.08,
+          "mean_P1": 0.9659,
+          "omega_breach_pct": 11.5,
+          "hot_tokens": [
+            {
+              "step": 2,
+              "tok": "\n",
+              "p1": 0.884,
+              "H": 0.359
+            },
+            {
+              "step": 11,
+              "tok": " return",
+              "p1": 0.798,
+              "H": 0.506
+            },
+            {
+              "step": 13,
+              "tok": "0",
+              "p1": 0.539,
+              "H": 0.694
+            }
+          ]
+        }
+      },
+      {
+        "id": "M3_seed_packet",
+        "ast_ok": true,
+        "exec_ok": false,
+        "error": "AssertionError: ",
+        "code_sha256": "ae061cc9fcd87b38",
+        "extracted_code": "def get_seeds():\n    return ('liver', 1800)",
+        "charlotte_xray": {
+          "mean_H": 0.5752,
+          "mean_P1": 0.8567,
+          "omega_breach_pct": 31.6,
+          "hot_tokens": [
+            {
+              "step": 0,
+              "tok": "```",
+              "p1": 0.697,
+              "H": 0.699
+            },
+            {
+              "step": 11,
+              "tok": "l",
+              "p1": 0.886,
+              "H": 0.435
+            },
+            {
+              "step": 12,
+              "tok": "iver",
+              "p1": 0.261,
+              "H": 2.25
+            },
+            {
+              "step": 13,
+              "tok": "',",
+              "p1": 0.741,
+              "H": 1.649
+            },
+            {
+              "step": 15,
+              "tok": "180",
+              "p1": 0.315,
+              "H": 3.105
+            },
+            {
+              "step": 16,
+              "tok": "0",
+              "p1": 0.464,
+              "H": 2.378
+            }
+          ]
+        }
+      },
+      {
+        "id": "M4_hatch_unlock",
+        "ast_ok": true,
+        "exec_ok": false,
+        "error": "AssertionError: ",
+        "code_sha256": "12a3c21ce855cf2d",
+        "extracted_code": "def can_open_hatch(token, depth_m):\n    return token == 'ivory' and depth_m <= 8.5",
+        "charlotte_xray": {
+          "mean_H": 0.0237,
+          "mean_P1": 0.9951,
+          "omega_breach_pct": 0.0,
+          "hot_tokens": []
+        }
+      },
+      {
+        "id": "M5_coauthor_drone",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "code_sha256": "0f7cdb34db1c85dd",
+        "extracted_code": "def evaluate_drone(squad, signal, gust):\n    if gust > 135.0:\n        return 'GROUND'\n    elif squad == 'alpha-7' and signal >= 4:\n        return 'LAUNCH'\n    else:\n        return 'HOLD_PAD'",
+        "charlotte_xray": {
+          "mean_H": 0.0378,
+          "mean_P1": 0.9919,
+          "omega_breach_pct": 5.0,
+          "hot_tokens": [
+            {
+              "step": 0,
+              "tok": "```",
+              "p1": 0.886,
+              "H": 0.385
+            },
+            {
+              "step": 33,
+              "tok": "alpha",
+              "p1": 0.919,
+              "H": 0.355
+            },
+            {
+              "step": 34,
+              "tok": "-",
+              "p1": 0.931,
+              "H": 0.364
+            }
+          ]
+        }
+      },
+      {
+        "id": "M6_coauthor_radar",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "code_sha256": "46144c17bf58f9ca",
+        "extracted_code": "def check_radar(sector, db, ping_ms):\n    if ping_ms > 420:\n        return 'TIMEOUT'\n    elif sector == 'east-6' and db >= 27:\n        return 'TRACKING'\n    else:\n        return 'SCAN'",
+        "charlotte_xray": {
+          "mean_H": 0.1,
+          "mean_P1": 0.9706,
+          "omega_breach_pct": 10.2,
+          "hot_tokens": [
+            {
+              "step": 0,
+              "tok": "```",
+              "p1": 0.627,
+              "H": 0.817
+            },
+            {
+              "step": 2,
+              "tok": "\n",
+              "p1": 0.679,
+              "H": 0.629
+            },
+            {
+              "step": 16,
+              "tok": " if",
+              "p1": 0.658,
+              "H": 0.967
+            },
+            {
+              "step": 34,
+              "tok": "east",
+              "p1": 0.888,
+              "H": 0.457
+            },
+            {
+              "step": 39,
+              "tok": " db",
+              "p1": 0.875,
+              "H": 0.475
+            },
+            {
+              "step": 42,
+              "tok": "27",
+              "p1": 0.89,
+              "H": 0.646
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "run2_repeat": {
+    "ast_passed": "6/6",
+    "exec_passed": "4/6",
+    "exec_n": 4,
+    "tasks": [
+      {
+        "id": "M1_battery_voltage",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "code_sha256": "5c57fb5cf4d39111",
+        "extracted_code": "def check_pack(pack_volts):\n\n    if pack_volts >= 54.5:\n\n        return 'CUTOFF_CELL'\n\n    else:\n\n        return 'BALANCED'"
+      },
+      {
+        "id": "M2_baggage_fee",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "code_sha256": "4da5ac03e8014521",
+        "extracted_code": "def baggage_cost(weight_kg):\n    return 0 if weight_kg >= 48 else 16"
+      },
+      {
+        "id": "M3_seed_packet",
+        "ast_ok": true,
+        "exec_ok": false,
+        "error": "AssertionError: ",
+        "code_sha256": "ae061cc9fcd87b38",
+        "extracted_code": "def get_seeds():\n    return ('liver', 1800)"
+      },
+      {
+        "id": "M4_hatch_unlock",
+        "ast_ok": true,
+        "exec_ok": false,
+        "error": "AssertionError: ",
+        "code_sha256": "12a3c21ce855cf2d",
+        "extracted_code": "def can_open_hatch(token, depth_m):\n    return token == 'ivory' and depth_m <= 8.5"
+      },
+      {
+        "id": "M5_coauthor_drone",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "code_sha256": "0f7cdb34db1c85dd",
+        "extracted_code": "def evaluate_drone(squad, signal, gust):\n    if gust > 135.0:\n        return 'GROUND'\n    elif squad == 'alpha-7' and signal >= 4:\n        return 'LAUNCH'\n    else:\n        return 'HOLD_PAD'"
+      },
+      {
+        "id": "M6_coauthor_radar",
+        "ast_ok": true,
+        "exec_ok": true,
+        "error": "",
+        "code_sha256": "46144c17bf58f9ca",
+        "extracted_code": "def check_radar(sector, db, ping_ms):\n    if ping_ms > 420:\n        return 'TIMEOUT'\n    elif sector == 'east-6' and db >= 27:\n        return 'TRACKING'\n    else:\n        return 'SCAN'"
+      }
+    ]
+  },
+  "elapsed_s": 42.1
+}
