@@ -8,6 +8,8 @@
 - **Companion LLM ECU & Dyno Showcase (4 GB Hybrid Quantization & Diagnostics):** [DrackonKnight/llm-ecu-dyno](https://github.com/DrackonKnight/llm-ecu-dyno)
 - **4 GB VRAM Edge MoE Builds:** [DrackonKnight/edge-moe-speed-builds](https://github.com/DrackonKnight/edge-moe-speed-builds)
 
+> **Status:** All work in this repository is active and ongoing — please excuse any bugs or rough edges as we iterate.
+
 ---
 
 > **Methodological Boundary — Pure Zero-Backprop (`0` SGD) vs. Optional Trained `r=16` Folded-KL Calibration:**  
